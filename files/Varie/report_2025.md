@@ -582,7 +582,7 @@ L’ultima volta che ho chiesto a un’amica “come funziona Apple Intelligence
 $1
 
 * **[F02c]** OpenAI — [“Introducing upgrades to Codex”](https://openai.com/index/introducing-upgrades-to-codex/) — 16 May 2025
-* **[F02d]** OpenAI — [“gpt-5.1-codex-max (model docs)”](https://platform.openai.com/docs/models/gpt-5-1-codex-max) — 2025
+* **[F02d]** OpenAI — [“gpt-5.1-codex-max (model docs)”](https://developers.openai.com/api/docs/models/gpt-5.1-codex-max) — 2025
 * **[F02a]** OpenAI — [“New tools for building agents”](https://openai.com/index/new-tools-for-building-agents/) — 11 Mar 2025
 * **[F02b]** OpenAI — [“Introducing ChatGPT agent: bridging research and action”](https://openai.com/index/introducing-chatgpt-agent/) — 17 Jul 2025
 * **[F03]** DeepSeek — [“DeepSeek‑R1 Release Notes”](https://api-docs.deepseek.com/news/news250120) (weights: [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-R1)) — 20 Jan 2025
@@ -596,7 +596,7 @@ $1
 * **[F11]** Google — [“Gemma 3: Google’s new open model based on Gemini 2.0”](https://blog.google/technology/developers/gemma-3/) — 10 Mar 2025
 * **[F12]** OpenAI — [“OpenAI o3 and o4‑mini System Card”](https://openai.com/index/o3-o4-mini-system-card/) — 16 Apr 2025
 * **[F13]** Meta — [“Llama 4”](https://ai.meta.com/blog/llama-4/) (alt: [https://www.llama.com/llama4/](https://www.llama.com/llama4/)) — 5 Apr 2025
-* **[F14]** AWS — [“Amazon Bedrock adds Mistral AI Pixtral Large 25.02”](https://aws.amazon.com/about-aws/whats-new/2025/04/amazon-bedrock-mistral-ai-pixtral-large-25-02/) — 8 Apr 2025
+* **[F14]** AWS — [“Amazon Bedrock adds Mistral AI Pixtral Large 25.02”](https://aws.amazon.com/blogs/machine-learning/pixtral-large-is-now-available-in-amazon-bedrock/) — 8 Apr 2025
 * **[F15]** Qwen Team (Alibaba) — [“Qwen3”](https://qwenlm.github.io/blog/qwen3/) — 29 Apr 2025
 * **[F16]** Google — [“AI Mode in Google Search: Updates from Google I/O 2025”](https://blog.google/products/search/google-search-ai-mode-update/) — 20 May 2025
 * **[F17]** Google DeepMind — [“Veo”](https://deepmind.google/models/veo/) — 20 May 2025

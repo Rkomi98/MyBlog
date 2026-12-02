@@ -75,12 +75,12 @@ $$
 
 In altre parole, **un ciclo completo della fase interferometrica corrisponde a uno spostamento pari a metà della lunghezza d'onda lungo la LOS**. La relazione riguarda il valore assoluto: il segno, che distingue un movimento verso il satellite da uno in allontanamento, dipende dalla convenzione adottata.
 
-Sentinel-1 lavora a 5,405 GHz, che corrispondono a una lunghezza d'onda di circa **5,55 cm**. Un ciclo interferometrico completo corrisponde quindi a circa **2,8 cm di variazione LOS** [3](https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/Facts_and_figures) [6](https://www.esa.int/ESA_Multimedia/Images/2016/08/Italy_earthquake_displacement). Nella fase wrapped, tuttavia, $0$ e $2\pi$ coincidono: è per questo che un nuovo ciclo ricomincia dallo stesso valore di fase e, nell'interferogramma, dallo stesso colore.
+Sentinel-1 lavora a 5,405 GHz, che corrispondono a una lunghezza d'onda di circa **5,55 cm**. Un ciclo interferometrico completo corrisponde quindi a circa **2,8 cm di variazione LOS** [3](https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/Facts_and_figures) [6](https://www.esa.int/Space_in_Member_States/Italy/Spostamento_del_terreno_dovuto_al_recente_terremoto). Nella fase wrapped, tuttavia, $0$ e $2\pi$ coincidono: è per questo che un nuovo ciclo ricomincia dallo stesso valore di fase e, nell'interferogramma, dallo stesso colore.
 
 Tra poco vediamo come quei 2,8 cm compaiono nella pratica su una zona dell'Italia centrale. Intanto inserisco un'immagine presa direttamente dall'ESA:
 
 ![Interferogramma Sentinel-1B/1A del terremoto del 24 agosto 2016: le sette frange colorate corrispondono a circa 20 cm di deformazione LOS; una singola frangia vale circa 2,8 cm. (Fonte: ESA, Italy earthquake displacement)](../Assets/Italy_earthquake.jpg)
-*Figura 02: Interferogramma Sentinel-1B/1A del terremoto del 24 agosto 2016 in Italia centrale: le frange colorate rappresentano cicli di fase interferometrica, ciascuno equivalente a circa 2,8 cm di variazione lungo la LOS. Sette frange = ~20 cm di deformazione. (Fonte: ESA, [Italy earthquake displacement](https://www.esa.int/ESA_Multimedia/Images/2016/08/Italy_earthquake_displacement))*
+*Figura 02: Interferogramma Sentinel-1B/1A del terremoto del 24 agosto 2016 in Italia centrale: le frange colorate rappresentano cicli di fase interferometrica, ciascuno equivalente a circa 2,8 cm di variazione lungo la LOS. Sette frange = ~20 cm di deformazione. (Fonte: ESA, [Italy earthquake displacement](https://www.esa.int/Space_in_Member_States/Italy/Spostamento_del_terreno_dovuto_al_recente_terremoto))*
 
 > **Definizione: Line of Sight**
 >
@@ -119,9 +119,9 @@ Il lavoro diificile è proprio questo: modellare o almeno quantificare tutto ci�
 
 ### Perché quei colori?
 
-Il 24 agosto 2016 un terremoto colpì l'Italia centrale. ESA e CNR-IREA combinarono due acquisizioni Sentinel-1, una del **20 agosto** e una del **26 agosto**, e produssero un interferogramma dell'area deformata (che è la Figiura 02 che abbiamo visto prima) [6](https://www.esa.int/ESA_Multimedia/Images/2016/08/Italy_earthquake_displacement).
+Il 24 agosto 2016 un terremoto colpì l'Italia centrale. ESA e CNR-IREA combinarono due acquisizioni Sentinel-1, una del **20 agosto** e una del **26 agosto**, e produssero un interferogramma dell'area deformata (che è la Figiura 02 che abbiamo visto prima) [6](https://www.esa.int/Space_in_Member_States/Italy/Spostamento_del_terreno_dovuto_al_recente_terremoto).
 
-Nell'immagine compaiono **sette frange interferometriche**. ESA le tradusse in una misura molto intuitiva: sette cicli di colore corrispondevano a circa **20 cm di deformazione lungo la linea di vista del radar**; ogni singolo ciclo valeva approssimativamente **2,8 cm** [6](https://www.esa.int/ESA_Multimedia/Images/2016/08/Italy_earthquake_displacement).
+Nell'immagine compaiono **sette frange interferometriche**. ESA le tradusse in una misura molto intuitiva: sette cicli di colore corrispondevano a circa **20 cm di deformazione lungo la linea di vista del radar**; ogni singolo ciclo valeva approssimativamente **2,8 cm** [6](https://www.esa.int/Space_in_Member_States/Italy/Spostamento_del_terreno_dovuto_al_recente_terremoto).
 
 Eccolo di nuovo, $\lambda/2$.
 
@@ -414,7 +414,7 @@ https://sentinels.copernicus.eu/documents/247904/1877131/Sentinel-1-Product-Spec
 https://nisar.jpl.nasa.gov/mission/get-to-know-sar/interferometry/
 
 [6] European Space Agency, **Italy earthquake displacement**, 26 agosto 2016. Le sette frange dell'interferogramma corrispondono a circa 20 cm LOS; una frangia a circa 2,8 cm.  
-https://www.esa.int/ESA_Multimedia/Images/2016/08/Italy_earthquake_displacement
+https://www.esa.int/Space_in_Member_States/Italy/Spostamento_del_terreno_dovuto_al_recente_terremoto
 
 [7] Copernicus Land Monitoring Service, **European Ground Motion Service — Algorithm Theoretical Basis Document**, 7 agosto 2025. Definizioni e processing di interferometria differenziale, phase unwrapping, PSI, SBAS, PS, DS, APS e pipeline operative.  
 https://library.land.copernicus.eu/products/European_Ground_Motion_Service_Algorithm_Theoretical_Basis_Document_v4.html

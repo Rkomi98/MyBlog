@@ -451,7 +451,7 @@ It also has a memory.
 
 [^nasa-handbook]: NASA Earthdata, **SAR Handbook — Chapter 2: Spaceborne Synthetic Aperture Radar**, section on the principles of Interferometric SAR. https://earthdata.nasa.gov/s3fs-public/2025-04/SARHB_CH2_Content.pdf
 
-[^italy-august]: European Space Agency, **Italy earthquake displacement**, August 26, 2016. https://www.esa.int/ESA_Multimedia/Images/2016/08/Italy_earthquake_displacement
+[^italy-august]: European Space Agency, **Italy earthquake displacement**, August 26, 2016. https://www.esa.int/Space_in_Member_States/Italy/Spostamento_del_terreno_dovuto_al_recente_terremoto
 
 [^phase-components]: Pepe, A. & Calò, F., **A Review of Interferometric Synthetic Aperture RADAR (InSAR) Multi-Track Approaches for the Retrieval of Earth's Surface Displacements**, *Applied Sciences*, 2017. https://www.mdpi.com/2076-3417/7/12/1264
 

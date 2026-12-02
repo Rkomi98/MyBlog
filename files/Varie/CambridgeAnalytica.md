@@ -151,7 +151,7 @@ Google raccoglie un ampio spettro di dati attraverso i suoi servizi di AI conver
 
 - **Feedback espliciti e Gems:** quando l'utente fornisce un **feedback**  o definisce istruzioni personalizzate (le "Custom instructions" di Gemini) o _Gems_ (agenti salvati dall'utente), questi dati vengono memorizzati.  
 
-- **Dati supplementari da funzioni opt-in:** se l'utente opta per alcune feature sperimentali (es. condividere conversazioni pubblicamente via link, o usare ["Canvas"]((https://support.google.com/gemini/answer/13594961?hl=en#pn_canvas)) per creare app visuali con l'AI), Google potrebbe raccogliere dati aggiuntivi specifici (es. il contenuto generato su una Canvas app).
+- **Dati supplementari da funzioni opt-in:** se l'utente opta per alcune feature sperimentali (es. condividere conversazioni pubblicamente via link, o usare ["Canvas"](https://support.google.com/gemini/answer/13594961?hl=en#pn_canvas) per creare app visuali con l'AI), Google potrebbe raccogliere dati aggiuntivi specifici (es. il contenuto generato su una Canvas app).
 
 In pratica, **tutto ciò che passa per l'AI di Google viene loggato**: prompt, output, interazioni collegate (ricerche effettuate dall'AI per conto dell'utente), contesto applicativo. Google può anche incrociare queste info con la cronologia utente su altri servizi: la Privacy Hub menziona l'uso di dati da [_Search_ o _YouTube history_](https://support.google.com/gemini/answer/13594961?hl=en#:~:text=YouTube%20history,%20or%20your%20page%20context%20and%20URL) come contesto che Gemini può prendere se l'utente lo permette.
 
@@ -387,7 +387,7 @@ La [Privacy Policy](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-pol
 - **Addestrare e migliorare modelli**: esplicitamente, ["to train and improve our technology, e.g. our ML models"](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy-2025-02-14.html#:~:text=user%20support.%20,the%20Platform%2C%20such%20as%20by), compreso monitorare interazioni e analizzare come la gente usa il servizio. Questo passaggio indica chiaramente che DeepSeek utilizza i prompt degli utenti come _dati di addestramento_ per potenziare le sue AI.  
 - Comunicazioni con l'utente (email di servizio, ecc.).
 
-- **Conformità legale:** forniranno dati alle autorità se richiesto e se necessario per proteggere la [salute/vita di qualcuno]((https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy-2025-02-14.html#:~:text=emergency%20services%20with%20information%20in%20urgent%20situations%20to%20protect%20health%20or%20life.)). Quest'ultima è standard, ma nel contesto cinese significa che i dati possono essere condivisi con le forze dell'ordine locali se ritenuto opportuno.
+- **Conformità legale:** forniranno dati alle autorità se richiesto e se necessario per proteggere la [salute/vita di qualcuno](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy-2025-02-14.html#:~:text=emergency%20services%20with%20information%20in%20urgent%20situations%20to%20protect%20health%20or%20life.). Quest'ultima è standard, ma nel contesto cinese significa che i dati possono essere condivisi con le forze dell'ordine locali se ritenuto opportuno.
 
 La base legale varia: per utenti in UE, come da loro tabella, usano _performance contrattuale_ per dati base, _legittimi interessi_ per migliorare il servizio e sicurezza, _consenso_ per cose come cookie e eventuali richieste (anche la creazione account se minorenne 14-18). Però, essendo in Cina, di fatto la compliance GDPR è sulla carta (non hanno ancora un rappresentante in UE).
 

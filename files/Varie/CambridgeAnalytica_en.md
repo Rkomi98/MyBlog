@@ -148,7 +148,7 @@ Google collects a wide spectrum of data through its conversational AI services, 
 
 - **Explicit feedback and Gems:** when the user provides **feedback** or defines custom instructions (Gemini's "Custom instructions") or _Gems_ (user-saved agents), this data is stored.
 
-- **Supplementary data from opt-in features:** if the user opts for certain experimental features (e.g., sharing conversations publicly via link, or using ["Canvas"]((https://support.google.com/gemini/answer/13594961?hl=en#pn_canvas)) to create visual apps with AI), Google might collect additional specific data (e.g., the content generated on a Canvas app).
+- **Supplementary data from opt-in features:** if the user opts for certain experimental features (e.g., sharing conversations publicly via link, or using ["Canvas"](https://support.google.com/gemini/answer/13594961?hl=en#pn_canvas) to create visual apps with AI), Google might collect additional specific data (e.g., the content generated on a Canvas app).
 
 In practice, **everything that passes through Google's AI is logged**: prompts, outputs, connected interactions (searches performed by the AI on behalf of the user), application context. Google can also cross-reference this information with the user's history on other services: the Privacy Hub mentions the use of data from [_Search_ or _YouTube history_](https://support.google.com/gemini/answer/13594961?hl=en#:~:text=YouTube%20history,%20or%20your%20page%20context%20and%20URL) as context that Gemini can take if the user allows it.
 
@@ -343,7 +343,7 @@ The [Privacy Policy](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-po
 - **Train and improve models**: explicitly, ["to train and improve our technology, e.g. our ML models"](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy-2025-02-14.html#:~:text=user%20support.%20,the%20Platform%2C%20such%20as%20by), including monitoring interactions and analyzing how people use the service. This passage clearly indicates that DeepSeek uses user prompts as _training data_ to enhance its AI.
 - Communications with the user (service emails, etc.).
 
-- **Legal Compliance:** they will provide data to authorities if requested and if necessary to protect [someone's health/life]((https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy-2025-02-14.html#:~:text=emergency%20services%20with%20information%20in%20urgent%20situations%20to%20protect%20health%20or%20life.)). The latter is standard, but in the Chinese context, it means that data can be shared with local law enforcement if deemed appropriate.
+- **Legal Compliance:** they will provide data to authorities if requested and if necessary to protect [someone's health/life](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy-2025-02-14.html#:~:text=emergency%20services%20with%20information%20in%20urgent%20situations%20to%20protect%20health%20or%20life.). The latter is standard, but in the Chinese context, it means that data can be shared with local law enforcement if deemed appropriate.
 
 The legal basis varies: for EU users, as per their table, they use _contractual performance_ for basic data, _legitimate interests_ for service improvement and security, _consent_ for things like cookies and any requests (including account creation if a minor aged 14-18). However, being in China, GDPR compliance is effectively theoretical (they do not yet have an EU representative).
 

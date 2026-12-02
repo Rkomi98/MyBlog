@@ -154,7 +154,7 @@ Elasticsearch è oggi probabilmente il sistema più maturo per la hybrid search,
 
 Il cuore del sistema è il [**retriever framework**](https://www.elastic.co/docs/solutions/search/retrievers-overview), disponibile dalla versione 8.16: una struttura ad albero componibile dove ogni nodo è un retriever e i retriever composti possono annidare retriever foglia in profondità arbitraria. In una singola chiamata API puoi: recuperare con BM25, recuperare con kNN, fondere con RRF, poi ri-ordinare con un cross-encoder. Tutto server-side, senza la logica client.
 
-Le opzioni di [fusione]((https://www.elastic.co/what-is/hybrid-search)) sono due: **RRF**, robusto e senza "calibrazione", e un **retriever lineare** più recente che combina i punteggi normalizzati con pesi per retriever. Il retriever lineare è più preciso quando i pesi sono calibrati correttamente, ma richiede dati etichettati.
+Le opzioni di [fusione](https://www.elastic.co/what-is/hybrid-search) sono due: **RRF**, robusto e senza "calibrazione", e un **retriever lineare** più recente che combina i punteggi normalizzati con pesi per retriever. Il retriever lineare è più preciso quando i pesi sono calibrati correttamente, ma richiede dati etichettati.
 
 Sul fronte del reranking, Elasticsearch ha investito pesantemente. Ha un [modello di reranking interno](https://www.elastic.co/search-labs/blog/elastic-semantic-reranker-part-2) (Elastic Rerank, basato su DeBERTa v3, **184 milioni di parametri** che secondo i benchmark interni competono con modelli da 2 miliardi), integrazioni con Cohere e Jina AI, e supporto per modelli custom caricati via Eland.
 

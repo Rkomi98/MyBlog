@@ -133,7 +133,7 @@ $$\text{Data-Ink Ratio} = \frac{\text{Data Ink}}{\text{Total Ink}}$$
 
 L'imperativo operativo è cancellare tutto ciò che non è relativo al dato (non-data-ink), ovvero che non aggiunge informazioni sui dati o che è ridondante. Griglie pesanti, sfondi colorati, bordi di contorno, effetti 3D: tutto questo è *"chartjunk"* che deve essere rimosso per massimizzare il segnale rispetto al rumore. Un grafico con un alto Data-Ink Ratio è spoglio, essenziale e focalizza l'intera potenza cognitiva del lettore sui numeri e sui trend.
 
-[Practical examples]((https://www.holistics.io/blog/data-ink-ratio/)) of applying the principle are:
+[Practical examples](https://www.holistics.io/blog/data-ink-ratio/) of applying the principle are:
 
 1. **Bar Charts**  
   

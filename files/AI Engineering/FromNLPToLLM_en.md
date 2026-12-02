@@ -436,7 +436,7 @@ In summary, RNNs/LSTMs introduced the **idea of differentiable temporal memory**
 > 🎮 **Interactive simulation.** Before moving on to the Transformer, you can visually compare the behavior of RNN, LSTM, and GRU in the [dedicated simulation](Assets/simulations/RNN/RNN_LSTM_GRU.html).
 
 <iframe
-  src="../../../Assets/simulations/RNN/RNN_LSTM_GRU.html"
+  src="Assets/simulations/RNN/RNN_LSTM_GRU.html"
   title="RNN, LSTM, and GRU comparative simulation"
   loading="lazy"
   style="width: 100%; min-height: 760px; border: 1px solid #e5e7eb; border-radius: 18px; margin: 16px 0;"

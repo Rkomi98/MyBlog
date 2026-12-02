@@ -444,7 +444,7 @@ In sintesi, RNN/LSTM hanno introdotto l'**idea di memoria temporale differenziab
 > 🎮 **Simulazione interattiva.** Prima di passare al Transformer, puoi confrontare visivamente il comportamento di RNN, LSTM e GRU nella [simulazione dedicata](Assets/simulations/RNN/RNN_LSTM_GRU.html).
 
 <iframe
-  src="../../../Assets/simulations/RNN/RNN_LSTM_GRU.html"
+  src="Assets/simulations/RNN/RNN_LSTM_GRU.html"
   title="Simulazione comparativa RNN, LSTM e GRU"
   loading="lazy"
   style="width: 100%; min-height: 760px; border: 1px solid #e5e7eb; border-radius: 18px; margin: 16px 0;"
