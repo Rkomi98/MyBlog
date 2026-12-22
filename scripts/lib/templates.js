@@ -1830,10 +1830,8 @@ export function renderBlogDetail({
     .post-body .article-figure {
       margin: 2.4rem 0;
     }
-    .post-body .article-figure img,
-    .post-body .article-figure svg {
+    .post-body .article-figure img {
       width: 100%;
-      height: auto;
       display: block;
       margin: 0;
     }

@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="it" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dove va un file quando lo dai a un’AI? | Mirko Calcaterra</title>
+  <meta name="description" content="Latito su questo blog da mesi, è vero. In questi mesi ho accettato e ora concluso un&#39;esperienza come scoutman in serie A3. Però sono successe cose che non mi sono piaciute, per cui sono tornato alla mia vecchia vita da scrittore 😜. Scherzi a parte, bando all…">
+  <meta name="keywords" content="">
+  <meta name="author" content="Mirko Calcaterra">
+  <link rel="canonical" href="${pageUrl}">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9EVQ8G9W48"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-9EVQ8G9W48');
+  </script>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rkomi98.github.io/MyBlog/blog/it/dove-va-un-file-quando-lo-dai-a-un-ai/">
+  <meta property="og:title" content="Dove va un file quando lo dai a un’AI?">
+  <meta property="og:description" content="Latito su questo blog da mesi, è vero. In questi mesi ho accettato e ora concluso un&#39;esperienza come scoutman in serie A3. Però sono successe cose che non mi sono piaciute, per cui sono tornato alla mia vecchia vita da scrittore 😜. Scherzi a parte, bando all…">
+  <meta property="og:image" content="https://rkomi98.github.io/MyBlog/Assets/Logo.png">
+  <meta property="article:published_time" content="2026-12-22T00:00:00.000Z">
+  <meta property="article:author" content="Mirko Calcaterra">
+  <meta property="article:section" content="Privacy">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="Dove va un file quando lo dai a un’AI?">
+  <meta property="twitter:description" content="Latito su questo blog da mesi, è vero. In questi mesi ho accettato e ora concluso un&#39;esperienza come scoutman in serie A3. Però sono successe cose che non mi sono piaciute, per cui sono tornato alla mia vecchia vita da scrittore 😜. Scherzi a parte, bando all…">
+  <meta property="twitter:image" content="https://rkomi98.github.io/MyBlog/Assets/Logo.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Dove va un file quando lo dai a un’AI?",
+    "image": "https://rkomi98.github.io/MyBlog/Assets/Logo.png",
+    "datePublished": "2026-12-22T00:00:00.000Z",
+    "dateModified": "2026-12-22T16:09:57.000Z",
+    "author": {
+      "@type": "Person",
+      "name": "Mirko Calcaterra",
+      "url": "https://rkomi98.github.io/MyBlog/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Mirko Calcaterra"
+    },
+    "description": "Latito su questo blog da mesi, è vero. In questi mesi ho accettato e ora concluso un&#39;esperienza come scoutman in serie A3. Però sono successe cose che non mi sono piaciute, per cui sono tornato alla mia vecchia vita da scrittore 😜. Scherzi a parte, bando all…"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      position: relative;
+      font-family: 'Charter', 'Source Serif 4', Georgia, serif;
+      background: radial-gradient(120% 120% at 50% 0%, rgba(16, 185, 129, 0.16) 0%, transparent 65%), var(--bg-primary);
+      color: var(--text-primary);
+      transition: background 0.3s ease, color 0.3s ease;
+      --bg-primary: #0b1120;
+      --bg-secondary: #0f172a;
+      --bg-card: rgba(15, 23, 42, 0.84);
+      --bg-card-strong: rgba(11, 17, 32, 0.92);
+      --border: rgba(148, 163, 184, 0.2);
+      --text-primary: #e2e8f0;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-strong: #34d399;
+      --surface: #1e293b;
+      --shadow-lg: 0 28px 60px -36px rgba(2, 6, 23, 0.9);
+      --code-inline-bg: rgba(30, 41, 59, 0.88);
+      --code-block-bg: #0f172a;
+      --code-border: rgba(148, 163, 184, 0.2);
+      --code-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+      --code-text: #cbd5e1;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%2310b981' fill-opacity='0.035' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+    body > * {
+      position: relative;
+      z-index: 1;
+    }
+    body[data-theme="light"] {
+      --bg-primary: #f6f8f7;
+      --bg-secondary: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.96);
+      --bg-card-strong: rgba(255, 255, 255, 0.98);
+      --border: rgba(148, 163, 184, 0.18);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #059669;
+      --accent-strong: #047857;
+      --surface: #f1f5f9;
+      --shadow-lg: 0 28px 50px -38px rgba(15, 23, 42, 0.16);
+      --code-inline-bg: rgba(226, 232, 240, 0.9);
+      --code-block-bg: #0f172a;
+      --code-border: rgba(148, 163, 184, 0.24);
+      --code-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+      background: radial-gradient(120% 120% at 50% 0%, rgba(16, 185, 129, 0.13) 0%, transparent 65%), var(--bg-primary);
+    }
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 16;
+      width: 100%;
+      height: 2px;
+      background: rgba(148, 163, 184, 0.25);
+    }
+    .reading-progress__bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.1s ease-out;
+    }
+    ::selection {
+      background: rgba(16, 185, 129, 0.32);
+      color: var(--text-primary);
+    }
+    :focus-visible {
+      outline: 2px solid var(--accent-strong);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    .site-header__inner,
+    .site-nav,
+    .lang-btn,
+    .theme-toggle,
+    .post-toc,
+    footer {
+      font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .post-hero__title,
+    .post-body h2,
+    .post-body h3,
+    .post-body h4,
+    .post-body .post-warning summary,
+    .post-toc__number {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    }
+    body[data-theme="light"] .post-body blockquote {
+      background: rgba(5, 150, 105, 0.08);
+      color: var(--text-primary);
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 12;
+      backdrop-filter: blur(14px);
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease;
+    }
+    body[data-theme="light"] header.site-header {
+      background: rgba(248, 250, 252, 0.9);
+    }
+    .site-header__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem clamp(1rem, 3vw, 3rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .site-header__left {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      letter-spacing: 0.01em;
+    }
+    .logo-img {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 8px 18px -12px rgba(15, 23, 42, 0.6);
+    }
+    .site-nav {
+      display: flex;
+      gap: 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .site-nav a {
+      padding: 0.5rem 0.25rem;
+    }
+    .site-nav a:hover {
+      color: var(--accent-strong);
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      min-width: 40px;
+      height: 40px;
+      padding: 0 0.75rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border 0.2s ease, transform 0.2s ease;
+    }
+    .lang-btn:hover:not(.lang-btn--disabled) {
+      color: var(--accent-strong);
+      border-color: var(--accent);
+    }
+    .lang-btn--disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .theme-toggle:hover {
+      color: var(--accent-strong);
+      border-color: var(--accent);
+    }
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+    .theme-toggle .icon-moon,
+    body[data-theme="dark"] .theme-toggle .icon-sun {
+      display: block;
+    }
+    .theme-toggle .icon-sun,
+    body[data-theme="dark"] .theme-toggle .icon-moon {
+      display: none;
+    }
+    main.page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3.5rem clamp(1.5rem, 3vw, 3rem) 4.5rem;
+    }
+    .post-hero {
+      max-width: 52rem;
+      margin: 0 0 clamp(2rem, 5vw, 3.5rem);
+    }
+    .post-hero__title {
+      margin: 0 0 1.5rem;
+      font-size: clamp(1.85rem, 1.2rem + 2.8vw, 3rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+    .post-hero__author {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .post-hero__avatar {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      background: var(--surface);
+    }
+    .post-hero__author-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .post-hero__author-name {
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .post-hero__author-meta {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .post-layout {
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+    .post-layout--single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .post-toc {
+      position: sticky;
+      top: 96px;
+      max-height: calc(100vh - 128px);
+      display: flex;
+      flex-direction: column;
+      padding-top: 0.35rem;
+      font-size: 0.9rem;
+    }
+    .post-toc__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .post-toc__title {
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .post-toc__toggle {
+      display: none;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text-primary);
+      padding: 0;
+      min-height: 48px;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .post-toc__toggle-icon {
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+    .post-toc--collapsed .post-toc__toggle-icon {
+      transform: rotate(-90deg);
+    }
+    .post-toc__content {
+      margin-top: 0.85rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .post-toc--collapsed .post-toc__content {
+      display: none;
+    }
+    .post-toc__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .post-toc__sublist {
+      margin: 0.15rem 0 0.35rem 0.75rem;
+      padding-left: 0.75rem;
+      border-left: 1px solid var(--border);
+    }
+    .post-toc__item {
+      margin: 0;
+    }
+    .post-toc__link {
+      color: var(--text-muted);
+      line-height: 1.4;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding: 0.3rem 0;
+      transition: color 0.15s ease;
+    }
+    .post-toc__link:hover {
+      color: var(--text-primary);
+    }
+    .post-toc__link--active {
+      color: var(--accent-strong);
+    }
+    .post-toc__number {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      min-width: 2.5ch;
+      opacity: 0.8;
+    }
+    .post-toc__text {
+      flex: 1;
+    }
+    .post-body {
+      max-width: 42rem;
+      font-size: 1.15rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      overflow-wrap: break-word;
+    }
+    .post-body > :first-child {
+      margin-top: 0;
+    }
+    .post-body h2,
+    .post-body h3,
+    .post-body h4 {
+      color: var(--text-primary);
+      text-wrap: balance;
+      scroll-margin-top: 88px;
+    }
+    .post-body h2 {
+      margin: 3.25rem 0 1rem;
+      font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.85rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .post-body h3 {
+      margin: 2.5rem 0 0.75rem;
+      font-size: clamp(1.15rem, 1rem + 0.6vw, 1.35rem);
+      line-height: 1.3;
+    }
+    .post-body h4 {
+      margin: 2rem 0 0.5rem;
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+    .post-body p {
+      margin: 0 0 1.35rem;
+    }
+    .post-body strong {
+      color: var(--text-primary);
+    }
+    .post-body .post-warning {
+      margin: 2rem 0;
+      border-radius: 18px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      background: rgba(254, 243, 199, 0.9);
+      color: #4a3b0a;
+      padding: 0 1.25rem 1rem;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    }
+    body[data-theme="dark"] .post-body .post-warning {
+      background: rgba(253, 230, 138, 0.12);
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #f6e6b2;
+      box-shadow: inset 0 0 0 1px rgba(250, 200, 88, 0.3);
+    }
+    .post-body .post-warning summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 0;
+      color: inherit;
+    }
+    .post-body .post-warning summary::-webkit-details-marker {
+      display: none;
+    }
+    .post-body .post-warning summary::before {
+      content: '⚠️';
+      font-size: 1rem;
+    }
+    .post-body .post-warning[open] {
+      padding-bottom: 1.25rem;
+    }
+    .post-body .post-warning p:last-child {
+      margin-bottom: 0;
+    }
+    .post-body ul,
+    .post-body ol {
+      margin: 1.4rem 0 1.4rem 1.4rem;
+      padding: 0;
+    }
+    .post-body li {
+      margin-bottom: 0.8rem;
+    }
+    .post-body ul li::marker,
+    .post-body ol li::marker {
+      color: var(--accent);
+    }
+    .post-body a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(16, 185, 129, 0.35);
+      transition: color 0.2s ease, border-bottom 0.2s ease;
+    }
+    .post-body a:hover {
+      color: var(--accent-strong);
+      border-bottom-color: var(--accent-strong);
+    }
+    .post-body a.citation-link {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.28rem;
+      margin: 0 0.08rem;
+      padding: 0.08rem 0.4rem;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.08);
+      font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.78em;
+      font-weight: 600;
+      line-height: 1.35;
+      white-space: nowrap;
+      vertical-align: baseline;
+    }
+    .post-body a.citation-link:hover {
+      border-color: var(--accent-strong);
+    }
+    .post-body .citation-link__number {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      color: var(--accent-strong);
+      font-variant-numeric: tabular-nums;
+    }
+    .post-body .citation-link__source {
+      color: var(--text-secondary);
+    }
+    .post-body .citation-link__icon {
+      color: var(--accent);
+      font-size: 0.9em;
+    }
+    .post-body .inline-note {
+      position: relative;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.15rem;
+    }
+    .post-body .inline-note__trigger {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font: inherit;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+      margin: 0 0 0 0.08rem;
+      vertical-align: super;
+      font-size: 0.92em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0.9em;
+      min-height: 0.9em;
+      transform: translateY(-0.18em);
+      text-decoration: none;
+    }
+    .post-body .inline-note__trigger:hover {
+      color: var(--accent-strong);
+    }
+    .post-body .inline-note__trigger span[aria-hidden="true"] {
+      display: inline-block;
+      line-height: 1;
+    }
+    .post-body .inline-note__popup {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 0.6rem);
+      width: min(360px, 80vw);
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-strong);
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-lg);
+      font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      z-index: 8;
+      display: none;
+    }
+    .post-body .inline-note__popup strong {
+      color: var(--text-primary);
+    }
+    .post-body .inline-note--open .inline-note__popup {
+      display: block;
+    }
+    body[data-theme="light"] .post-body .inline-note__popup {
+      background: rgba(255, 255, 255, 0.98);
+    }
+    .post-body blockquote {
+      margin: 2rem 0;
+      padding: 0.75rem 1.2rem;
+      border-left: 2px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      background: rgba(30, 41, 59, 0.45);
+      color: var(--text-primary);
+      font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.98rem;
+      font-style: italic;
+    }
+    .post-body code {
+      background: var(--code-inline-bg);
+      color: var(--accent-strong);
+      padding: 0.15rem 0.42rem;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.82em;
+    }
+    .post-code-card pre code {
+      background: transparent;
+      padding: 0;
+      display: block;
+      font-size: inherit;
+      line-height: inherit;
+      color: var(--code-text);
+    }
+    .post-body pre {
+      margin: 0;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      box-shadow: none;
+      border-radius: 0;
+      overflow: visible;
+    }
+    .post-body pre.mermaid {
+      margin: 2rem 0;
+      padding: 1.25rem;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.45);
+      overflow-x: auto;
+    }
+    body[data-theme="light"] .post-body pre.mermaid {
+      background: rgba(241, 245, 249, 0.96);
+    }
+    .post-body .mermaid-diagram {
+      position: relative;
+      margin: 2rem 0;
+      isolation: isolate;
+    }
+    .post-body .mermaid-diagram pre.mermaid {
+      margin: 0;
+    }
+    .post-body .mermaid-diagram__expand {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 2.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      z-index: 2;
+    }
+    .post-body .mermaid-diagram__expand:hover {
+      background: rgba(16, 185, 129, 0.35);
+      color: #ffffff;
+      transform: translateY(-1px);
+      border-color: transparent;
+    }
+    .mermaid-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      z-index: 1000;
+    }
+    .mermaid-overlay--visible {
+      display: flex;
+    }
+    .mermaid-overlay__content {
+      background: var(--bg-card-strong);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      max-width: min(1280px, 94vw);
+      max-height: 88vh;
+      width: 100%;
+      box-shadow: 0 32px 80px -40px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+    .mermaid-overlay__close {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 2.75rem;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      z-index: 2;
+    }
+    .mermaid-overlay__close:hover {
+      background: rgba(16, 185, 129, 0.4);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .mermaid-overlay__scroll {
+      overflow: auto;
+      max-height: 88vh;
+      padding: 2rem;
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+    .mermaid-overlay__scroll > pre.mermaid {
+      flex: 0 0 auto;
+      margin: 0 auto;
+    }
+    .mermaid-overlay__scroll svg {
+      max-width: none;
+      height: auto;
+    }
+    body[data-theme="light"] .post-body .mermaid-diagram__expand {
+      background: rgba(248, 250, 252, 0.92);
+    }
+    body[data-theme="light"] .mermaid-overlay {
+      background: rgba(15, 23, 42, 0.25);
+    }
+    body[data-theme="light"] .mermaid-overlay__content {
+      background: rgba(255, 255, 255, 0.98);
+    }
+    .post-code-card pre {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      white-space: pre;
+      color: var(--code-text);
+    }
+    .post-code-card {
+      position: relative;
+      margin: 2rem 0;
+    }
+    .post-code-card__language {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent-strong);
+      text-transform: uppercase;
+      margin-left: auto;
+    }
+    .post-code-card__frame {
+      background: var(--code-block-bg);
+      border-radius: 10px;
+      border: 1px solid var(--code-border);
+      overflow: hidden;
+    }
+    .post-code-card__header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.48rem 0.78rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .post-code-card__filename {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      letter-spacing: 0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .post-code-card__body {
+      padding: 0.95rem 1rem;
+      overflow-x: auto;
+    }
+    .post-code-card__body::-webkit-scrollbar {
+      height: 6px;
+    }
+    .post-code-card__body::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    .post-code-card__body::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 999px;
+    }
+    .post-code-card__body::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .hljs {
+      color: #e2e8f0;
+      background: transparent;
+    }
+    .hljs-comment,
+    .hljs-quote {
+      color: #94a3b8;
+      font-style: italic;
+    }
+    .hljs-keyword,
+    .hljs-selector-tag,
+    .hljs-literal,
+    .hljs-name,
+    .hljs-strong,
+    .hljs-built_in {
+      color: #c084fc;
+      font-weight: 600;
+    }
+    .hljs-title,
+    .hljs-section,
+    .hljs-function,
+    .hljs-meta .hljs-keyword {
+      color: #60a5fa;
+      font-weight: 600;
+    }
+    .hljs-string,
+    .hljs-doctag,
+    .hljs-addition,
+    .hljs-attribute,
+    .hljs-template-tag,
+    .hljs-template-variable {
+      color: #4ade80;
+    }
+    .hljs-number,
+    .hljs-symbol,
+    .hljs-bullet,
+    .hljs-link,
+    .hljs-meta,
+    .hljs-type {
+      color: #fb923c;
+    }
+    .hljs-variable,
+    .hljs-params {
+      color: #cbd5f5;
+    }
+    .code-copy-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 0;
+      border-radius: 999px;
+      min-height: 32px;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.74rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .code-copy-btn:hover {
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .code-copy-btn--copied {
+      color: var(--accent-strong);
+    }
+    .code-copy-btn__icon {
+      flex: 0 0 auto;
+    }
+    .code-copy-btn__text {
+      display: inline-block;
+      font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    body[data-theme="light"] .code-copy-btn {
+      color: var(--text-muted);
+    }
+    body[data-theme="light"] .code-copy-btn--copied {
+      color: var(--accent-strong);
+    }
+    .post-body img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin: 2.2rem 0;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: var(--surface);
+      height: auto;
+    }
+    .post-body .article-figure {
+      margin: 2.4rem 0;
+    }
+    .post-body .article-figure img {
+      width: 100%;
+      display: block;
+      margin: 0;
+    }
+    .post-body .article-figure figcaption {
+      margin-top: 0.8rem;
+      color: var(--text-muted);
+      font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .post-body .article-figure figcaption strong {
+      color: var(--text-primary);
+    }
+    .post-body .article-figure--wide {
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1500px, calc(100vw - 4rem));
+      max-width: none;
+    }
+    body[data-theme="light"] .post-body .article-figure figcaption {
+      color: var(--text-muted);
+    }
+    .post-body .table-wrapper {
+      margin: 2rem 0;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .post-body .table-wrapper__scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .post-body .table-wrapper__scroll::-webkit-scrollbar {
+      height: 10px;
+    }
+    .post-body .table-wrapper__scroll::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.4);
+      border-radius: 999px;
+    }
+    .post-body .table-wrapper table {
+      width: 100%;
+      border-collapse: collapse;
+      background: transparent;
+    }
+    .post-body .table-wrapper[data-table-size="medium"] table {
+      min-width: 720px;
+    }
+    .post-body .table-wrapper[data-table-size="wide"] table {
+      min-width: 960px;
+    }
+    .post-body .table-wrapper thead th {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .post-body .table-wrapper th,
+    .post-body .table-wrapper td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      white-space: nowrap;
+    }
+    .post-body .table-wrapper td {
+      white-space: normal;
+    }
+    .post-body .table-wrapper tr:last-child td {
+      border-bottom: none;
+    }
+    .post-body .table-wrapper__expand {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      z-index: 2;
+    }
+    .post-body .table-wrapper__expand:hover {
+      background: rgba(16, 185, 129, 0.35);
+      color: #ffffff;
+      transform: translateY(-1px);
+      border-color: transparent;
+    }
+    .table-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      z-index: 999;
+    }
+    .table-overlay--visible {
+      display: flex;
+    }
+    .table-overlay__content {
+      background: var(--bg-card-strong);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      max-width: min(1080px, 92vw);
+      max-height: 85vh;
+      width: 100%;
+      box-shadow: 0 32px 80px -40px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+    .table-overlay__close {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .table-overlay__close:hover {
+      background: rgba(16, 185, 129, 0.4);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .table-overlay__scroll {
+      overflow: auto;
+      max-height: 85vh;
+      padding: 2.5rem 2rem 2rem;
+    }
+    .table-overlay__scroll table {
+      width: 100%;
+      border-collapse: collapse;
+      background: transparent;
+    }
+    .table-overlay__scroll table[data-table-size="medium"] {
+      min-width: 720px;
+    }
+    .table-overlay__scroll table[data-table-size="wide"] {
+      min-width: 960px;
+    }
+    .table-overlay__scroll thead th {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .table-overlay__scroll th,
+    .table-overlay__scroll td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      white-space: nowrap;
+    }
+    .table-overlay__scroll td {
+      white-space: normal;
+    }
+    .table-overlay__scroll tr:last-child td {
+      border-bottom: none;
+    }
+    body[data-theme="light"] .post-body .table-wrapper {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.16);
+    }
+    body[data-theme="light"] .post-body .table-wrapper__expand {
+      background: rgba(248, 250, 252, 0.9);
+    }
+    body[data-theme="light"] .table-overlay {
+      background: rgba(15, 23, 42, 0.25);
+    }
+    body[data-theme="light"] .table-overlay__content {
+      background: rgba(255, 255, 255, 0.98);
+    }
+    body.no-scroll {
+      overflow: hidden;
+    }
+    footer {
+      margin-top: 2rem;
+      padding: 2rem clamp(1.25rem, 3vw, 3rem);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.25rem;
+    }
+    .footer-links a {
+      padding: 0.35rem 0;
+      color: var(--text-secondary);
+    }
+    .footer-links a:hover {
+      color: var(--accent-strong);
+    }
+    @media (max-width: 1024px) {
+      .site-header__inner {
+        padding: 0.6rem clamp(1rem, 4vw, 2rem);
+      }
+      main.page {
+        padding: 2rem clamp(1.25rem, 4vw, 2rem) 3.5rem;
+      }
+      .post-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+      .post-body {
+        margin: 0 auto;
+        width: 100%;
+      }
+      .post-hero {
+        max-width: 42rem;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .post-toc {
+        position: static;
+        max-height: none;
+        max-width: 42rem;
+        width: 100%;
+        margin: 0 auto 2.5rem;
+        padding: 0 1rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--bg-card);
+      }
+      .post-toc__title {
+        display: none;
+      }
+      .post-toc__toggle {
+        display: flex;
+      }
+      .post-toc__content {
+        margin: 0 0 0.85rem;
+        overflow: visible;
+      }
+    }
+    @media (max-width: 720px) {
+      .post-body {
+        font-size: 1.0625rem;
+        line-height: 1.7;
+      }
+      .post-body h2 {
+        margin-top: 2.75rem;
+      }
+      .post-body .article-figure--wide {
+        left: auto;
+        transform: none;
+        width: 100%;
+      }
+      .site-header__left {
+        gap: 1rem;
+      }
+      .post-hero__author-meta {
+        font-size: 0.8rem;
+      }
+      .post-code-card__header {
+        padding: 0.45rem 0.6rem;
+      }
+      .post-code-card__filename {
+        max-width: 36vw;
+      }
+      .code-copy-btn__text {
+        display: none;
+      }
+      .post-body .table-wrapper {
+        margin: 1.6rem 0;
+      }
+      .post-body .table-wrapper__expand {
+        top: 0.6rem;
+        right: 0.6rem;
+        font-size: 0.78rem;
+        padding: 0.25rem 0.75rem;
+      }
+      .post-body .mermaid-diagram__expand {
+        top: auto;
+        right: 0.55rem;
+        bottom: 0.55rem;
+        min-height: 2.75rem;
+        padding: 0.35rem 0.8rem;
+        font-size: 0.82rem;
+      }
+      .post-body .mermaid-diagram pre.mermaid {
+        padding: 1rem 0.85rem 4.25rem;
+        -webkit-overflow-scrolling: touch;
+      }
+      .mermaid-overlay {
+        padding: 0.5rem;
+      }
+      .mermaid-overlay__content {
+        max-width: 100%;
+        max-height: 100dvh;
+        border-radius: 18px;
+      }
+      .mermaid-overlay__close {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+      }
+      .mermaid-overlay__scroll {
+        max-height: 100dvh;
+        padding: 4rem 1rem 1.5rem;
+      }
+      .table-overlay__scroll {
+        padding: 1.8rem 1.25rem 1.5rem;
+      }
+      .mermaid-overlay__scroll {
+        padding: 1.8rem 1.25rem 1.5rem;
+      }
+    }
+    @media (max-width: 420px) {
+      .logo-text {
+        display: none;
+      }
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true,
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+      },
+    };
+  </script>
+  <script id="mathjax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+    const hasMermaid = document.querySelector('.mermaid');
+    if (hasMermaid) {
+      const labels = document.documentElement.lang === 'it'
+        ? { expand: 'Apri diagramma', close: 'Chiudi', dialog: 'Diagramma ingrandito' }
+        : { expand: 'Open diagram', close: 'Close', dialog: 'Expanded diagram' };
+      let overlay = null;
+      let overlayScroll = null;
+      let lastTrigger = null;
+
+      const closeOverlay = () => {
+        if (!overlay) {
+          return;
+        }
+        overlay.classList.remove('mermaid-overlay--visible');
+        document.body.classList.remove('no-scroll');
+        if (overlayScroll) {
+          overlayScroll.innerHTML = '';
+        }
+        lastTrigger?.focus();
+        lastTrigger = null;
+      };
+
+      const ensureOverlay = () => {
+        if (overlay) {
+          return;
+        }
+        overlay = document.createElement('div');
+        overlay.className = 'mermaid-overlay';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', labels.dialog);
+        overlay.innerHTML =
+          '<div class="mermaid-overlay__content">' +
+            '<button type="button" class="mermaid-overlay__close">' + labels.close + '</button>' +
+            '<div class="mermaid-overlay__scroll"></div>' +
+          '</div>';
+        document.body.appendChild(overlay);
+        overlayScroll = overlay.querySelector('.mermaid-overlay__scroll');
+        const closeButton = overlay.querySelector('.mermaid-overlay__close');
+        closeButton?.addEventListener('click', () => {
+          closeOverlay();
+        });
+        overlay.addEventListener('click', (event) => {
+          if (event.target === overlay) {
+            closeOverlay();
+          }
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && overlay?.classList.contains('mermaid-overlay--visible')) {
+            closeOverlay();
+          }
+        });
+      };
+
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: document.body?.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+      });
+      const diagrams = Array.from(document.querySelectorAll('.post-body pre.mermaid'));
+      for (const diagram of diagrams) {
+        try {
+          await mermaid.run({ nodes: [diagram] });
+        } catch (error) {
+          console.error('Unable to render Mermaid diagram', error);
+          diagram.classList.add('mermaid--failed');
+        }
+      }
+
+      diagrams.forEach((diagram) => {
+        if (diagram.parentElement?.classList.contains('mermaid-diagram')) {
+          return;
+        }
+        const wrapper = document.createElement('div');
+        wrapper.className = 'mermaid-diagram';
+        diagram.parentNode.insertBefore(wrapper, diagram);
+        wrapper.appendChild(diagram);
+
+        const expandButton = document.createElement('button');
+        expandButton.type = 'button';
+        expandButton.className = 'mermaid-diagram__expand';
+        expandButton.innerHTML = '<span aria-hidden="true">⤢</span> ' + labels.expand;
+        expandButton.setAttribute('aria-label', labels.expand);
+        const openDiagram = (trigger) => {
+          ensureOverlay();
+          if (!overlay || !overlayScroll) {
+            return;
+          }
+          lastTrigger = trigger;
+          overlayScroll.innerHTML = '';
+          const clone = diagram.cloneNode(true);
+          overlayScroll.appendChild(clone);
+          overlay.classList.add('mermaid-overlay--visible');
+          document.body.classList.add('no-scroll');
+
+          const cloneSvg = clone.querySelector('svg');
+          const viewBox = cloneSvg?.viewBox?.baseVal;
+          if (cloneSvg && viewBox?.width > 0 && viewBox?.height > 0) {
+            const scrollStyles = window.getComputedStyle(overlayScroll);
+            const horizontalPadding =
+              (Number.parseFloat(scrollStyles.paddingLeft) || 0) +
+              (Number.parseFloat(scrollStyles.paddingRight) || 0);
+            const availableWidth = Math.max(320, overlayScroll.clientWidth - horizontalPadding);
+            const availableHeight = Math.max(320, window.innerHeight - 140);
+            const widthAtAvailableHeight = availableHeight * (viewBox.width / viewBox.height);
+            const targetWidth = Math.max(
+              viewBox.width,
+              Math.min(availableWidth, widthAtAvailableHeight),
+            );
+
+            clone.style.width = Math.ceil(targetWidth) + 'px';
+            clone.style.maxWidth = 'none';
+            cloneSvg.style.width = '100%';
+            cloneSvg.style.maxWidth = 'none';
+            cloneSvg.style.height = 'auto';
+          }
+
+          overlay.querySelector('.mermaid-overlay__close')?.focus();
+        };
+        expandButton.addEventListener('click', () => openDiagram(expandButton));
+        diagram.addEventListener('click', (event) => {
+          if (window.matchMedia('(max-width: 720px)').matches && !event.target.closest('a, button')) {
+            openDiagram(expandButton);
+          }
+        });
+        wrapper.appendChild(expandButton);
+      });
+    }
+  </script>
+</head>
+<body data-theme="dark">
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="site-header__left">
+        <a class="logo" href="../../../index.html">
+          <img src="../../../Assets/Logo.png" alt="" class="logo-img" width="36" height="36">
+          <span class="logo-text">Mirko Calcaterra</span>
+        </a>
+        <nav class="site-nav" aria-label="Navigazione">
+          <a href="../../../blog/index.html">Blog</a>
+        </nav>
+      </div>
+      <div class="header-controls">
+        <button class="lang-btn" type="button">EN</button>
+        <button class="theme-toggle" type="button" aria-label="Cambia tema" title="Cambia tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <article class="post">
+      <header class="post-hero">
+        <h1 class="post-hero__title">Dove va un file quando lo dai a un’AI?</h1>
+        <div class="post-hero__author">
+          <img class="post-hero__avatar" src="../../../Assets/profile.webp" alt="" width="40" height="40">
+          <div class="post-hero__author-text">
+            <span class="post-hero__author-name">Mirko Calcaterra</span>
+            <span class="post-hero__author-meta"><time datetime="2026-12-22">22 dicembre 2026</time> · 15 min · Privacy</span>
+          </div>
+        </div>
+      </header>
+      <section class="post-layout">
+        <aside class="post-toc" data-collapsed="false">
+        <div class="post-toc__header">
+          <div class="post-toc__title" data-it="Indice" data-en="Table of contents">Indice</div>
+          <button class="post-toc__toggle" type="button" aria-expanded="true" aria-label="Nascondi indice">
+            <span class="post-toc__toggle-text">Indice</span>
+            <svg class="post-toc__toggle-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="post-toc__content">
+          <ul class="post-toc__list">
+    <li class="post-toc__item" data-depth="0">
+          <a class="post-toc__link" href="#da-dove-partiamo">
+            <span class="post-toc__number">1</span>
+            <span class="post-toc__text">Da dove partiamo?</span>
+          </a>
+          <ul class="post-toc__list post-toc__sublist">
+    <li class="post-toc__item" data-depth="1">
+          <a class="post-toc__link" href="#primo-percorso-scarico-il-rapporto-e-lo-allego">
+            <span class="post-toc__number">1.1</span>
+            <span class="post-toc__text">Primo percorso: scarico il rapporto e lo allego</span>
+          </a>
+
+        </li><li class="post-toc__item" data-depth="1">
+          <a class="post-toc__link" href="#secondo-percorso-lascio-il-rapporto-dov-e-chiedo-a-claude-di-leggerlo">
+            <span class="post-toc__number">1.2</span>
+            <span class="post-toc__text">Secondo percorso: lascio il rapporto dov’è e chiedo a Claude di leggerlo</span>
+          </a>
+
+        </li>
+  </ul>
+        </li><li class="post-toc__item" data-depth="0">
+          <a class="post-toc__link" href="#ok-ma-in-quale-paese-finisce-il-dato">
+            <span class="post-toc__number">2</span>
+            <span class="post-toc__text">Ok, ma in quale Paese finisce il dato?</span>
+          </a>
+          <ul class="post-toc__list post-toc__sublist">
+    <li class="post-toc__item" data-depth="1">
+          <a class="post-toc__link" href="#residenza-a-riposo">
+            <span class="post-toc__number">2.1</span>
+            <span class="post-toc__text">Residenza a riposo</span>
+          </a>
+
+        </li><li class="post-toc__item" data-depth="1">
+          <a class="post-toc__link" href="#regione-di-elaborazione">
+            <span class="post-toc__number">2.2</span>
+            <span class="post-toc__text">Regione di elaborazione</span>
+          </a>
+
+        </li><li class="post-toc__item" data-depth="1">
+          <a class="post-toc__link" href="#trasferimenti-fra-servizi">
+            <span class="post-toc__number">2.3</span>
+            <span class="post-toc__text">Trasferimenti fra servizi</span>
+          </a>
+
+        </li><li class="post-toc__item" data-depth="1">
+          <a class="post-toc__link" href="#addestramento">
+            <span class="post-toc__number">2.4</span>
+            <span class="post-toc__text">Addestramento</span>
+          </a>
+
+        </li>
+  </ul>
+        </li><li class="post-toc__item" data-depth="0">
+          <a class="post-toc__link" href="#le-tracce-meno-visibili">
+            <span class="post-toc__number">3</span>
+            <span class="post-toc__text">Le tracce meno visibili</span>
+          </a>
+
+        </li><li class="post-toc__item" data-depth="0">
+          <a class="post-toc__link" href="#cancello-la-chat-oppure-revoco-il-connettore">
+            <span class="post-toc__number">4</span>
+            <span class="post-toc__text">Cancello la chat, oppure revoco il connettore?</span>
+          </a>
+
+        </li><li class="post-toc__item" data-depth="0">
+          <a class="post-toc__link" href="#e-per-laddestramento">
+            <span class="post-toc__number">5</span>
+            <span class="post-toc__text">E per l’addestramento?</span>
+          </a>
+
+        </li><li class="post-toc__item" data-depth="0">
+          <a class="post-toc__link" href="#prima-di-collegare-un-archivio-di-lavoro">
+            <span class="post-toc__number">6</span>
+            <span class="post-toc__text">Prima di collegare un archivio di lavoro</span>
+          </a>
+          <ul class="post-toc__list post-toc__sublist">
+    <li class="post-toc__item" data-depth="1">
+          <a class="post-toc__link" href="#le-domande-che-farei-a-it-e-al-fornitore">
+            <span class="post-toc__number">6.1</span>
+            <span class="post-toc__text">Le domande che farei a IT e al fornitore</span>
+          </a>
+
+        </li>
+  </ul>
+        </li><li class="post-toc__item" data-depth="0">
+          <a class="post-toc__link" href="#fonti-ufficiali-e-note-di-lettura">
+            <span class="post-toc__number">7</span>
+            <span class="post-toc__text">Fonti ufficiali e note di lettura</span>
+          </a>
+
+        </li>
+  </ul>
+        </div>
+      </aside>
+        <div class="post-body">
+          <p>Latito su questo blog da mesi, è vero. In questi mesi ho accettato e ora concluso un&#39;esperienza come scoutman in serie A3. Però sono successe cose che non mi sono piaciute, per cui sono tornato alla mia vecchia vita da scrittore 😜.</p>
+<p>Scherzi a parte, bando alle ciance. Immaginiamo di lavorare per una società di ingegneria che ha appena concluso una serie di prove su un componente. Il rapporto tecnico, un PDF di 24 pagine, si trova in una raccolta documenti di SharePoint. A pagina 17 compare il valore che ci serve: <strong>18,4 kN</strong>, il carico massimo registrato durante una prova. Nel resto del fascicolo ci sono disegni, condizioni sperimentali e informazioni che il cliente considera riservate.</p>
+<p>Dobbiamo scrivere una risposta a un collega. Apriamo Claude Team e gli chiediamo:</p>
+<blockquote>
+<p>Prendi dal rapporto il carico massimo della prova, indicami la pagina e formula una risposta di due righe, riportando il valore e l’unità di misura.</p>
+</blockquote>
+<p>Possiamo scaricare il PDF da SharePoint e allegarlo alla chat. Oppure possiamo collegare il nostro account Microsoft 365 a Claude e chiedergli di andarlo a leggere. Il risultato che vediamo sullo schermo potrebbe essere identico. Il tragitto del dato, però, cambia! Eccome se cambia!</p>
+<blockquote>
+<p>Il rapporto che vediamo ora, come anche il valore e il cliente sono inventati. Per seguire il percorso usiamo la documentazione pubblica di Microsoft e Anthropic, senza attribuire al piano Team le garanzie dell’API o di Enterprise. Assumiamo una chat web ordinaria, non in incognito, un account Microsoft 365 aziendale e il connettore nativo abilitato con gli strumenti di scrittura bloccati. Per delimitare il caso escludiamo Claude Duet e le richieste pianificate. Segnaleremo a parte ciò che cambia se entrano in gioco altre funzionalità!</p>
+</blockquote>
+<h2 id="da-dove-partiamo">Da dove partiamo?</h2>
+<p>Prima di tutto, vediamo da dove parte il rapporto. Nel nostro esempio il tenant Microsoft 365 è registrato in area europea e rientra nella EU Data Boundary: Microsoft si impegna a conservare e trattare i dati entro quel perimetro, pur con alcune eccezioni (e senza che questo basti da solo a rispettare vincoli più stretti, come “solo in Italia”). La collocazione effettiva dei file va comunque verificata nella Data Location Card del centro di amministrazione. <span class="refs"><a href="https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-data-location-card?view=o365-worldwide#understanding-the-data-location-card" title="Microsoft Learn · Data Location Card, geografia corrente e impegnata">[M1]</a><a href="https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-eu-data-boundary?view=o365-worldwide#configure-microsoft-365-for-the-eu-data-boundary" title="Microsoft Learn · EU Data Boundary per Microsoft 365, configurazione e ambito">[M2]</a></span></p>
+<p>Il punto che ci serve per entrambi i percorsi, però, è un altro: quel confine vale finché il dato resta nei servizi coperti da Microsoft. Non impedisce i trasferimenti fuori dal perimetro avviati volontariamente da utenti o amministratori, per esempio collegando un servizio di terze parti. Appena il contenuto passa a un altro fornitore, valgono le condizioni di quest’ultimo. <span class="refs"><a href="https://learn.microsoft.com/privacy/eudb/eu-data-boundary-transfers-for-all-services#customer-initiated-data-transfers" title="Microsoft Learn · Trasferimenti avviati dal cliente">[M3]</a></span></p>
+<h3 id="primo-percorso-scarico-il-rapporto-e-lo-allego">Primo percorso: scarico il rapporto e lo allego</h3>
+<p>In questo primo caso scarichiamo prima il report da sharepoint e lo alleghiamo su claude online, guardiamo lo schema:</p>
+<figure class="article-figure">
+  <img src="../../../Assets/dove-va-un-file-ai/percorso-a-upload-manuale.svg" alt="Percorso A: scaricamento manuale da SharePoint, copia locale sul dispositivo e upload del PDF in Claude Team">
+  <figcaption>Figura 1. Il percorso dell’upload manuale (schema originale, semplificato). <span class="refs"><a href="https://support.microsoft.com/en-us/onedrive/download-files-and-folders-from-onedrive-or-sharepoint" title="Microsoft Support · Scaricare da SharePoint sul computer">[M4]</a><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude#h_8822bc74cd" title="Claude Help · Caricamento di file nella chat">[A1]</a><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude#h_466b8a2970" title="Claude Help · Elaborazione dei PDF">[A2]</a><a href="https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them#h_371160f97b" title="Claude Help · Conservazione di file allegati o salvati nelle chat">[A3]</a><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#5-where-does-our-data-live-and-who-else-handles-it" title="Claude Academy · Guida scritta per Team, § 5: geografia">[A4]</a></span></figcaption>
+</figure>
+
+<p><strong>Il download.</strong> Una volta scaricato da SharePoint il PDF sul computer ho un originale nella raccolta documenti Microsoft e una copia nella cartella che ho scelto sul dispositivo. Ricordiamo che la copia locale ha una vita propria: potrebbe essere sincronizzata con un’altra cartella o finire in un backup, a seconda di come il dispositivo è configurato. <span class="refs"><a href="https://support.microsoft.com/en-us/onedrive/download-files-and-folders-from-onedrive-or-sharepoint" title="Microsoft Support · Scaricare da SharePoint sul computer">[M4]</a></span></p>
+<p><strong>L’upload.</strong> Seleziono quel PDF e lo allego alla chat. Il documento, non solo il valore a pagina 17, viene fornito al servizio Claude. Da qui in avanti entra nel perimetro Anthropic. La guida di Claude descrive l’analisi sia del testo sia degli elementi visivi per PDF fino a 100 pagine (oltre le 100 pagine viene analizzato solo il testo); il nostro rapporto simulato rientra in tale intervallo. La richiesta e il documento permettono al servizio di costruire il contesto della risposta. Non sappiamo però quante pagine vengano effettivamente presentate al modello in quella singola elaborazione, né la topologia precisa del parser, delle code e delle eventuali copie temporanee. <span class="refs"><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude#h_8822bc74cd" title="Claude Help · Caricamento di file nella chat">[A1]</a><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude#h_466b8a2970" title="Claude Help · Elaborazione dei PDF">[A2]</a></span></p>
+<p><strong>La risposta.</strong> Claude potrebbe scrivere: «Il carico massimo rilevato durante la prova è di 18,4 kN, come riportato a pagina 17 del rapporto». Quel valore, magari accompagnato da una frase che ne svela il significato tecnico, diventa a sua volta informazione da proteggere. Claude documenta che gli allegati e i file salvati in una chat rimangono associati alla conversazione e seguono le relative regole di conservazione. <span class="refs"><a href="https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them#h_371160f97b" title="Claude Help · Conservazione di file allegati o salvati nelle chat">[A3]</a></span></p>
+<p>Sembra una banalità, ma una cosa è poter accedere a un fascicolo, un’altra è essere autorizzati a consegnarlo a un fornitore esterno!</p>
+<h3 id="secondo-percorso-lascio-il-rapporto-dov-e-chiedo-a-claude-di-leggerlo">Secondo percorso: lascio il rapporto dov’è e chiedo a Claude di leggerlo</h3>
+<p>A questo punto entra in gioco il connettore Microsoft 365. Vale la pena soffermarsi sulla parola “connettore”. Siamo abituati a pensare che collegare un archivio significhi consultarlo da lontano, come se il dato rimanesse sempre dentro il sistema di origine. Ecco, per il documento originale questo è vero; per il contenuto che serve a generare la risposta, bisogna vedere cosa accade dietro le quinte!</p>
+<p><strong>La connessione.</strong> In Claude Team l’Owner abilita Microsoft 365 per l’organizzazione. Un Global Administrator di Microsoft Entra concede il consenso per il tenant, poi l’utente accede con il proprio account aziendale. Decidiamo di mantenere il connettore in sola lettura, bloccando esplicitamente gli strumenti di scrittura. <span class="refs"><a href="https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector#h_13e4d03c49" title="Claude Help · Configurazione del connettore Microsoft 365">[A7]</a><a href="https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector#h_0fe490eb1f" title="Claude Help · Permessi e blocco esplicito degli strumenti di scrittura">[A8]</a></span></p>
+<p>L’autenticazione avviene presso Microsoft. Il flusso OAuth usa token, con uno scambio On-Behalf-Of per ottenere il token Microsoft Graph a nome dell’utente. L’architettura descritta da Anthropic mostra che il semplice collegamento non legge ancora il documento. <span class="refs"><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_887146248e" title="Claude Help · Connettore Microsoft 365, architettura e accesso su richiesta">[A9]</a><a href="https://assets.marketplace.awsstatic.com/vendor-trust/prod/documents/c468b48a-84df-43a4-8c46-8870630108a7/31c296465a4cb38acf5fd47c55f09665024ae345f4a587db39046f7815d0d73d.pdf#page=1" title="Anthropic · Microsoft 365 connector for Claude: architecture and data flows, settembre 2026, p. 1">[A12]</a></span></p>
+<figure class="article-figure">
+  <img src="../../../Assets/dove-va-un-file-ai/percorso-b-connettore-m365.svg" alt="Percorso B: lettura tramite connettore Microsoft 365 con Microsoft Graph, Connettore MCP Anthropic, Claude, chat conservata e copia originale eventuale">
+  <figcaption>Figura 2. Schema originale ispirato all’architettura pubblica Anthropic di settembre 2026 e aggiornato con il ramo relativo alle copie salvate, descritto dalla guida corrente. <span class="refs"><a href="https://assets.marketplace.awsstatic.com/vendor-trust/prod/documents/c468b48a-84df-43a4-8c46-8870630108a7/31c296465a4cb38acf5fd47c55f09665024ae345f4a587db39046f7815d0d73d.pdf#page=2" title="Anthropic · Microsoft 365 connector for Claude: architecture and data flows, settembre 2026, p. 2">[A13]</a><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_374357d486" title="Claude Help · Risultati conservati e copie nel flusso del connettore">[A14]</a><a href="https://trust.anthropic.com/resources?name=microsoft-365-connector-for-claude%3A-architecture-and-data-flows&amp;s=z7e632bdv3hjh3j4bufuzn" title="Anthropic Trust Center · Scheda architettura del connettore">[A35]</a></span></figcaption>
+</figure>
+
+<p><strong>La ricerca.</strong> Claude può invocare gli strumenti di ricerca di SharePoint o di lettura di una risorsa, che passano per il servizio MCP gestito da Anthropic e da lì a Microsoft Graph. Graph verifica i permessi delegati dell’utente. I permessi citati per la ricerca comprendono <code>Sites.Read.All</code> e <code>Files.Read.All</code>: la ricerca è estesa a quanto l’utente può già consultare nel tenant e non è possibile circoscrivere questo connettore a un elenco di siti SharePoint con <code>Sites.Selected</code>. <span class="refs"><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_9d69f35a46" title="Claude Help · Microsoft 365, permessi delegati e ambito SharePoint">[A10]</a><a href="https://assets.marketplace.awsstatic.com/vendor-trust/prod/documents/c468b48a-84df-43a4-8c46-8870630108a7/31c296465a4cb38acf5fd47c55f09665024ae345f4a587db39046f7815d0d73d.pdf#page=2" title="Anthropic · Microsoft 365 connector for Claude: architecture and data flows, settembre 2026, p. 2">[A13]</a></span></p>
+<p><strong>Il recupero.</strong> Il documento originale rimane nel tenant.</p>
+<blockquote>
+<p>Se Claude Duet è attivo, la guida contempla anche controlli periodici sulle app collegate; nel nostro esempio lo abbiamo escluso. </p>
+</blockquote>
+<p>Graph restituisce il contenuto al connettore, che a sua volta estrae il testo e lo inoltra a Claude per elaborare la risposta. La documentazione non chiarisce però quanto testo venga effettivamente estratto nel nostro caso, se Graph trasferisca l’intero PDF o solo una sua porzione per ciascuna modalità di lettura, né la regione fisica in cui operano connettore e parser. <span class="refs"><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_887146248e" title="Claude Help · Connettore Microsoft 365, architettura e accesso su richiesta">[A9]</a><a href="https://assets.marketplace.awsstatic.com/vendor-trust/prod/documents/c468b48a-84df-43a4-8c46-8870630108a7/31c296465a4cb38acf5fd47c55f09665024ae345f4a587db39046f7815d0d73d.pdf#page=2" title="Anthropic · Microsoft 365 connector for Claude: architecture and data flows, settembre 2026, p. 2">[A13]</a></span></p>
+<p>Non possiamo pertanto dedurre che al modello arrivino soltanto i caratteri necessari per formulare la risposta. È anche possibile, per alcuni file e organizzazioni, che Claude richieda il file originale al connettore e ne salvi una copia fuori da Microsoft 365, nell’ambiente cloud o comunque dove sta operando. La guida descrive questa capacità come in distribuzione graduale. Specifica anche che può avvenire con l’opzione <em>File downloads from connectors</em> disattivata! <span class="refs"><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_887146248e" title="Claude Help · Connettore Microsoft 365, architettura e accesso su richiesta">[A9]</a><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_374357d486" title="Claude Help · Risultati conservati e copie nel flusso del connettore">[A14]</a><a href="https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them#h_9048c746a2" title="Claude Help · File generici e strumenti nativi di Microsoft 365">[A37]</a></span></p>
+<p><strong>La risposta e ciò che rimane.</strong> La richiesta temporanea viene ripulita al termine della risposta; i risultati delle chiamate agli strumenti che fanno parte delle chat conservate, invece, restano. Chi ha avviato la chat vede il risultato dello strumento e la risposta. Se condivide la chat, gli altri vedono la risposta che incorpora il dato, non il risultato grezzo dello strumento; i colleghi dell’organizzazione potrebbero inoltre accedere ai file che Claude ha fornito nella chat. Una copia salvata fuori da Microsoft 365 non cambia se in SharePoint si revoca un permesso, si elimina l’originale o si modifica una policy di conservazione o DLP. <span class="refs"><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_374357d486" title="Claude Help · Risultati conservati e copie nel flusso del connettore">[A14]</a><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#6-what-happens-when-we-connect-claude-to-our-other-systems-or-use-skills" title="Claude Academy · Team, § 6: dati recuperati e conservazione">[A15]</a></span></p>
+<blockquote>
+<p><strong>In sintesi:</strong> il connettore evita il passaggio manuale del PDF dal computer, e usa i permessi del servizio di origine. Non abbiamo però dimostrato che minimizzi automaticamente ogni dato trasferito, né che il contenuto ottenuto resti nel perimetro Microsoft.</p>
+</blockquote>
+<h2 id="ok-ma-in-quale-paese-finisce-il-dato">Ok, ma in quale Paese finisce il dato?</h2>
+<p>Qui si sovrappongono quattro domande che in azienda bisognerebbe tenere separate.</p>
+<h3 id="residenza-a-riposo">Residenza a riposo</h3>
+<p>La residenza a riposo è la collocazione dei dati conservati, come file, cronologie e altre informazioni persistenti. Se leggi attentamente la guida ufficiale della Claude Academy, esplicitamente scritta per Team con precisazioni per Enterprise, indica gli Stati Uniti come luogo di conservazione standard! Il documento SharePoint può quindi restare in Europa mentre i dati della conversazione Claude sono conservati negli USA (🇺🇸). <span class="refs"><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#5-where-does-our-data-live-and-who-else-handles-it" title="Claude Academy · Guida scritta per Team, § 5: geografia">[A4]</a><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#6-what-happens-when-we-connect-claude-to-our-other-systems-or-use-skills" title="Claude Academy · Team, § 6: dati recuperati e conservazione">[A15]</a></span></p>
+<h3 id="regione-di-elaborazione">Regione di elaborazione</h3>
+<p>La regione di elaborazione è dove viene eseguito il lavoro, per esempio l’inferenza del modello. Anthropic indica che, nella configurazione standard commerciale, il traffico può essere instradato verso Stati Uniti, Europa, Asia e Australia. La regione effettiva della nostra richiesta non è specificata. Il controllo US-only è riservato ai piani Enterprise con fatturazione a consumo e non compare in Team. Qui non considero il caso API-only<span class="refs"><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#5-where-does-our-data-live-and-who-else-handles-it" title="Claude Academy · Guida scritta per Team, § 5: geografia">[A4]</a><a href="https://privacy.claude.com/en/articles/7996890-where-are-your-servers-located-do-you-host-your-models-on-eu-servers" title="Anthropic Privacy Center · Routing commerciale e ubicazione dei server">[A5]</a><a href="https://support.claude.com/en/articles/15422948-enable-us-only-inference-for-your-organization#h_426804577b" title="Claude Help · US-only inference: chi può configurarla">[A6]</a></span></p>
+<h3 id="trasferimenti-fra-servizi">Trasferimenti fra servizi</h3>
+<p>Qui intendo gli spostamenti di contenuto o metadati fra sistemi distinti. Nel primo percorso il PDF passa dal computer ad Anthropic; nel secondo il servizio connettore recupera risultati da Graph, li trasferisce a Claude e può produrre una copia. Le infrastrutture dei servizi connessi hanno condizioni e ubicazioni proprie. Un vincolo sulla regione del modello non stabilisce automaticamente quella di tutti gli strumenti però. Per questo ora lascio giusto un paio difonti utili 😜<span class="refs"><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude#h_8822bc74cd" title="Claude Help · Caricamento di file nella chat">[A1]</a><a href="https://assets.marketplace.awsstatic.com/vendor-trust/prod/documents/c468b48a-84df-43a4-8c46-8870630108a7/31c296465a4cb38acf5fd47c55f09665024ae345f4a587db39046f7815d0d73d.pdf#page=2" title="Anthropic · Microsoft 365 connector for Claude: architecture and data flows, settembre 2026, p. 2">[A13]</a><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_374357d486" title="Claude Help · Risultati conservati e copie nel flusso del connettore">[A14]</a><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities#h_f35bc1fd02" title="Claude Help · Connettori, sicurezza e infrastruttura dei servizi collegati">[A34]</a><a href="https://learn.microsoft.com/privacy/eudb/eu-data-boundary-transfers-for-all-services#customer-initiated-data-transfers" title="Microsoft Learn · Trasferimenti avviati dal cliente">[M3]</a></span></p>
+<h3 id="addestramento">Addestramento</h3>
+<p>Riguarda l’impiego delle informazioni per sviluppare i modelli, un’attività ulteriore rispetto a rispondere alla domanda. Secondo Anthropic, per account Team input, output, file e dati connessi non vengono utilizzati per addestramento per impostazione predefinita. Il servizio può tuttavia conservare ed elaborare quelle informazioni per fornire il prodotto. <span class="refs"><a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" title="Anthropic Privacy Center · Addestramento e feedback commerciali">[A18]</a><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#2-is-our-data-used-to-train-claude" title="Claude Academy · Team, § 2: file e dati connessi">[A20]</a></span></p>
+<p>Un cliente potrebbe autorizzare il trattamento da parte di un fornitore, pur vietando che i documenti siano usati per addestrare modelli. Un secondo cliente potrebbe richiedere anche che ogni copia, elaborazione, log e trasferimento rimangano nell’Unione europea. Sono due condizioni diverse. Per la seconda, non userei Claude Team standard per quel rapporto sulla base delle garanzie pubbliche sopra descritte: il dato conservato negli Stati Uniti è già incompatibile con un vincolo geografico assoluto applicato alla conversazione. Il giudizio cambia solo se il contratto del cliente prevede un perimetro diverso o se esistono condizioni specifiche comprovate per quel servizio.</p>
+<h2 id="le-tracce-meno-visibili">Le tracce meno visibili</h2>
+<p>Ok la chat, ma ci sono cose che andrebbero viste per bene prima di andare avanti!</p>
+<p><strong>Log Microsoft 365.</strong> Microsoft documenta eventi quali accesso e scaricamento di file in SharePoint. Anthropic precisa inoltre nella guida del connettore che le chiamate Graph sono registrate nell’audit Microsoft 365, con informazioni come utente, data, operazione e risorsa. Non è affermato che il PDF integrale finisca in questi log. In Microsoft Purview Audit Standard, con licenze e configurazione idonee, la durata ordinaria degli eventi è di 180 giorni; in Audit Premium gli eventi SharePoint dei soggetti con licenza idonea sono normalmente conservati per un anno, salvo policy applicabili. <span class="refs"><a href="https://learn.microsoft.com/en-us/purview/audit-log-activities#file-and-page-activities" title="Microsoft Learn · Attività di audit di SharePoint e OneDrive">[M5]</a><a href="https://learn.microsoft.com/en-us/purview/audit-log-retention-policies#default-audit-log-retention-policy-in-audit-premium" title="Microsoft Learn · Conservazione audit Standard e Premium">[M6]</a><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_a57e7d5c22" title="Claude Help · Audit logging per Microsoft 365 e Anthropic">[A23]</a></span></p>
+<p><strong>Log Anthropic.</strong> Il white paper del connettore specifica che i log del servizio MCP contengono metadati di richiesta, non il contenuto! La guida menziona anche log di autenticazione ed esecuzione degli strumenti. Non estenderei la frase sui metadati a tutti i sistemi di logging Anthropic: durata, geografia e schema completo dei diversi registri non sono chiariti per questo caso. La disponibilità degli audit log amministrativi e della Compliance API documentata per Enterprise non è una garanzia per Team. <span class="refs"><a href="https://assets.marketplace.awsstatic.com/vendor-trust/prod/documents/c468b48a-84df-43a4-8c46-8870630108a7/31c296465a4cb38acf5fd47c55f09665024ae345f4a587db39046f7815d0d73d.pdf#page=2" title="Anthropic · Microsoft 365 connector for Claude: architecture and data flows, settembre 2026, p. 2">[A13]</a><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_a57e7d5c22" title="Claude Help · Audit logging per Microsoft 365 e Anthropic">[A23]</a><a href="https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan#h_eb7b9b4ebf" title="Claude Help · Enterprise, funzionalità di audit e Compliance API">[A24]</a></span></p>
+<p><strong>Output ed esportazioni.</strong> Una risposta condivisa, copiata in una mail o scaricata come documento rimane leggibile nel luogo dove è stata portata. È una deduzione operativa, non un’affermazione su una specifica funzione. Inoltre, nei piani Team ed Enterprise il Primary Owner può esportare dati dell’organizzazione, comprese le conversazioni; e se è attiva la nuova esperienza di memoria, cancellare una chat non cancella automaticamente le eventuali voci di memoria generate a partire da essa. Il numero della nostra prova potrebbe non essere mai memorizzato, ma la possibilità va tenuta presente. <span class="refs"><a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_c4b89f1791" title="Claude Help · Nuova memoria e cancellazione della chat">[A28]</a><a href="https://support.claude.com/en/articles/10593882-share-and-unshare-chats#h_2734fe6ba7" title="Claude Help · Condivisione di chat e allegati">[A29]</a><a href="https://support.claude.com/en/articles/13346720-export-your-organization-s-data" title="Claude Help · Esportazione dei dati dell’organizzazione">[A30]</a><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#3-who-can-see-our-conversations" title="Claude Academy · § 3, accesso alle conversazioni e condivisione">[A36]</a></span></p>
+<h2 id="cancello-la-chat-oppure-revoco-il-connettore">Cancello la chat, oppure revoco il connettore?</h2>
+<figure class="article-figure">
+  <img src="../../../Assets/dove-va-un-file-ai/percorso-c-cancellazione-e-revoca.svg" alt="Matrice di persistenza e revoca delle autorizzazioni">
+<figcaption>Figura 3. Due azioni con effetti diversi. I tempi indicati riguardano il regime ordinario di Claude Team; i file in contenitori separati, memoria, feedback ed export richiedono verifiche distinte. <span class="refs"><a href="https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them#h_371160f97b" title="Claude Help · Conservazione di file allegati o salvati nelle chat">[A3]</a><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_374357d486" title="Claude Help · Risultati conservati e copie nel flusso del connettore">[A14]</a><a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data#h_fb782701dc" title="Anthropic Privacy Center · Conservazione commerciale ordinaria">[A16]</a><a href="https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization#h_9b75be9240" title="Claude Help · Team, cancellazione e sessioni cloud">[A22]</a><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_a57e7d5c22" title="Claude Help · Team/Enterprise, revoca del connettore">[A25]</a><a href="https://support.claude.com/en/articles/15183774-connect-to-microsoft-365#h_a84b43040b" title="Claude Help · Disconnessione del connettore da un account aziendale">[A26]</a><a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_c4b89f1791" title="Claude Help · Nuova memoria e cancellazione della chat">[A28]</a></span></figcaption>
+</figure>
+
+<p><strong>Cancellare la chat.</strong> Per le conversazioni ordinarie conservate in Team non è previsto un normale termine di autocancellazione; rimangono finché l’utente non le cancella. A quel punto spariscono subito dalla cronologia e, secondo la retention commerciale standard, dai sistemi di conservazione di backend entro 30 giorni. Gli allegati e i file salvati associati alla chat seguono queste regole. Se la chat aveva avviato una sessione cloud nella nuova esperienza unificata, la cancellazione rimuove anche quella sessione e le trascrizioni; sessioni Cowork avviate separatamente, attività pianificate e cronologia locale possono invece avere un ciclo distinto. <span class="refs"><a href="https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them#h_371160f97b" title="Claude Help · Conservazione di file allegati o salvati nelle chat">[A3]</a><a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data#h_fb782701dc" title="Anthropic Privacy Center · Conservazione commerciale ordinaria">[A16]</a><a href="https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization#h_9b75be9240" title="Claude Help · Team, cancellazione e sessioni cloud">[A22]</a><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#4-how-long-is-data-kept-and-can-we-delete-it" title="Claude Academy · Team, § 4: durata della cronologia">[A33]</a></span></p>
+<p>Le eccezioni contano: in caso di contenuti segnalati dai sistemi di sicurezza per violazioni della Usage Policy, Anthropic prevede una conservazione degli input e output fino a due anni e dei punteggi di classificazione fino a sette anni. Possono inoltre valere obblighi legali e condizioni contrattuali particolari. Non sarebbe corretto promettere la cancellazione di ogni traccia a trenta giorni. <span class="refs"><a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data#h_f745861b74" title="Anthropic Privacy Center · Eccezioni per violazioni e obblighi legali">[A17]</a></span></p>
+<p>Cancellando la conversazione non elimino il rapporto originale; neppure la copia sul mio computer o un documento che ho già inviato altrove. E se il connettore è ancora abilitato, posso continuare a recuperare nuovi dati in un’altra conversazione. Sono azioni su sistemi distinti. <span class="refs"><a href="https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them#h_371160f97b" title="Claude Help · Conservazione di file allegati o salvati nelle chat">[A3]</a><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_a57e7d5c22" title="Claude Help · Team/Enterprise, revoca del connettore">[A25]</a></span></p>
+<p><strong>Revocare il connettore.</strong> Il singolo utente può scollegare Microsoft 365; la connessione successiva non richiede un nuovo consenso dell’amministratore se quello precedente è ancora valido. L’Owner di Claude può disattivare il connettore per l’organizzazione. L’amministratore Entra può invece revocare autorizzazioni specifiche o tutte quelle concesse. Alcuni permessi Graph si sovrappongono: la sola revoca di <code>Sites.Read.All</code> non esclude ogni lettura dei file SharePoint, se altri grant la consentono. I consensi concessi individualmente possono richiedere una revoca distinta. <span class="refs"><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_a57e7d5c22" title="Claude Help · Team/Enterprise, revoca del connettore">[A25]</a><a href="https://support.claude.com/en/articles/15183774-connect-to-microsoft-365#h_a84b43040b" title="Claude Help · Disconnessione del connettore da un account aziendale">[A26]</a><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_9d69f35a46" title="Claude Help · Revoca granulare, autorizzazioni sovrapposte">[A27]</a><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions#review-and-revoke-permissions-in-the-microsoft-entra-admin-center" title="Microsoft Learn · Revocare i permessi delle applicazioni enterprise">[M7]</a></span></p>
+<p>Revocare l’accesso serve a interrompere l’accesso futuro. Non c’è una promessa documentata di cancellazione retroattiva delle risposte o dei dati già salvati in Claude. Anzi, la guida precisa che una copia esterna a Microsoft 365 non segue automaticamente le variazioni di accesso e conservazione dell’originale. Bisogna dunque gestire separatamente la connessione, le copie, la chat e gli eventuali sistemi che hanno ricevuto l’output. <span class="refs"><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_374357d486" title="Claude Help · Risultati conservati e copie nel flusso del connettore">[A14]</a><a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data#h_fb782701dc" title="Anthropic Privacy Center · Conservazione commerciale ordinaria">[A16]</a><a href="https://support.claude.com/en/articles/15183774-connect-to-microsoft-365#h_a84b43040b" title="Claude Help · Disconnessione del connettore da un account aziendale">[A26]</a></span></p>
+<h2 id="e-per-laddestramento">E per l’addestramento?</h2>
+<p>Torniamo alla domanda che spesso genera il timore iniziale: quel numero diventerà parte dei dati usati per addestrare Claude? Nella configurazione standard di Team, Anthropic dichiara di non usare i dati commerciali per l’addestramento, comprese le conversazioni e i contenuti dei file. Ci sono però eccezioni in caso di autorizzazione esplicita, segnalazioni di bug e feedback. <span class="refs"><a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" title="Anthropic Privacy Center · Addestramento e feedback commerciali">[A18]</a><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#2-is-our-data-used-to-train-claude" title="Claude Academy · Team, § 2: file e dati connessi">[A20]</a><a href="https://www.anthropic.com/legal/commercial-terms#b-customer-content" title="Anthropic · Commercial Terms, § B ed E: contenuti e riservatezza">[A38]</a></span></p>
+<p>La documentazione del Privacy Center dettaglia il caso del pollice alzato o abbassato: la conversazione associata al feedback può essere mantenuta fino a cinque anni e impiegata anche per l’addestramento. L’invio di feedback esclude il contenuto grezzo recuperato dai connettori; se quel contenuto è stato copiato direttamente nella conversazione, può però essere incluso. Nel nostro esempio, anche se il valore proveniva da SharePoint, compare nella risposta. In Team il proprietario dell’organizzazione può disabilitare la funzione <em>Rate chats</em>. <span class="refs"><a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" title="Anthropic Privacy Center · Addestramento e feedback commerciali">[A18]</a><a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training#h_2985c7899d" title="Anthropic Privacy Center · Feedback, conservazione e contenuti connettori">[A19]</a></span></p>
+<p>Il divieto di addestramento, quindi, risponde a una parte della questione. Rimangono da esaminare conservazione, elaborazione, accessi, feedback, trasferimenti e condivisioni. Confondere questi aspetti porta a valutare tutti i rischi sulla base di una sola promessa.</p>
+<h2 id="prima-di-collegare-un-archivio-di-lavoro">Prima di collegare un archivio di lavoro</h2>
+<p>Se torniamo al nostro rapporto, il timore ha un fondamento preciso: nel primo percorso affidiamo il documento al servizio Claude tramite un upload; nel secondo autorizziamo un servizio esterno a ottenere contenuto da Microsoft 365. È documentato che dati estratti e risposte possono rimanere nella chat e che, in determinate circostanze, possono essere salvate copie del file oltre i confini di SharePoint. È documentata anche la custodia standard negli Stati Uniti e la possibilità di routing internazionale. Nessuno di questi elementi dimostra che un file venga automaticamente pubblicato o usato per addestramento. <span class="refs"><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#5-where-does-our-data-live-and-who-else-handles-it" title="Claude Academy · Guida scritta per Team, § 5: geografia">[A4]</a><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_887146248e" title="Claude Help · Connettore Microsoft 365, architettura e accesso su richiesta">[A9]</a><a href="https://assets.marketplace.awsstatic.com/vendor-trust/prod/documents/c468b48a-84df-43a4-8c46-8870630108a7/31c296465a4cb38acf5fd47c55f09665024ae345f4a587db39046f7815d0d73d.pdf#page=2" title="Anthropic · Microsoft 365 connector for Claude: architecture and data flows, settembre 2026, p. 2">[A13]</a><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_374357d486" title="Claude Help · Risultati conservati e copie nel flusso del connettore">[A14]</a><a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" title="Anthropic Privacy Center · Addestramento e feedback commerciali">[A18]</a><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#2-is-our-data-used-to-train-claude" title="Claude Academy · Team, § 2: file e dati connessi">[A20]</a></span></p>
+<p>Il livello di riservatezza effettivo dipende poi da chi ha già accesso all’archivio, da chi può attivare il connettore e utilizzare i suoi strumenti, dalle policy di condivisione e dal contratto che l’organizzazione ha sottoscritto. Anthropic stessa sottolinea che l’accordo sottoscritto prevale sulla sintesi della documentazione pubblica. Prima di procedere con materiale di clienti, leggerei quell’accordo, il DPA applicabile e l’elenco dei sub-responsabili. I Commercial Terms qualificano i contenuti del cliente come informazioni riservate e disciplinano gli obblighi di protezione; il DPA disciplina, per i dati personali che rientrano nel suo ambito, il trattamento e i sub-responsabili. Queste condizioni vanno confrontate con il vincolo imposto dal proprio cliente, senza ricavare una garanzia geografica da una clausola di riservatezza. <span class="refs"><a href="https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector#h_0fe490eb1f" title="Claude Help · Permessi e blocco esplicito degli strumenti di scrittura">[A8]</a><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_9d69f35a46" title="Claude Help · Microsoft 365, permessi delegati e ambito SharePoint">[A10]</a><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#phase-1---understand-how-claude-handles-your-data" title="Claude Academy · Accordo contrattuale prevalente e sub-responsabili">[A31]</a><a href="https://www.anthropic.com/legal/commercial-terms#b-customer-content" title="Anthropic · Commercial Terms, § B ed E: contenuti e riservatezza">[A38]</a><a href="https://www.anthropic.com/legal/data-processing-addendum#c-subprocessors" title="Anthropic · Data Processing Addendum, sub-responsabili">[A39]</a><a href="https://trust.anthropic.com/subprocessors" title="Anthropic Trust Center · Elenco dei sub-responsabili">[A40]</a></span></p>
+<h3 id="le-domande-che-farei-a-it-e-al-fornitore">Le domande che farei a IT e al fornitore</h3>
+<ol>
+<li>Qual è la geografia corrente e quella contrattualmente impegnata per il tenant e per Claude? Il cliente distingue conservazione, elaborazione, accesso remoto e trasferimenti ai sub-responsabili?</li>
+<li>Quali utenti e quali raccolte sono raggiungibili? Posso limitare l’accesso effettivo ai gruppi dell’esperimento, e rimuovere i permessi di scrittura non necessari?</li>
+<li>Che cosa riceve esattamente il connettore da Graph per ciascun formato? Quanto testo viene estratto, e in quale ambiente viene analizzato? In quali regioni operano gateway, MCP, parser e inferenza?</li>
+<li>Quando può essere salvato il file originale? Quali interruttori bloccano tale possibilità sul connettore nativo e quali copie rimangono se si cambia una policy SharePoint?</li>
+<li>Chi può vedere, condividere, esportare o conservare la risposta? Sono attive memoria, sessioni cloud, feedback o integrazioni di telemetria?</li>
+<li>Quali log vengono creati nei due sistemi e nei collettori esterni, con quali contenuti e scadenze? Come verifichiamo la cancellazione separata di chat, file e copie dopo una revoca?</li>
+</ol>
+<p>Se l’unico scopo è formulare due righe a partire da un dato noto, esiste infine una terza strada: leggere il numero internamente e fornire a Claude soltanto un estratto già autorizzato, eventualmente privato di identificativi e informazioni estranee al compito. Se anche il numero è riservato o soggetto a un vincolo geografico, questa soluzione non aggira il divieto. L’alternativa va cercata in un ambiente approvato dal cliente.</p>
+<p>La prossima volta che qualcuno ci dirà che un file “resta su SharePoint”, gli chiederei dunque di precisare a quale file si riferisce. L’originale? Il testo estratto? La copia salvata? Oppure il dato riportato nella risposta? È seguendo queste singole tracce, e non fermandosi all’icona del connettore, che si trova il bandolo della matassa.</p>
+<h2 id="fonti-ufficiali-e-note-di-lettura">Fonti ufficiali e note di lettura</h2>
+<p>Documentazione consultata il 22 dicembre 2026. I riferimenti numerati nel testo aprono direttamente la pagina e, ove disponibile, la sezione pertinente tramite un’ancora. Il PDF tecnico di Anthropic, pubblicato anche nel Trust Center, usa l’ancora di pagina <code>#page=</code>.</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-data-location-card?view=o365-worldwide#understanding-the-data-location-card"><b>M1</b> Microsoft Learn · Data Location Card, geografia corrente e impegnata</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-eu-data-boundary?view=o365-worldwide#configure-microsoft-365-for-the-eu-data-boundary"><b>M2</b> Microsoft Learn · EU Data Boundary per Microsoft 365, configurazione e ambito</a></li>
+<li><a href="https://learn.microsoft.com/privacy/eudb/eu-data-boundary-transfers-for-all-services#customer-initiated-data-transfers"><b>M3</b> Microsoft Learn · Trasferimenti avviati dal cliente</a></li>
+<li><a href="https://support.microsoft.com/en-us/onedrive/download-files-and-folders-from-onedrive-or-sharepoint"><b>M4</b> Microsoft Support · Scaricare da SharePoint sul computer</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/audit-log-activities#file-and-page-activities"><b>M5</b> Microsoft Learn · Attività di audit di SharePoint e OneDrive</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/audit-log-retention-policies#default-audit-log-retention-policy-in-audit-premium"><b>M6</b> Microsoft Learn · Conservazione audit Standard e Premium</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions#review-and-revoke-permissions-in-the-microsoft-entra-admin-center"><b>M7</b> Microsoft Learn · Revocare i permessi delle applicazioni enterprise</a></li>
+<li><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude#h_8822bc74cd"><b>A1</b> Claude Help · Caricamento di file nella chat</a></li>
+<li><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude#h_466b8a2970"><b>A2</b> Claude Help · Elaborazione dei PDF</a></li>
+<li><a href="https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them#h_371160f97b"><b>A3</b> Claude Help · Conservazione di file allegati o salvati nelle chat</a></li>
+<li><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#5-where-does-our-data-live-and-who-else-handles-it"><b>A4</b> Claude Academy · Guida scritta per Team, § 5: geografia</a></li>
+<li><a href="https://privacy.claude.com/en/articles/7996890-where-are-your-servers-located-do-you-host-your-models-on-eu-servers"><b>A5</b> Anthropic Privacy Center · Routing commerciale e ubicazione dei server</a></li>
+<li><a href="https://support.claude.com/en/articles/15422948-enable-us-only-inference-for-your-organization#h_426804577b"><b>A6</b> Claude Help · US-only inference: chi può configurarla</a></li>
+<li><a href="https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector#h_13e4d03c49"><b>A7</b> Claude Help · Configurazione del connettore Microsoft 365</a></li>
+<li><a href="https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector#h_0fe490eb1f"><b>A8</b> Claude Help · Permessi e blocco esplicito degli strumenti di scrittura</a></li>
+<li><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_887146248e"><b>A9</b> Claude Help · Connettore Microsoft 365, architettura e accesso su richiesta</a></li>
+<li><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_9d69f35a46"><b>A10</b> Claude Help · Microsoft 365, permessi delegati e ambito SharePoint</a></li>
+<li><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_9d69f35a46"><b>A11</b> Claude Help · Protezione per etichette Purview, Enterprise</a></li>
+<li><a href="https://assets.marketplace.awsstatic.com/vendor-trust/prod/documents/c468b48a-84df-43a4-8c46-8870630108a7/31c296465a4cb38acf5fd47c55f09665024ae345f4a587db39046f7815d0d73d.pdf#page=1"><b>A12</b> Anthropic · Microsoft 365 connector for Claude: architecture and data flows, settembre 2026, p. 1</a></li>
+<li><a href="https://assets.marketplace.awsstatic.com/vendor-trust/prod/documents/c468b48a-84df-43a4-8c46-8870630108a7/31c296465a4cb38acf5fd47c55f09665024ae345f4a587db39046f7815d0d73d.pdf#page=2"><b>A13</b> Anthropic · Microsoft 365 connector for Claude: architecture and data flows, settembre 2026, p. 2</a></li>
+<li><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_374357d486"><b>A14</b> Claude Help · Risultati conservati e copie nel flusso del connettore</a></li>
+<li><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#6-what-happens-when-we-connect-claude-to-our-other-systems-or-use-skills"><b>A15</b> Claude Academy · Team, § 6: dati recuperati e conservazione</a></li>
+<li><a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data#h_fb782701dc"><b>A16</b> Anthropic Privacy Center · Conservazione commerciale ordinaria</a></li>
+<li><a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data#h_f745861b74"><b>A17</b> Anthropic Privacy Center · Eccezioni per violazioni e obblighi legali</a></li>
+<li><a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training"><b>A18</b> Anthropic Privacy Center · Addestramento e feedback commerciali</a></li>
+<li><a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training#h_2985c7899d"><b>A19</b> Anthropic Privacy Center · Feedback, conservazione e contenuti connettori</a></li>
+<li><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#2-is-our-data-used-to-train-claude"><b>A20</b> Claude Academy · Team, § 2: file e dati connessi</a></li>
+<li><a href="https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization#h_37eafcb8ad"><b>A21</b> Claude Help · Team, esecuzione remota nella nuova esperienza unificata</a></li>
+<li><a href="https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization#h_9b75be9240"><b>A22</b> Claude Help · Team, cancellazione e sessioni cloud</a></li>
+<li><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_a57e7d5c22"><b>A23</b> Claude Help · Audit logging per Microsoft 365 e Anthropic</a></li>
+<li><a href="https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan#h_eb7b9b4ebf"><b>A24</b> Claude Help · Enterprise, funzionalità di audit e Compliance API</a></li>
+<li><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_a57e7d5c22"><b>A25</b> Claude Help · Team/Enterprise, revoca del connettore</a></li>
+<li><a href="https://support.claude.com/en/articles/15183774-connect-to-microsoft-365#h_a84b43040b"><b>A26</b> Claude Help · Disconnessione del connettore da un account aziendale</a></li>
+<li><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide#h_9d69f35a46"><b>A27</b> Claude Help · Revoca granulare, autorizzazioni sovrapposte</a></li>
+<li><a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_c4b89f1791"><b>A28</b> Claude Help · Nuova memoria e cancellazione della chat</a></li>
+<li><a href="https://support.claude.com/en/articles/10593882-share-and-unshare-chats#h_2734fe6ba7"><b>A29</b> Claude Help · Condivisione di chat e allegati</a></li>
+<li><a href="https://support.claude.com/en/articles/13346720-export-your-organization-s-data"><b>A30</b> Claude Help · Esportazione dei dati dell’organizzazione</a></li>
+<li><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#phase-1---understand-how-claude-handles-your-data"><b>A31</b> Claude Academy · Accordo contrattuale prevalente e sub-responsabili</a></li>
+<li><a href="https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry#h_4bcc524a76"><b>A32</b> Claude Help · OpenTelemetry di Cowork e policy di acquisizione</a></li>
+<li><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#4-how-long-is-data-kept-and-can-we-delete-it"><b>A33</b> Claude Academy · Team, § 4: durata della cronologia</a></li>
+<li><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities#h_f35bc1fd02"><b>A34</b> Claude Help · Connettori, sicurezza e infrastruttura dei servizi collegati</a></li>
+<li><a href="https://trust.anthropic.com/resources?name=microsoft-365-connector-for-claude%3A-architecture-and-data-flows&amp;s=z7e632bdv3hjh3j4bufuzn"><b>A35</b> Anthropic Trust Center · Scheda architettura del connettore</a></li>
+<li><a href="https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy#3-who-can-see-our-conversations"><b>A36</b> Claude Academy · § 3, accesso alle conversazioni e condivisione</a></li>
+<li><a href="https://www.anthropic.com/legal/commercial-terms#b-customer-content"><b>A38</b> Anthropic · Commercial Terms, § B ed E: contenuti e riservatezza</a></li>
+<li><a href="https://www.anthropic.com/legal/data-processing-addendum#c-subprocessors"><b>A39</b> Anthropic · Data Processing Addendum, sub-responsabili</a></li>
+<li><a href="https://trust.anthropic.com/subprocessors"><b>A40</b> Anthropic Trust Center · Elenco dei sub-responsabili</a></li>
+<li><a href="https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them#h_9048c746a2"><b>A37</b> Claude Help · File generici e strumenti nativi di Microsoft 365</a></li>
+</ul>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Mirko Calcaterra</span>
+      <nav class="footer-links" aria-label="Social">
+        <a href="https://www.instagram.com/quasi.evidente/" target="_blank" rel="noopener noreferrer">Q.E.D. su Instagram</a>
+        <a href="https://www.linkedin.com/in/mirko-calcaterra-30029519b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Rkomi98" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.youtube.com/@mirkocalcaterra983" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    const BLOG_LANG_KEY = 'blogLang';
+    const BLOG_THEME_KEY = 'blogTheme';
+    const CURRENT_LANG = "it";
+    const OTHER_LANG = "en";
+    const OTHER_LANG_LINK = null;
+    (function() {
+      const body = document.body;
+      const readingProgressBar = document.getElementById('reading-progress-bar');
+      const themeToggle = document.querySelector('.theme-toggle');
+      const langBtn = document.querySelector('.lang-btn');
+      const tocElement = document.querySelector('.post-toc');
+      const tocToggle = tocElement ? tocElement.querySelector('.post-toc__toggle') : null;
+      const tocToggleText = tocElement ? tocElement.querySelector('.post-toc__toggle-text') : null;
+      const tocTitle = tocElement ? tocElement.querySelector('.post-toc__title') : null;
+      const tocLinks = tocElement ? Array.from(tocElement.querySelectorAll('.post-toc__link')) : [];
+      const headingEntries = tocLinks
+        .map((link) => {
+          const id = link.getAttribute('href').slice(1);
+          const target = document.getElementById(id);
+          return target ? { link, target } : null;
+        })
+        .filter(Boolean);
+      const tocLabels = CURRENT_LANG === 'it'
+        ? { title: 'Indice', show: 'Mostra indice', hide: 'Nascondi indice' }
+        : { title: 'Table of contents', show: 'Show table of contents', hide: 'Hide table of contents' };
+      const tableWrappers = Array.from(document.querySelectorAll('.table-wrapper[data-enhanced-table]'));
+      const tableLabels = CURRENT_LANG === 'it'
+        ? { expand: 'Apri a schermo intero', close: 'Chiudi' }
+        : { expand: 'Open full view', close: 'Close' };
+      const codeBlocks = Array.from(document.querySelectorAll('.post-body pre:not(.mermaid)'));
+      const inlineNotes = Array.from(document.querySelectorAll('.post-body .inline-note'));
+      const codeCopyLabels = {
+        it: { copy: 'Copia', copied: 'Copiato!' },
+        en: { copy: 'Copy', copied: 'Copied!' },
+      };
+      const codeFileExtensions = {
+        bash: 'sh',
+        shell: 'sh',
+        sh: 'sh',
+        zsh: 'zsh',
+        powershell: 'ps1',
+        python: 'py',
+        py: 'py',
+        javascript: 'js',
+        js: 'js',
+        typescript: 'ts',
+        ts: 'ts',
+        json: 'json',
+        html: 'html',
+        css: 'css',
+        scss: 'scss',
+        sass: 'sass',
+        markdown: 'md',
+        md: 'md',
+        yaml: 'yml',
+        yml: 'yml',
+        toml: 'toml',
+        dockerfile: 'dockerfile',
+        sql: 'sql',
+        c: 'c',
+        cpp: 'cpp',
+        csharp: 'cs',
+        java: 'java',
+        go: 'go',
+        rust: 'rs',
+        r: 'r',
+        swift: 'swift',
+      };
+      let tableOverlay = null;
+      let tableOverlayScroll = null;
+      let tableOverlayClose = null;
+      if (tocTitle) {
+        tocTitle.textContent = tocLabels.title;
+      }
+      if (tocToggleText) {
+        tocToggleText.textContent = tocLabels.title;
+      }
+      let tocCollapsed = false;
+      let tocManualOverride = false;
+      const tocMediaQuery = window.matchMedia ? window.matchMedia('(max-width: 1024px)') : null;
+      function ensureTableOverlay() {
+        if (tableOverlay) {
+          return;
+        }
+        tableOverlay = document.createElement('div');
+        tableOverlay.className = 'table-overlay';
+        tableOverlay.innerHTML =
+          '<div class="table-overlay__content">' +
+          '<button type="button" class="table-overlay__close">' + tableLabels.close + '</button>' +
+          '<div class="table-overlay__scroll"></div>' +
+          '</div>';
+        body.appendChild(tableOverlay);
+        tableOverlayScroll = tableOverlay.querySelector('.table-overlay__scroll');
+        tableOverlayClose = tableOverlay.querySelector('.table-overlay__close');
+        if (tableOverlayClose) {
+          tableOverlayClose.setAttribute('aria-label', tableLabels.close);
+          tableOverlayClose.addEventListener('click', closeTableOverlay);
+        }
+        tableOverlay.addEventListener('click', (event) => {
+          if (event.target === tableOverlay) {
+            closeTableOverlay();
+          }
+        });
+      }
+      function closeTableOverlay() {
+        if (!tableOverlay) {
+          return;
+        }
+        tableOverlay.classList.remove('table-overlay--visible');
+        body.classList.remove('no-scroll');
+        if (tableOverlayScroll) {
+          tableOverlayScroll.innerHTML = '';
+        }
+      }
+      function openTableOverlay(wrapper) {
+        ensureTableOverlay();
+        if (!tableOverlay || !tableOverlayScroll) {
+          return;
+        }
+        tableOverlayScroll.innerHTML = '';
+        const table = wrapper.querySelector('table');
+        if (table) {
+          const clone = table.cloneNode(true);
+          const tableSize = table.dataset.tableSize;
+          if (tableSize) {
+            clone.dataset.tableSize = tableSize;
+          }
+          tableOverlayScroll.appendChild(clone);
+        }
+        tableOverlay.classList.add('table-overlay--visible');
+        body.classList.add('no-scroll');
+        if (tableOverlayClose) {
+          tableOverlayClose.focus();
+        }
+      }
+      function enhanceTables() {
+        if (!tableWrappers.length) {
+          return;
+        }
+        tableWrappers.forEach((wrapper) => {
+          if (wrapper.dataset.enhanced === 'true') {
+            return;
+          }
+          const table = wrapper.querySelector('table');
+          if (!table) {
+            return;
+          }
+          const headerCells = table.querySelectorAll('thead th');
+          const referenceCells = headerCells.length ? headerCells : table.querySelectorAll('tr:first-child > *');
+          const columnCount = referenceCells.length;
+          let tableSize = '';
+          if (columnCount >= 6) {
+            tableSize = 'wide';
+          } else if (columnCount >= 4) {
+            tableSize = 'medium';
+          }
+          if (tableSize) {
+            wrapper.setAttribute('data-table-size', tableSize);
+            table.dataset.tableSize = tableSize;
+          }
+          const expandBtn = document.createElement('button');
+          expandBtn.type = 'button';
+          expandBtn.className = 'table-wrapper__expand';
+          expandBtn.innerHTML = '<span aria-hidden="true">🔍</span> ' + tableLabels.expand;
+          expandBtn.setAttribute('aria-label', tableLabels.expand);
+          expandBtn.addEventListener('click', () => openTableOverlay(wrapper));
+          wrapper.appendChild(expandBtn);
+          wrapper.dataset.enhanced = 'true';
+        });
+      }
+      function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        let successful = false;
+        try {
+          successful = document.execCommand('copy');
+        } catch (error) {
+          successful = false;
+        }
+        textarea.remove();
+        return successful;
+      }
+      function showCopyFeedback(button, labels) {
+        if (button._copyTimeout) {
+          clearTimeout(button._copyTimeout);
+        }
+        const labelEl = button.querySelector('.code-copy-btn__text');
+        button.classList.add('code-copy-btn--copied');
+        if (labelEl) {
+          labelEl.textContent = labels.copied;
+        }
+        button._copyTimeout = window.setTimeout(() => {
+          button.classList.remove('code-copy-btn--copied');
+          if (labelEl) {
+            labelEl.textContent = labels.copy;
+          }
+        }, 2000);
+      }
+      function normaliseCodeLanguage(codeElement) {
+        if (!codeElement || !codeElement.classList) {
+          return '';
+        }
+        const languageClass = Array.from(codeElement.classList).find((className) => className.startsWith('language-'));
+        if (!languageClass) {
+          return '';
+        }
+        return languageClass.replace(/^language-/, '').trim().toLowerCase();
+      }
+      function formatCodeLanguageLabel(language) {
+        if (!language) {
+          return 'TEXT';
+        }
+        if (language.length <= 4) {
+          return language.toUpperCase();
+        }
+        return language.charAt(0).toUpperCase() + language.slice(1);
+      }
+      function buildCodeFilename(language) {
+        const extension = codeFileExtensions[language] || (language ? language : 'txt');
+        return 'snippet.' + extension;
+      }
+      function updateReadingProgress() {
+        if (!readingProgressBar) {
+          return;
+        }
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
+        const documentHeight = Math.max(
+          document.body.scrollHeight,
+          document.documentElement.scrollHeight,
+        );
+        const maxScrollable = Math.max(1, documentHeight - viewportHeight);
+        const progress = Math.min(100, Math.max(0, (scrollTop / maxScrollable) * 100));
+        readingProgressBar.style.width = progress.toFixed(2) + '%';
+      }
+      function closeInlineNotes() {
+        inlineNotes.forEach((note) => {
+          note.classList.remove('inline-note--open');
+          const trigger = note.querySelector('.inline-note__trigger');
+          if (trigger) {
+            trigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      function initInlineNotes() {
+        if (!inlineNotes.length) {
+          return;
+        }
+        inlineNotes.forEach((note, index) => {
+          const trigger = note.querySelector('.inline-note__trigger');
+          const popup = note.querySelector('.inline-note__popup');
+          if (!trigger || !popup) {
+            return;
+          }
+          const popupId = popup.id || ('inline-note-popup-' + index);
+          popup.id = popupId;
+          trigger.setAttribute('aria-controls', popupId);
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            const isOpen = note.classList.contains('inline-note--open');
+            closeInlineNotes();
+            if (!isOpen) {
+              note.classList.add('inline-note--open');
+              trigger.setAttribute('aria-expanded', 'true');
+            }
+          });
+          popup.addEventListener('click', (event) => {
+            event.stopPropagation();
+          });
+        });
+        document.addEventListener('click', closeInlineNotes);
+      }
+      function enhanceCodeBlocks() {
+        if (!codeBlocks.length) {
+          return;
+        }
+        const labels = codeCopyLabels[CURRENT_LANG] || codeCopyLabels.en;
+        codeBlocks.forEach((pre) => {
+          if (pre.dataset.copyEnhanced === 'true' || pre.closest('.post-code-card')) {
+            return;
+          }
+          const code = pre.querySelector('code');
+          if (!code) {
+            return;
+          }
+          const language = normaliseCodeLanguage(code);
+          const languageLabel = formatCodeLanguageLabel(language);
+          const filenameLabel = buildCodeFilename(language);
+          const wrapper = document.createElement('div');
+          wrapper.className = 'post-code-card';
+          wrapper.innerHTML =
+            '<div class="post-code-card__frame">' +
+              '<div class="post-code-card__header">' +
+                '<span class="post-code-card__filename">' + filenameLabel + '</span>' +
+                '<span class="post-code-card__language">' + languageLabel + '</span>' +
+              '</div>' +
+              '<div class="post-code-card__body"></div>' +
+            '</div>';
+          const frame = wrapper.querySelector('.post-code-card__frame');
+          const header = wrapper.querySelector('.post-code-card__header');
+          const codeBody = wrapper.querySelector('.post-code-card__body');
+          if (!frame || !header || !codeBody) {
+            return;
+          }
+          pre.parentNode.insertBefore(wrapper, pre);
+          codeBody.appendChild(pre);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'code-copy-btn';
+          button.setAttribute('aria-label', labels.copy);
+          button.innerHTML =
+            '<svg class="code-copy-btn__icon" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>' +
+            '<span class="code-copy-btn__text">' + labels.copy + '</span>';
+          button.addEventListener('click', async () => {
+            const text = (code.textContent || '').replace(/s+$/, '');
+            if (!text) {
+              return;
+            }
+            let copied = false;
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              try {
+                await navigator.clipboard.writeText(text);
+                copied = true;
+              } catch (error) {
+                copied = false;
+              }
+            }
+            if (!copied) {
+              copied = fallbackCopy(text);
+            }
+            if (copied) {
+              showCopyFeedback(button, labels);
+            }
+          });
+          header.appendChild(button);
+          pre.dataset.copyEnhanced = 'true';
+        });
+      }
+      function setTocCollapsed(collapsed, { manual = false } = {}) {
+        if (!tocElement) {
+          return;
+        }
+        tocCollapsed = Boolean(collapsed);
+        if (manual) {
+          tocManualOverride = true;
+        }
+        tocElement.classList.toggle('post-toc--collapsed', tocCollapsed);
+        tocElement.setAttribute('data-collapsed', tocCollapsed ? 'true' : 'false');
+        if (tocToggle) {
+          tocToggle.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
+          tocToggle.setAttribute('aria-label', tocCollapsed ? tocLabels.show : tocLabels.hide);
+        }
+      }
+      function initToc() {
+        if (!tocElement) {
+          return;
+        }
+        if (tocToggle) {
+          tocToggle.addEventListener('click', () => {
+            setTocCollapsed(!tocCollapsed, { manual: true });
+          });
+        }
+        if (tocMediaQuery) {
+          const handleMediaChange = (event) => {
+            if (tocManualOverride) {
+              return;
+            }
+            setTocCollapsed(event.matches);
+          };
+          if (typeof tocMediaQuery.addEventListener === 'function') {
+            tocMediaQuery.addEventListener('change', handleMediaChange);
+          } else if (typeof tocMediaQuery.addListener === 'function') {
+            tocMediaQuery.addListener(handleMediaChange);
+          }
+          setTocCollapsed(tocMediaQuery.matches);
+        } else {
+          setTocCollapsed(false);
+        }
+      }
+      const storedTheme = (localStorage.getItem(BLOG_THEME_KEY) || '').toLowerCase();
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initialTheme = storedTheme === 'light' ? 'light' : (storedTheme === 'dark' ? 'dark' : (prefersDark ? 'dark' : 'light'));
+      let activeLink = null;
+      let ticking = false;
+      function syncEmbeddedThemes(theme) {
+        document.querySelectorAll('iframe[data-sync-theme]').forEach((frame) => {
+          if (frame.contentWindow) {
+            frame.contentWindow.postMessage({ type: 'blog-theme', theme }, window.location.origin);
+          }
+        });
+      }
+      function applyTheme(theme) {
+        const resolved = theme === 'dark' ? 'dark' : 'light';
+        body.setAttribute('data-theme', resolved);
+        if (themeToggle) {
+          themeToggle.classList.toggle('active', resolved === 'dark');
+        }
+        localStorage.setItem(BLOG_THEME_KEY, resolved);
+        syncEmbeddedThemes(resolved);
+      }
+      function setActive(link) {
+        if (activeLink === link) {
+          return;
+        }
+        if (activeLink) {
+          activeLink.classList.remove('post-toc__link--active');
+        }
+        if (link) {
+          link.classList.add('post-toc__link--active');
+        }
+        activeLink = link;
+      }
+      function updateActiveHeading() {
+        if (!headingEntries.length) {
+          return;
+        }
+        const scrollPosition = window.scrollY + 160;
+        let current = headingEntries[0];
+        for (const item of headingEntries) {
+          if (item.target.offsetTop <= scrollPosition) {
+            current = item;
+          } else {
+            break;
+          }
+        }
+        setActive(current.link);
+      }
+      function onScroll() {
+        if (ticking) {
+          return;
+        }
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          updateActiveHeading();
+          updateReadingProgress();
+          ticking = false;
+        });
+      }
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeTableOverlay();
+          closeInlineNotes();
+        }
+      });
+      enhanceTables();
+      initInlineNotes();
+      enhanceCodeBlocks();
+      initToc();
+      document.querySelectorAll('iframe[data-sync-theme]').forEach((frame) => {
+        frame.addEventListener('load', () => {
+          syncEmbeddedThemes(body.getAttribute('data-theme') || initialTheme);
+        });
+      });
+      applyTheme(initialTheme);
+      updateReadingProgress();
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          applyTheme(body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+      }
+      if (langBtn) {
+        langBtn.textContent = CURRENT_LANG === 'it' ? 'EN' : 'IT';
+        if (OTHER_LANG_LINK) {
+          langBtn.addEventListener('click', () => {
+            localStorage.setItem(BLOG_LANG_KEY, OTHER_LANG);
+            window.location.href = OTHER_LANG_LINK;
+          });
+        } else {
+          langBtn.disabled = true;
+          langBtn.classList.add('lang-btn--disabled');
+        }
+      }
+      localStorage.setItem(BLOG_LANG_KEY, CURRENT_LANG);
+      if (headingEntries.length) {
+        headingEntries.sort((a, b) => a.target.offsetTop - b.target.offsetTop);
+        updateActiveHeading();
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', updateReadingProgress, { passive: true });
+    })();
+  </script>
+</body>
+</html>
