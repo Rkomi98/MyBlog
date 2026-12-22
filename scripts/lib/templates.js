@@ -819,6 +819,7 @@ export function renderBlogDetail({
   post,
   language,
   relativeRoot,
+  preview = false,
 }) {
   const langData = post.languages[language];
   if (!langData) {
@@ -911,7 +912,7 @@ export function renderBlogDetail({
   <meta name="author" content="Mirko Calcaterra">
   <link rel="canonical" href="\${pageUrl}">
 
-  <!-- Google tag (gtag.js) -->
+  ${preview ? '<meta name="robots" content="noindex">' : `<!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-9EVQ8G9W48"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -919,7 +920,7 @@ export function renderBlogDetail({
     gtag('js', new Date());
 
     gtag('config', 'G-9EVQ8G9W48');
-  </script>
+  </script>`}
 
   <!-- Open Graph -->
   <meta property="og:type" content="article">
@@ -1829,8 +1830,10 @@ export function renderBlogDetail({
     .post-body .article-figure {
       margin: 2.4rem 0;
     }
-    .post-body .article-figure img {
+    .post-body .article-figure img,
+    .post-body .article-figure svg {
       width: 100%;
+      height: auto;
       display: block;
       margin: 0;
     }

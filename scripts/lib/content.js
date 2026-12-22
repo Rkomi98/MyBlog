@@ -63,6 +63,7 @@ async function getLastGitAuthorDate(filePath, rootDir, logger = console) {
 export async function collectPosts({
   rootDir,
   autoTranslate = true,
+  metadataByPath = new Map(),
   logger = console,
 } = {}) {
   const filesDir = path.join(rootDir, 'files');
@@ -100,6 +101,9 @@ export async function collectPosts({
   if (autoTranslate) {
     for (const entry of postMap.values()) {
       if (entry.languages.it && !entry.languages.en) {
+        const metadata = metadataByPath.get(toPosix(entry.languages.it.relativePath));
+        if (metadata?.draft) continue;
+
         try {
           const englishPath = await ensureEnglishTranslation(entry.languages.it.absolutePath, {
             logger,

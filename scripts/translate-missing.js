@@ -3,6 +3,7 @@ import { fileURLToPath } from 'url';
 import fg from 'fast-glob';
 import fs from 'fs-extra';
 import { loadProjectEnv } from './lib/env.js';
+import { loadBlogMetadata } from './lib/postMetadata.js';
 import { ensureEnglishTranslation } from './lib/translation.js';
 
 async function translateMissing() {
@@ -11,6 +12,7 @@ async function translateMissing() {
   const rootDir = path.resolve(__dirname, '..');
 
   await loadProjectEnv({ rootDir, logger: console });
+  const { byPath } = await loadBlogMetadata({ rootDir, logger: console });
 
   const filesDir = path.join(rootDir, 'files');
   const italianFiles = await fg(['**/*.md', '!**/*_en.md', '!Old docs/**', '!old docs/**'], {
@@ -25,6 +27,8 @@ async function translateMissing() {
 
   const needsTranslation = [];
   for (const relative of italianFiles) {
+    if (byPath.get(relative)?.draft) continue;
+
     const absolutePath = path.join(filesDir, relative);
     const englishCandidate = path.join(
       path.dirname(absolutePath),

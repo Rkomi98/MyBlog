@@ -240,8 +240,15 @@ async function build() {
   await copyIfExists(path.join(rootDir, 'robots.txt'), path.join(distDir, 'robots.txt'));
 
   const metadata = await loadBlogMetadata({ rootDir, logger: console });
+  if (metadata.entries.some((entry) => entry?.draft)) {
+    await fs.writeJson(
+      path.join(distDir, 'data', 'blog-posts.json'),
+      metadata.entries.filter((entry) => !entry?.draft),
+      { spaces: 2 },
+    );
+  }
 
-  const posts = await collectPosts({ rootDir, logger: console });
+  const posts = await collectPosts({ rootDir, metadataByPath: metadata.byPath, logger: console });
   mergeMetadata(posts, metadata);
   const publishedPosts = posts.filter((post) => !post.meta?.draft);
 
