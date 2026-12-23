@@ -2,6 +2,9 @@ import path from 'path';
 import fs from 'fs-extra';
 import {
   INDEX_PAGE_CSS,
+  RADAR_THEME_CSS,
+  CONTOURS_SCRIPT,
+  contourButton,
   escapeHtml,
   joinUrl,
   renderSiteFooter,
@@ -108,9 +111,10 @@ export function renderTalksIndex({ talks, relativeRoot }) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <style>${INDEX_PAGE_CSS}</style>
+  <style>${INDEX_PAGE_CSS}${RADAR_THEME_CSS}</style>
 </head>
 <body data-theme="dark">
+  <div class="contours" aria-hidden="true"></div>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="logo" href="${homeLink}">
@@ -127,6 +131,7 @@ export function renderTalksIndex({ talks, relativeRoot }) {
       </nav>
       <div class="header-controls">
         <button class="lang-btn" type="button">EN</button>
+        ${contourButton()}
         <button class="theme-toggle" type="button" aria-label="Cambia tema" title="Cambia tema">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -150,6 +155,7 @@ export function renderTalksIndex({ talks, relativeRoot }) {
   </main>
   ${renderSiteFooter({ currentYear })}
   <script>
+${CONTOURS_SCRIPT}
     (function() {
       const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       const read = (key) => { try { return (localStorage.getItem(key) || '').toLowerCase(); } catch (e) { return ''; } };
@@ -184,6 +190,10 @@ export function renderTalksIndex({ talks, relativeRoot }) {
         });
         langBtn.textContent = state.lang === 'it' ? 'EN' : 'IT';
         langBtn.setAttribute('aria-label', state.lang === 'it' ? 'Read in English' : 'Leggi in italiano');
+        const motionButton = document.getElementById('motion');
+        const motionLabel = state.lang === 'it' ? 'Curve di livello' : 'Contour lines';
+        motionButton.setAttribute('aria-label', motionLabel);
+        motionButton.setAttribute('title', motionLabel);
         const themeLabel = state.lang === 'it' ? 'Cambia tema' : 'Toggle theme';
         themeToggle.setAttribute('aria-label', themeLabel);
         themeToggle.setAttribute('title', themeLabel);
