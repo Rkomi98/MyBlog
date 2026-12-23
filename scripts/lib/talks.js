@@ -4,7 +4,8 @@ import {
   INDEX_PAGE_CSS,
   RADAR_THEME_CSS,
   CONTOURS_SCRIPT,
-  contourButton,
+  logoMarkPath,
+  renderBrand,
   escapeHtml,
   joinUrl,
   renderSiteFooter,
@@ -75,8 +76,7 @@ function renderTalkItem(talk, deckHref) {
 }
 
 export function renderTalksIndex({ talks, relativeRoot }) {
-  const logoPath = joinUrl(relativeRoot, 'Assets', 'Logo.png');
-  const logoWebpPath = joinUrl(relativeRoot, 'Assets', 'Logo.webp');
+  const logoPath = logoMarkPath(relativeRoot);
   const homeLink = joinUrl(relativeRoot, 'index.html');
   const blogLink = joinUrl(relativeRoot, 'blog', 'index.html');
   const canonicalUrl = `${BASE_URL}/talks/index.html`;
@@ -89,6 +89,8 @@ export function renderTalksIndex({ talks, relativeRoot }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="${joinUrl(relativeRoot, 'Assets', 'geoai.css')}">
+  <link rel="icon" type="image/svg+xml" href="${logoPath}">
   <title>Interventi | Mirko Calcaterra</title>
   <meta name="description" content="Slide e materiali dei miei interventi, lezioni e talk su AI, dati e sviluppo software.">
   <link rel="canonical" href="${canonicalUrl}">
@@ -106,7 +108,7 @@ export function renderTalksIndex({ talks, relativeRoot }) {
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:title" content="Interventi | Mirko Calcaterra">
   <meta property="og:description" content="Slide e materiali dei miei interventi, lezioni e talk.">
-  <meta property="og:image" content="${BASE_URL}/Assets/Logo.png">
+  <meta property="og:image" content="${BASE_URL}/Assets/social-card.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -117,21 +119,13 @@ export function renderTalksIndex({ talks, relativeRoot }) {
   <div class="contours" aria-hidden="true"></div>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="logo" href="${homeLink}">
-        <picture>
-          <source srcset="${logoWebpPath}" type="image/webp">
-          <source srcset="${logoPath}" type="image/png">
-          <img src="${logoPath}" alt="" class="logo-img" width="36" height="36">
-        </picture>
-        <span class="logo-text">Mirko Calcaterra</span>
-      </a>
+      ${renderBrand(relativeRoot, homeLink)}
       <nav class="site-nav" aria-label="Sezioni">
         <a href="${blogLink}" data-it="Blog" data-en="Blog">Blog</a>
         <a href="./index.html" aria-current="page" data-it="Interventi" data-en="Talks">Interventi</a>
       </nav>
       <div class="header-controls">
         <button class="lang-btn" type="button">EN</button>
-        ${contourButton()}
         <button class="theme-toggle" type="button" aria-label="Cambia tema" title="Cambia tema">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -190,10 +184,6 @@ ${CONTOURS_SCRIPT}
         });
         langBtn.textContent = state.lang === 'it' ? 'EN' : 'IT';
         langBtn.setAttribute('aria-label', state.lang === 'it' ? 'Read in English' : 'Leggi in italiano');
-        const motionButton = document.getElementById('motion');
-        const motionLabel = state.lang === 'it' ? 'Curve di livello' : 'Contour lines';
-        motionButton.setAttribute('aria-label', motionLabel);
-        motionButton.setAttribute('title', motionLabel);
         const themeLabel = state.lang === 'it' ? 'Cambia tema' : 'Toggle theme';
         themeToggle.setAttribute('aria-label', themeLabel);
         themeToggle.setAttribute('title', themeLabel);

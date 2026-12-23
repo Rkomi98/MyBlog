@@ -1,3 +1,4 @@
+import { readFileSync } from 'fs';
 import path from 'path';
 import { markdownToHtml } from './markdown.js';
 
@@ -175,22 +176,6 @@ export const INDEX_PAGE_CSS = `
       align-items: center;
       justify-content: space-between;
       gap: 1.5rem;
-    }
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      font-size: 1.05rem;
-      letter-spacing: 0.01em;
-    }
-    .logo-img {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      object-fit: cover;
-      box-shadow: 0 8px 18px -12px rgba(15, 23, 42, 0.6);
     }
     .header-controls {
       display: flex;
@@ -524,24 +509,7 @@ export const RADAR_THEME_CSS = `
             display: none;
         }
     }
-    #motion {
-        border: 0;
-        background: transparent;
-        color: var(--accent-strong);
-        cursor: pointer;
-        padding: 0;
-        width: 34px;
-        height: 40px;
-        display: grid;
-        place-items: center;
-    }
-    #motion[aria-pressed=false] {
-        color: var(--text-muted);
-    }
     @media(max-width:760px) {
-        .logo-text {
-            display: none;
-        }
         .site-header__inner,.header-controls,.site-header__left {
             gap: 6px;
         }
@@ -571,12 +539,16 @@ export const RADAR_THEME_CSS = `
             font-size: clamp(1.54rem,7.6vw,2.1rem);
         }
     }
-    @media(max-width:370px) {
+    @media(max-width:389px) {
         .site-header__inner {
             padding-inline: 8px;
         }
+        .site-header__inner, .site-nav {
+            gap: 2px;
+        }
         .site-nav a {
-            padding-inline: 4px;
+            font-size: .82rem;
+            padding-inline: 3px;
         }
         .header-controls {
             gap: 3px;
@@ -590,9 +562,6 @@ export const RADAR_THEME_CSS = `
     }
     body[data-theme=light] .contours {
         opacity: .59;
-    }
-    .contours[hidden] {
-        display: none;
     }
     body[data-theme] .reading-progress__bar {
         background: var(--radar);
@@ -609,17 +578,26 @@ export const RADAR_THEME_CSS = `
     }
 `;
 
-export function contourButton(lang = 'it') {
-  const label = lang === 'it' ? 'Curve di livello' : 'Contour lines';
-  return `<button id="motion" type="button" aria-label="${label}" aria-pressed="true" title="${label}">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9Q6 9 10 5T22 4M2 14Q6 14 10 10T22 9M2 19Q6 19 10 15T22 14"/></svg>
-        </button>`;
+export function logoMarkPath(relativeRoot) {
+  return joinUrl(relativeRoot, 'Assets', 'geoai-favicon.svg');
+}
+
+// Inlined rather than linked, so its colours can follow the page theme.
+// index.html is static and carries its own copy, without the role line (the hero already states it).
+const LOGO_SVG = readFileSync(new URL('./geoai-logo.html', import.meta.url), 'utf8').trim();
+
+export function renderBrand(relativeRoot, homeLink, lang = 'it') {
+  const logo = lang === 'en'
+    ? LOGO_SVG.replace(/data-en="([^"]*)">[^<]*</g, 'data-en="$1">$1<')
+    : LOGO_SVG;
+  return `<a class="geoai" href="${homeLink}">
+${logo}
+      </a>`;
 }
 
 export const CONTOURS_SCRIPT = `
     (function () {
       const host = document.querySelector('.contours');
-      const button = document.getElementById('motion');
       function drawContours() {
         for (let side = 0; side < 2; side++) {
           let paths = '';
@@ -643,23 +621,11 @@ export const CONTOURS_SCRIPT = `
           host.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 1000 1000">' + paths + '</svg>');
         }
       }
-      function showContours(visible) {
-        host.hidden = !visible;
-        button.setAttribute('aria-pressed', String(visible));
-        if (visible && !host.childElementCount) drawContours();
-      }
-      let visible = true;
-      try { visible = localStorage.getItem('blogMotion') !== 'paused'; } catch {}
-      showContours(visible);
-      button.addEventListener('click', () => {
-        showContours(host.hidden);
-        try { localStorage.setItem('blogMotion', host.hidden ? 'paused' : 'running'); } catch {}
-      });
+      drawContours();
     })();`;
 
 export function renderBlogIndex({ posts, relativeRoot }) {
-  const logoPath = joinUrl(relativeRoot, 'Assets', 'Logo.png');
-  const logoWebpPath = joinUrl(relativeRoot, 'Assets', 'Logo.webp');
+  const logoPath = logoMarkPath(relativeRoot);
   const visiblePosts = posts.filter((post) => !post.meta?.hiddenFromIndex);
   const postsPayload = visiblePosts.map((post) => {
     const languages = {};
@@ -696,6 +662,8 @@ export function renderBlogIndex({ posts, relativeRoot }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="${joinUrl(relativeRoot, 'Assets', 'geoai.css')}">
+  <link rel="icon" type="image/svg+xml" href="${logoPath}">
   <title>Blog | Mirko Calcaterra</title>
   <meta name="description" content="Blog tecnico di Mirko Calcaterra: approfondimenti su AI, Data Engineering, Geoinformatica e sviluppo software.">
   <meta name="keywords" content="Mirko Calcaterra, Blog, AI, Data Engineering, Geoinformatica, GeoAI, FRIA, AI Act, Python, Deep Learning">
@@ -716,13 +684,13 @@ export function renderBlogIndex({ posts, relativeRoot }) {
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:title" content="Blog | Mirko Calcaterra">
   <meta property="og:description" content="Approfondimenti e tutorial su AI, Geoinformatica e tecnologia.">
-  <meta property="og:image" content="${baseUrl}/Assets/Logo.png">
+  <meta property="og:image" content="${baseUrl}/Assets/social-card.png">
   
   <!-- Twitter -->
   <meta property="twitter:card" content="summary">
   <meta property="twitter:title" content="Blog | Mirko Calcaterra">
   <meta property="twitter:description" content="Approfondimenti e tutorial su AI, Geoinformatica e tecnologia.">
-  <meta property="twitter:image" content="${baseUrl}/Assets/Logo.png">
+  <meta property="twitter:image" content="${baseUrl}/Assets/social-card.png">
 
   <script type="application/ld+json">
   {
@@ -747,21 +715,13 @@ export function renderBlogIndex({ posts, relativeRoot }) {
   <div class="contours" aria-hidden="true"></div>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="logo" href="${homeLink}">
-        <picture>
-          <source srcset="${logoWebpPath}" type="image/webp">
-          <source srcset="${logoPath}" type="image/png">
-          <img src="${logoPath}" alt="" class="logo-img" width="36" height="36">
-        </picture>
-        <span class="logo-text">Mirko Calcaterra</span>
-      </a>
+      ${renderBrand(relativeRoot, homeLink)}
       <nav class="site-nav" aria-label="Sezioni">
         <a href="./index.html" aria-current="page" data-it="Blog" data-en="Blog">Blog</a>
         <a href="${joinUrl(relativeRoot, 'talks', 'index.html')}" data-it="Interventi" data-en="Talks">Interventi</a>
       </nav>
       <div class="header-controls">
         <button class="lang-btn" type="button">EN</button>
-        ${contourButton()}
         <button class="theme-toggle" type="button" aria-label="${themeLabel}" title="${themeLabel}">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -842,9 +802,6 @@ ${CONTOURS_SCRIPT}
       function applyTheme(theme) {
         state.theme = theme === 'dark' ? 'dark' : 'light';
         elements.body.setAttribute('data-theme', state.theme);
-        const motion = document.getElementById("motion");
-        motion.title = state.lang === "it" ? "Curve di livello" : "Contour lines";
-        motion.setAttribute("aria-label", motion.title);
         if (elements.themeToggle) {
           elements.themeToggle.classList.toggle('active', state.theme === 'dark');
         }
@@ -1076,7 +1033,7 @@ export function renderBlogDetail({
   const formattedDateHtml = escapeHtml(formattedDate);
   const themeLabel = language === 'it' ? 'Cambia tema' : 'Toggle theme';
   const currentYear = new Date().getFullYear();
-  const logoPath = joinUrl(relativeRoot, 'Assets', 'Logo.png');
+  const logoPath = logoMarkPath(relativeRoot);
   const authorAvatarPath = joinUrl(relativeRoot, 'Assets', 'profile.webp');
   
   const baseUrl = 'https://rkomi98.github.io/MyBlog';
@@ -1084,7 +1041,7 @@ export function renderBlogDetail({
   // We assume the structure: blog/{lang}/{slug}/index.html
   const pageUrl = `${baseUrl}/blog/${language}/${post.slug}/`;
   const summary = langData.summary || `Articolo su ${formattedCategory} di Mirko Calcaterra.`;
-  const imageUrl = post.meta?.image ? (post.meta.image.startsWith('http') ? post.meta.image : `${baseUrl}/${post.meta.image}`) : `${baseUrl}/Assets/Logo.png`;
+  const imageUrl = post.meta?.image ? (post.meta.image.startsWith('http') ? post.meta.image : `${baseUrl}/${post.meta.image}`) : `${baseUrl}/Assets/social-card.png`;
   const keywords = post.meta?.keywords ? post.meta.keywords : '';
   const pageScripts = (post.meta?.pageScripts ?? [])
     .map((scriptPath) => joinUrl(relativeRoot, scriptPath.replace(/^[/]+/, '')))
@@ -1097,6 +1054,8 @@ export function renderBlogDetail({
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="${joinUrl(relativeRoot, 'Assets', 'geoai.css')}">
+  <link rel="icon" type="image/svg+xml" href="${logoPath}">
   <title>${pageTitle} | Mirko Calcaterra</title>
   <meta name="description" content="${escapeHtml(summary)}">
   <meta name="keywords" content="${escapeHtml(keywords)}">
@@ -1256,22 +1215,6 @@ export function renderBlogDetail({
       display: flex;
       align-items: center;
       gap: 1.75rem;
-    }
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.7rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      font-size: 1.05rem;
-      letter-spacing: 0.01em;
-    }
-    .logo-img {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      object-fit: cover;
-      box-shadow: 0 8px 18px -12px rgba(15, 23, 42, 0.6);
     }
     .site-nav {
       display: flex;
@@ -2322,11 +2265,6 @@ export function renderBlogDetail({
         padding: 1.8rem 1.25rem 1.5rem;
       }
     }
-    @media (max-width: 420px) {
-      .logo-text {
-        display: none;
-      }
-    }
 ${RADAR_THEME_CSS}
   </style>
   <script>
@@ -2482,17 +2420,13 @@ ${RADAR_THEME_CSS}
   <header class="site-header">
     <div class="site-header__inner">
       <div class="site-header__left">
-        <a class="logo" href="${homeLink}">
-          <img src="${logoPath}" alt="" class="logo-img" width="36" height="36">
-          <span class="logo-text">Mirko Calcaterra</span>
-        </a>
+        ${renderBrand(relativeRoot, homeLink, language)}
         <nav class="site-nav" aria-label="${language === 'it' ? 'Navigazione' : 'Navigation'}">
           <a href="${blogHome}">Blog</a>
         </nav>
       </div>
       <div class="header-controls">
         <button class="lang-btn" type="button">EN</button>
-        ${contourButton(language)}
         <button class="theme-toggle" type="button" aria-label="${themeLabel}" title="${themeLabel}">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
