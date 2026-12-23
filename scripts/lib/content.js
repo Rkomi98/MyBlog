@@ -60,6 +60,19 @@ async function getLastGitAuthorDate(filePath, rootDir, logger = console) {
   }
 }
 
+async function getEditedPaths(rootDir) {
+  try {
+    const { stdout } = await execFileAsync(
+      'git',
+      ['diff', '--name-only', '--no-renames', '-z', 'HEAD', '--', 'files'],
+      { cwd: rootDir },
+    );
+    return new Set(stdout.split('\0'));
+  } catch {
+    return new Set();
+  }
+}
+
 export async function collectPosts({
   rootDir,
   autoTranslate = true,
@@ -126,6 +139,7 @@ export async function collectPosts({
 
   const posts = [];
   const slugCounts = new Map();
+  const editedPaths = await getEditedPaths(rootDir);
 
   for (const entry of postMap.values()) {
     const post = {
@@ -135,19 +149,16 @@ export async function collectPosts({
       languages: {},
     };
 
-    if (entry.languages.it) {
-      await addLanguageData(post, 'it', entry.languages.it);
-      const gitDate = await getLastGitAuthorDate(entry.languages.it.absolutePath, rootDir, logger);
-      if (gitDate) {
-        post.languages.it.modifiedTime = gitDate;
-      }
-    }
+    for (const language of ['it', 'en']) {
+      const fileInfo = entry.languages[language];
+      if (!fileInfo) continue;
 
-    if (entry.languages.en) {
-      await addLanguageData(post, 'en', entry.languages.en);
-      const gitDate = await getLastGitAuthorDate(entry.languages.en.absolutePath, rootDir, logger);
+      await addLanguageData(post, language, fileInfo);
+      if (editedPaths.has(`files/${toPosix(fileInfo.relativePath)}`)) continue;
+
+      const gitDate = await getLastGitAuthorDate(fileInfo.absolutePath, rootDir, logger);
       if (gitDate) {
-        post.languages.en.modifiedTime = gitDate;
+        post.languages[language].modifiedTime = gitDate;
       }
     }
 

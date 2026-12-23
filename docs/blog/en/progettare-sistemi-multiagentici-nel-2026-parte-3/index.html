@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Designing multi-agent systems in 2026 — Part 3 | Mirko Calcaterra</title>
-  <meta name="description" content="In the previous chapters, we defined when to decompose work and how to govern its components. Here we complete the picture: an agentic system must keep working when work is long-running, context changes, a process is interrupted, or execution reaches external…">
+  <meta name="description" content="&quot;I&#39;m tired, but I want to dance.&quot; Do you remember the request we started with? In the first part, we gave it to an agent with five tools. In the second, we distributed the workload and added some checks between the request and the playlist. Now, imagine the s…">
   <meta name="keywords" content="AI agents, multi-agent systems, harness engineering, MCP, A2A, context persistence, AI engineering">
   <meta name="author" content="Mirko Calcaterra">
   <link rel="canonical" href="${pageUrl}">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://rkomi98.github.io/MyBlog/blog/en/progettare-sistemi-multiagentici-nel-2026-parte-3/">
   <meta property="og:title" content="Designing multi-agent systems in 2026 — Part 3">
-  <meta property="og:description" content="In the previous chapters, we defined when to decompose work and how to govern its components. Here we complete the picture: an agentic system must keep working when work is long-running, context changes, a process is interrupted, or execution reaches external…">
+  <meta property="og:description" content="&quot;I&#39;m tired, but I want to dance.&quot; Do you remember the request we started with? In the first part, we gave it to an agent with five tools. In the second, we distributed the workload and added some checks between the request and the playlist. Now, imagine the s…">
   <meta property="og:image" content="https://rkomi98.github.io/MyBlog/Assets/Logo.png">
   <meta property="article:published_time" content="2026-08-22T00:00:00.000Z">
   <meta property="article:author" content="Mirko Calcaterra">
@@ -32,7 +32,7 @@
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:title" content="Designing multi-agent systems in 2026 — Part 3">
-  <meta property="twitter:description" content="In the previous chapters, we defined when to decompose work and how to govern its components. Here we complete the picture: an agentic system must keep working when work is long-running, context changes, a process is interrupted, or execution reaches external…">
+  <meta property="twitter:description" content="&quot;I&#39;m tired, but I want to dance.&quot; Do you remember the request we started with? In the first part, we gave it to an agent with five tools. In the second, we distributed the workload and added some checks between the request and the playlist. Now, imagine the s…">
   <meta property="twitter:image" content="https://rkomi98.github.io/MyBlog/Assets/Logo.png">
 
   <script type="application/ld+json">
@@ -42,7 +42,7 @@
     "headline": "Designing multi-agent systems in 2026 — Part 3",
     "image": "https://rkomi98.github.io/MyBlog/Assets/Logo.png",
     "datePublished": "2026-08-22T00:00:00.000Z",
-    "dateModified": "2026-08-28T08:57:43.000Z",
+    "dateModified": "2026-12-22T18:48:22.809Z",
     "author": {
       "@type": "Person",
       "name": "Mirko Calcaterra",
@@ -52,7 +52,7 @@
       "@type": "Person",
       "name": "Mirko Calcaterra"
     },
-    "description": "In the previous chapters, we defined when to decompose work and how to govern its components. Here we complete the picture: an agentic system must keep working when work is long-running, context changes, a process is interrupted, or execution reaches external…"
+    "description": "&quot;I&#39;m tired, but I want to dance.&quot; Do you remember the request we started with? In the first part, we gave it to an agent with five tools. In the second, we distributed the workload and added some checks between the request and the playlist. Now, imagine the s…"
   }
   </script>
 
@@ -1460,201 +1460,59 @@
         <div class="post-toc__content">
           <ul class="post-toc__list">
     <li class="post-toc__item" data-depth="0">
-          <a class="post-toc__link" href="#when-work-outlasts-the-conversation">
+          <a class="post-toc__link" href="#if-the-process-stops-where-do-i-resume">
             <span class="post-toc__number">1</span>
-            <span class="post-toc__text">When work outlasts the conversation</span>
-          </a>
-          <ul class="post-toc__list post-toc__sublist">
-    <li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#compaction">
-            <span class="post-toc__number">1.1</span>
-            <span class="post-toc__text">Compaction</span>
+            <span class="post-toc__text">If the process stops, where do I resume?</span>
           </a>
           
-        </li><li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#context-reset">
-            <span class="post-toc__number">1.2</span>
-            <span class="post-toc__text">Context reset</span>
-          </a>
-          
-        </li><li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#checkpoint">
-            <span class="post-toc__number">1.3</span>
-            <span class="post-toc__text">Checkpoint</span>
-          </a>
-          
-        </li><li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#artifact-persistence">
-            <span class="post-toc__number">1.4</span>
-            <span class="post-toc__text">Artifact persistence</span>
-          </a>
-          
-        </li>
-  </ul>
         </li><li class="post-toc__item" data-depth="0">
-          <a class="post-toc__link" href="#from-agent-systems-to-harnesses">
+          <a class="post-toc__link" href="#who-keeps-the-work-running">
             <span class="post-toc__number">2</span>
-            <span class="post-toc__text">From agent systems to harnesses</span>
-          </a>
-          <ul class="post-toc__list post-toc__sublist">
-    <li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#many-brains-many-hands">
-            <span class="post-toc__number">2.1</span>
-            <span class="post-toc__text">Many brains, many hands</span>
+            <span class="post-toc__text">Who keeps the work running?</span>
           </a>
           
-        </li>
-  </ul>
         </li><li class="post-toc__item" data-depth="0">
-          <a class="post-toc__link" href="#mcp-and-a2a-two-different-problems">
+          <a class="post-toc__link" href="#am-i-calling-a-tool-or-another-agent">
             <span class="post-toc__number">3</span>
-            <span class="post-toc__text">MCP and A2A: two different problems</span>
-          </a>
-          <ul class="post-toc__list post-toc__sublist">
-    <li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#mcp">
-            <span class="post-toc__number">3.1</span>
-            <span class="post-toc__text">MCP</span>
+            <span class="post-toc__text">Am I calling a tool or another agent?</span>
           </a>
           
-        </li><li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#a2a">
-            <span class="post-toc__number">3.2</span>
-            <span class="post-toc__text">A2A</span>
-          </a>
-          
-        </li>
-  </ul>
         </li><li class="post-toc__item" data-depth="0">
-          <a class="post-toc__link" href="#when-a-decision-becomes-an-edge">
+          <a class="post-toc__link" href="#when-a-decision-becomes-a-graph-arc">
             <span class="post-toc__number">4</span>
-            <span class="post-toc__text">When a decision becomes an edge</span>
+            <span class="post-toc__text">When a decision becomes a graph arc</span>
           </a>
           
         </li><li class="post-toc__item" data-depth="0">
-          <a class="post-toc__link" href="#the-spotify-reference-architecture">
+          <a class="post-toc__link" href="#how-does-the-work-flow-from-request-to-playlist">
             <span class="post-toc__number">5</span>
-            <span class="post-toc__text">The Spotify reference architecture</span>
+            <span class="post-toc__text">How does the work flow, from request to playlist?</span>
           </a>
           <ul class="post-toc__list post-toc__sublist">
     <li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#the-runtime-in-pseudocode">
+          <a class="post-toc__link" href="#how-it-might-look-in-code">
             <span class="post-toc__number">5.1</span>
-            <span class="post-toc__text">The runtime, in pseudocode</span>
+            <span class="post-toc__text">How it might look in code</span>
           </a>
           
         </li>
   </ul>
         </li><li class="post-toc__item" data-depth="0">
-          <a class="post-toc__link" href="#what-is-converging-in-2026">
+          <a class="post-toc__link" href="#questions-i-would-ask-before-adding-an-agent">
             <span class="post-toc__number">6</span>
-            <span class="post-toc__text">What is converging in 2026</span>
-          </a>
-          <ul class="post-toc__list post-toc__sublist">
-    <li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#simplicity-comes-before-decomposition">
-            <span class="post-toc__number">6.1</span>
-            <span class="post-toc__text">Simplicity comes before decomposition</span>
+            <span class="post-toc__text">Questions I would ask before adding an agent</span>
           </a>
           
-        </li><li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#context-is-a-design-object">
-            <span class="post-toc__number">6.2</span>
-            <span class="post-toc__text">Context is a design object</span>
-          </a>
-          
-        </li><li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#control-must-be-localized">
-            <span class="post-toc__number">6.3</span>
-            <span class="post-toc__text">Control must be localized</span>
-          </a>
-          
-        </li><li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#verification-must-touch-the-environment">
-            <span class="post-toc__number">6.4</span>
-            <span class="post-toc__text">Verification must touch the environment</span>
-          </a>
-          
-        </li><li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#state-must-survive-the-prompt">
-            <span class="post-toc__number">6.5</span>
-            <span class="post-toc__text">State must survive the prompt</span>
-          </a>
-          
-        </li><li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#manage-risk-with-deterministic-boundaries">
-            <span class="post-toc__number">6.6</span>
-            <span class="post-toc__text">Manage risk with deterministic boundaries</span>
-          </a>
-          
-        </li><li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#evaluate-the-model-and-the-harness-together">
-            <span class="post-toc__number">6.7</span>
-            <span class="post-toc__text">Evaluate the model and the harness together</span>
-          </a>
-          
-        </li>
-  </ul>
         </li><li class="post-toc__item" data-depth="0">
-          <a class="post-toc__link" href="#a-grammar-for-design">
+          <a class="post-toc__link" href="#sources-and-reading-notes">
             <span class="post-toc__number">7</span>
-            <span class="post-toc__text">A grammar for design</span>
+            <span class="post-toc__text">Sources and reading notes</span>
           </a>
           <ul class="post-toc__list post-toc__sublist">
     <li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#who-decides">
+          <a class="post-toc__link" href="#other-useful-reading">
             <span class="post-toc__number">7.1</span>
-            <span class="post-toc__text">Who decides?</span>
-          </a>
-          
-        </li><li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#who-knows-what">
-            <span class="post-toc__number">7.2</span>
-            <span class="post-toc__text">Who knows what?</span>
-          </a>
-          
-        </li><li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#who-does-what">
-            <span class="post-toc__number">7.3</span>
-            <span class="post-toc__text">Who does what?</span>
-          </a>
-          
-        </li><li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#who-controls">
-            <span class="post-toc__number">7.4</span>
-            <span class="post-toc__text">Who controls?</span>
-          </a>
-          
-        </li><li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#who-keeps-the-system-running">
-            <span class="post-toc__number">7.5</span>
-            <span class="post-toc__text">Who keeps the system running?</span>
-          </a>
-          
-        </li>
-  </ul>
-        </li><li class="post-toc__item" data-depth="0">
-          <a class="post-toc__link" href="#an-interactive-lab">
-            <span class="post-toc__number">8</span>
-            <span class="post-toc__text">An interactive lab</span>
-          </a>
-          
-        </li><li class="post-toc__item" data-depth="0">
-          <a class="post-toc__link" href="#conclusion">
-            <span class="post-toc__number">9</span>
-            <span class="post-toc__text">Conclusion</span>
-          </a>
-          
-        </li><li class="post-toc__item" data-depth="0">
-          <a class="post-toc__link" href="#sources-and-further-reading">
-            <span class="post-toc__number">10</span>
-            <span class="post-toc__text">Sources and further reading</span>
-          </a>
-          <ul class="post-toc__list post-toc__sublist">
-    <li class="post-toc__item" data-depth="1">
-          <a class="post-toc__link" href="#further-reading">
-            <span class="post-toc__number">10.1</span>
-            <span class="post-toc__text">Further reading</span>
+            <span class="post-toc__text">Other useful reading</span>
           </a>
           
         </li>
@@ -1664,308 +1522,208 @@
         </div>
       </aside>
         <div class="post-body">
-          <p>In the <a href="../../../blog/en/progettare-sistemi-multiagentici-nel-2026-parte-1/">previous chapters</a>, we defined when to decompose work and how to govern its components. Here we complete the picture: an agentic system must keep working when work is long-running, context changes, a process is interrupted, or execution reaches external systems.</p>
-<h2 id="when-work-outlasts-the-conversation">When work outlasts the conversation</h2>
-<p>Short tasks can live within a single context window. Long tasks cannot.</p>
+          <blockquote>
+<p>&quot;I&#39;m tired, but I want to dance.&quot;</p>
+</blockquote>
+<p>Do you remember the request we started with? In the <a href="../../../blog/en/designing-multi-agent-systems-in-2026-part-1/">first part</a>, we gave it to an agent with five tools. In the <a href="../../../blog/en/designing-multi-agent-systems-in-2026-part-2/">second</a>, we distributed the workload and added some checks between the request and the playlist.</p>
+<p>Now, imagine the system has already searched for the tracks, composed the playlist, and called Spotify. The request times out just as we are waiting for the response. What do we do—call the API again? If the first request actually succeeded, we risk creating two playlists. If we stop, we might leave the user without the playlist they asked for.</p>
+<p>This is where I would start again. That timeout forces us to understand what the system knows about the work already done, where it can check the result, and who has the permission to retry.</p>
+<h2 id="if-the-process-stops-where-do-i-resume">If the process stops, where do I resume?</h2>
+<p>Let’s take a step back. We already have three catalog searches and a list of tracks to propose. If the process is interrupted at this point, re-running the searches costs time and might produce different candidates. We can save the list, along with enough information to know what the next step is.</p>
+<p>The <strong>checkpoint</strong> is that saved state. In our case, I would include the user&#39;s constraints, a reference to the track list, and what remains to be done. The list is a persistent <strong>artifact</strong>. Whoever resumes the work can open it and use it directly. If we are still waiting for a response from the user, I also save the question in the checkpoint, so that upon restart, the system knows it needs to wait.</p>
 <pre class="mermaid">flowchart LR
-    S1[Session 1] --&gt; C1[Checkpoint]
-    C1 --&gt; M[(Durable state)]
-    C1 --&gt; A[(Artifacts)]
-    M --&gt; S2[Session 2]
+    S1[Searches complete] --&gt; C[Save checkpoint]
+    C --&gt; M[(Request and next step)]
+    C --&gt; A[(Candidate track list)]
+    M --&gt; S2[Resume from selection]
     A --&gt; S2
-    S2 --&gt; C2[Checkpoint]</pre><p>Four different techniques come into play here.</p>
-<h3 id="compaction">Compaction</h3>
-<p>The previous history is summarized, and the same session continues. This maintains continuity, but the summary may lose details, and the context remains a layering of old decisions.</p>
-<h3 id="context-reset">Context reset</h3>
-<p>A clean context is started, and a structured handoff is passed. This costs more, but it eliminates residue and the &quot;context anxiety&quot; observed in some models.</p>
-<h3 id="checkpoint">Checkpoint</h3>
-<p>The operational state is saved so that work can resume after a crash, a human pause, or maintenance.</p>
-<h3 id="artifact-persistence">Artifact persistence</h3>
-<p>Work is not entrusted solely to conversational memory. Files, tests, plans, and results remain available outside the prompt.</p>
-<pre><code class="hljs language-python"><span class="hljs-comment"># [REFERENCE DESIGN]</span>
-
-checkpoint = Checkpoint(
-    goal=state.goal,
-    completed=state.completed_tasks,
-    pending=state.pending_tasks,
+    S2 --&gt; V[Verify proposal]
+    V --&gt; C2[Save verified proposal]</pre><pre><code class="hljs language-python"><span class="hljs-comment"># Pseudocode for the checkpoint after searching</span>
+checkpoint_store.save(Checkpoint(
+    request_id=request.<span class="hljs-built_in">id</span>,
+    goal=request.goal,
+    constraints=request.constraints,
+    completed_steps=[<span class="hljs-string">&quot;plan&quot;</span>, <span class="hljs-string">&quot;search&quot;</span>, <span class="hljs-string">&quot;aggregate&quot;</span>],
+    pending_steps=[<span class="hljs-string">&quot;curate&quot;</span>, <span class="hljs-string">&quot;verify&quot;</span>, <span class="hljs-string">&quot;create&quot;</span>],
     decisions=state.key_decisions,
-    artifact_refs=state.artifact_refs,
-    failures=state.failure_log,
-    active_requests=state.pending_human_requests,
-)
-
-checkpoint_store.save(checkpoint)</code></pre><p>In March 2026, Anthropic showcased a three-agent harness for long-running applications: planner, generator, and evaluator, using contracts and files as communication artifacts. An instructive detail is that, with subsequent models, some parts of the old harness became dead weight and were removed. The harness is not a cathedral; it is a hypothesis about the limits of the current model (<a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Anthropic — Harness long-running</a>).</p>
-<h2 id="from-agent-systems-to-harnesses">From agent systems to harnesses</h2>
-<p>In 2026, the most interesting word is perhaps not <em>multi-agent</em>. It is <em>harness</em>.</p>
-<p>The harness is what surrounds the model, transforming an inference into an operating system:</p>
-<pre class="mermaid">flowchart TB
-    U[Goal] --&gt; H[Harness]
-    H --&gt; M[Model / Agents]
-    H --&gt; T[Tool dispatch]
-    H --&gt; C[Context lifecycle]
-    H --&gt; R[Recovery policy]
-    H --&gt; E[Tracing + eval hooks]
-    H --&gt; S[Session store]
-    H --&gt; X[Sandbox / execution environments]</pre><p>In its work on harness engineering, OpenAI describes a product built with Codex agents, automated testing, model-readable observability, and task-specific isolated environments. The interesting point is not the number of lines produced; it is the shift in roles: humans design the environment, intent, and feedback loops, while agents perform the execution (<a href="https://openai.com/index/harness-engineering/">OpenAI — Harness engineering</a>).</p>
-<p>In April 2026, OpenAI expanded its Agents SDK with a more capable harness for file and tool operations, native sandboxing, and a separation between harness and compute to ensure security, durability, and scale (<a href="https://openai.com/index/the-next-evolution-of-the-agents-sdk/">OpenAI — The next evolution of the Agents SDK</a>).</p>
-<p>Anthropic, with its Managed Agents, proposes a very clear separation:</p>
-<pre><code class="hljs language-text">SESSION
-append-only log of what has occurred
-
-HARNESS
-loop that calls the model and routes tools
-
-SANDBOX
-environment where the work is executed</code></pre><p>This separation allows each element to fail, change, or scale independently. It is the infrastructure-level version of the same question that has been with us from the beginning: who holds which responsibility? (<a href="https://www.anthropic.com/engineering/managed-agents">Anthropic — Managed Agents</a>)</p>
-<h3 id="many-brains-many-hands">Many brains, many hands</h3>
-<p>The metaphor used by Anthropic is effective. The &quot;brain&quot; is the model plus the harness; the &quot;hands&quot; are the sandboxes and tools. Decoupling them allows multiple harnesses to use different environments, or the same harness to send work to multiple execution environments, without turning every session into an indivisible server (<a href="https://www.anthropic.com/engineering/managed-agents">Anthropic — Managed Agents</a>).</p>
-<p>This does not imply that every application needs to build a meta-harness. It means that as soon as the work becomes long-running and operational, the boundary between reasoning, state, and execution ceases to be a mere detail.</p>
-<h2 id="mcp-and-a2a-two-different-problems">MCP and A2A: two different problems</h2>
-<p>Amidst the noise of protocols, it is easy to confuse the acronyms.</p>
-<h3 id="mcp">MCP</h3>
-<p>The Model Context Protocol connects a model or an agent to tools, data, and resources (<a href="https://modelcontextprotocol.io/specification/2026-07-28">MCP specification</a>). The typical relationship is:</p>
-<pre><code class="hljs language-text">agent ↔ tool / data source</code></pre><h3 id="a2a">A2A</h3>
-<p>Agent2Agent concerns interoperability and communication between separate agents or agentic services (<a href="https://a2a-protocol.org/latest/">A2A official documentation</a>).</p>
-<pre><code class="hljs language-text">agent service ↔ agent service</code></pre><pre class="mermaid">flowchart LR
-    A[Agent] --&gt;|MCP| T[Tool / Data]
-    A --&gt;|A2A| B[Remote Agent Service]</pre><p>A2A is a communication layer between agents, not an agent development kit, nor a protocol for internal sub-agents or tool calls. It is used to enable collaboration between independent agents—even those built with different frameworks—without requiring the sharing of memory, tools, or proprietary logic (<a href="https://a2a-protocol.org/latest/">A2A specification</a>).</p>
-<p>In our running Spotify example, introducing this now would be premature complexity. It would only become relevant if the catalog, the curator, and the playlist creation system were autonomous services managed by different teams or vendors.</p>
-<h2 id="when-a-decision-becomes-an-edge">When a decision becomes an edge</h2>
-<p>At a certain point, the system contains:</p>
+    artifact_refs={<span class="hljs-string">&quot;candidates&quot;</span>: candidates.<span class="hljs-built_in">id</span>},
+    failure_log=state.failure_log,
+    pending_human_requests=state.pending_human_requests,
+))</code></pre><p>There is also a problem that can arise even if the process doesn&#39;t stop. After many attempts, the conversation contains discarded searches, tool responses, and instructions the user has already moved past. What is still worth passing to the model?</p>
 <ul>
-<li>typed state;</li>
-<li>nodes;</li>
-<li>conditional transitions;</li>
-<li>fan-out and fan-in;</li>
-<li>review loops;</li>
-<li>checkpoints;</li>
-<li>human requests;</li>
-<li>stop conditions.</li>
+<li>With <strong>compaction</strong>, we summarize previous steps and continue the session. We gain space, at the risk of the summary losing a detail.</li>
+<li>With a <strong>context reset</strong>, we start over from a clean context. We pass it an explicit prompt with the still-valid constraints and references to the artifacts. Preparing that prompt requires work, but it allows us to choose what to carry forward.</li>
 </ul>
-<p>There is no need to search for a metaphor anymore. We have built a graph.</p>
+<p>The checkpoint tells us where to resume work. With compaction and reset, we choose what the model will read when it restarts. If the user has excluded an artist, I would keep that constraint in the request state. Relying on a summary means hoping it survived. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic — Context engineering</a>, <a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph — Persistence</a></p>
+<h2 id="who-keeps-the-work-running">Who keeps the work running?</h2>
+<p>Up to this point, it’s easy to say &quot;the agent will do it.&quot; But if the process crashes, someone must have written the checkpoint beforehand. And if an agent only needs to search for tracks, someone must decide which calls it is allowed to make. These responsibilities lie in the software that runs around the model. This is what we call the <strong>harness</strong>.</p>
+<p>To be clear, in our example, it is used to provide the model with the request context, execute authorized calls, record results, and resume after an interruption. It is also where I would set the limit on retries. That limit must also apply when the model suggests trying again.</p>
+<pre class="mermaid">flowchart TB
+    U[Request and constraints] --&gt; H[Harness]
+    H --&gt; M[Model and agents]
+    H --&gt; T[Tool calls]
+    H --&gt; C[Context passed to model]
+    H --&gt; R[Retry and resume]
+    H --&gt; E[Trace, test, and eval]
+    H --&gt; S[State and session]
+    H --&gt; X[Execution environments]</pre><p>Anthropic, in presenting Managed Agents, separates three things that easily end up together in a prototype.</p>
+<ul>
+<li>The <strong>session</strong> maintains events in an <em>append-only</em> log, to which new events are added as work progresses.</li>
+<li>The <strong>harness</strong> executes the loop that passes the context to the model and routes requests to the tools.</li>
+<li>The <strong>sandbox</strong> is the isolated environment where tasks that require it run, such as code that reads files or invokes processes.</li>
+</ul>
+<p>Separating these components allows, for example, replacing the execution environment while preserving the session. Multiple sessions can also have their own environments without needing to duplicate orchestration for each one. For our example, we simply need to ask where the state and permissions reside. If we add isolated environments or a separate execution service, there must be a security, recovery, or scalability issue that justifies that effort. <a href="https://www.anthropic.com/engineering/managed-agents">Anthropic — Managed Agents</a>, <a href="https://openai.com/index/the-next-evolution-of-the-agents-sdk/">OpenAI — The next evolution of the Agents SDK</a></p>
+<p>In OpenAI’s account of working with Codex, agents can consult logs and metrics and use tests to verify results. That capability exists because someone prepared the environment. In the Anthropic case regarding long-running applications, planners, generators, and evaluators exchange files and work with explicit contracts. When a more capable model makes splitting tasks into sprints unnecessary, the author removes it. It is a good reminder if we are about to add another step to our playlist. <a href="https://openai.com/index/harness-engineering/">OpenAI — Harness engineering</a>, <a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Anthropic — Harness design for long-running apps</a>, <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic — Building effective agents</a></p>
+<h2 id="am-i-calling-a-tool-or-another-agent">Am I calling a tool or another agent?</h2>
+<p>Suppose a scout needs to query the catalog. A function that accepts a query and returns the tracks is sufficient. If we want to expose that capability as a tool via a shared protocol, we can use <strong>MCP</strong>. The relationship is between the agent and the tool or resource to which we grant access. <a href="https://modelcontextprotocol.io/specification/2026-07-28">MCP Specification</a></p>
+<p>Imagine instead that music selection is managed by another team. That team has its own agentic service. We entrust them with a request, they execute it with their tools, and we receive the result. Here, it would make sense to evaluate <strong>A2A</strong>, which is used to enable communication between independent agentic services. <a href="https://a2a-protocol.org/latest/">A2A Specification</a></p>
+<pre class="mermaid">flowchart LR
+    A[Playlist agent] &lt;--&gt;|MCP| T[Catalog search tool]
+    A &lt;--&gt;|A2A| B[Music selection agentic service]</pre><p>In our project, the scouts and the curator are still part of the same system. We can orchestrate them within the same process. I would introduce A2A if we needed to collaborate with an autonomous service and keep the responsibility for it with the team that manages it. That team can maintain its own framework, tools, and memory. We only need to agree on the boundaries of the request and the result. <a href="https://a2a-protocol.org/latest/">A2A Specification</a></p>
+<h2 id="when-a-decision-becomes-a-graph-arc">When a decision becomes a graph arc</h2>
+<p>Let’s take two decisions we already have available. If the profile indicates that clarification is needed, we ask the user. If there are enough results from the searches, we can pass them to the curator. In both cases, the branch depends on a state that the program can read. We can write the transitions in code and leave the model to handle interpreting the mood, planning the searches, and choosing the tracks.</p>
 <pre class="mermaid">flowchart TD
-    U[User] --&gt; M[Mood Interpreter]
-    M --&gt; G{needs_clarification?}
-    G --&gt;|yes| C[Clarifier]
-    C --&gt; U
-    G --&gt;|no| P[Search Planner]
-    P --&gt; S1[Scout 1]
-    P --&gt; S2[Scout 2]
-    P --&gt; S3[Scout 3]
-    S1 --&gt; A[Aggregate]
+    U[«I&#39;m tired, but I want to dance»] --&gt; M[Interpret mood]
+    M --&gt; G{Clarification needed?}
+    G --&gt;|yes| C[Save question and wait]
+    C --&gt;|user response| M
+    G --&gt;|no| P[Plan queries]
+    P --&gt; S1[Electronic search]
+    P --&gt; S2[Indie dance search]
+    P --&gt; S3[Funk search]
+    S1 --&gt; A[Collect results from the three searches]
     S2 --&gt; A
     S3 --&gt; A
-    A --&gt; CU[Curator]
-    CU --&gt; H[Hard Checks]
-    H --&gt;|fail| CU
-    H --&gt;|pass| E[Semantic Evaluator]
-    E --&gt;|revise| CU
-    E --&gt;|pass| O[Create Playlist]
-    O --&gt; END([Done])</pre><p>The conceptual transition is this:</p>
-<pre><code class="hljs language-text">Agent thinking:
-&quot;Which tool should I call?&quot;
-
-Graph thinking:
-&quot;Which node is executable, given the current state?&quot;</code></pre><p>The two coexist. A graph node can contain an agent, a function, a tool wrapper, or a human request.</p>
-<p>The Microsoft Agent Framework documents functional or graph-based workflows, agents as executors, sequential or concurrent orchestrations, checkpoints, and HITL. LangGraph documents state, subgraphs, interrupts, and persistence. APIs change; the grammar remains (<a href="https://learn.microsoft.com/en-us/agent-framework/workflows/">Microsoft — Workflows</a>, <a href="https://docs.langchain.com/oss/python/langgraph/use-subgraphs">LangGraph — subgraphs</a>, <a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph — persistence</a>, <a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph — interrupts</a>).</p>
-<h2 id="the-spotify-reference-architecture">The Spotify reference architecture</h2>
-<p>Now we can put the pieces back together.</p>
+    A --&gt; N{At least two valid results?}
+    N --&gt;|yes| CU[Pass candidates to curator]
+    N --&gt;|no| F[Report insufficient results]</pre><p>I have three queries that I can launch in parallel and a point where I gather the results. This is the <em>fan-out</em> and <em>fan-in</em>. Here, «at least two» is the threshold I chose for the example. The collection node waits for the searches to finish or exhaust their attempts before deciding whether to proceed.</p>
+<p>This leads us to a <strong>graph</strong>. Nodes represent the work to be done, and the connections dictate where to go once that work is finished. A node can be an agent, a function, or a request to the user. Explicit transitions allow us to test branches, resume from a checkpoint, and close the loop when attempts are exhausted. The Microsoft Agent Framework and LangGraph demonstrate how to represent these steps, including interruptions and resumption. <a href="https://learn.microsoft.com/en-us/agent-framework/workflows/">Microsoft — Workflows</a>, <a href="https://docs.langchain.com/oss/python/langgraph/use-subgraphs">LangGraph — Subgraphs</a>, <a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph — Persistence</a>, <a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph — Interrupts</a></p>
+<p>When I design an agentic node, I ask myself what tool it needs to complete the task. When I design the orchestration, however, I ask which node is executable given the current state. For example, an unanswered question makes resuming the dialogue executable as soon as a message arrives. The search planner comes into play once the request is ready.</p>
+<h2 id="how-does-the-work-flow-from-request-to-playlist">How does the work flow, from request to playlist?</h2>
+<p>Now we can add the track selection, verification, and writing steps that caused the initial problem.</p>
 <pre class="mermaid">flowchart TD
-    U[User request] --&gt; MI[Mood Interpreter&lt;br/&gt;AGENT]
-
-    MI --&gt; G{needs_clarification?&lt;br/&gt;CODE}
-    G --&gt;|yes| CL[Clarifier&lt;br/&gt;AGENT]
-    CL --&gt; U
-
-    G --&gt;|no| SP[Search Planner&lt;br/&gt;AGENT]
-
-    SP --&gt; S1[Scout&lt;br/&gt;AGENT · read-only]
-    SP --&gt; S2[Scout&lt;br/&gt;AGENT · read-only]
-    SP --&gt; S3[Scout&lt;br/&gt;AGENT · read-only]
-
-    S1 --&gt; ART[(CandidateSet artifact)]
-    S2 --&gt; ART
-    S3 --&gt; ART
-
-    ART --&gt; CU[Curator&lt;br/&gt;AGENT · single writer]
-    CU --&gt; HC[Hard Checks&lt;br/&gt;CODE]
-
-    HC --&gt;|fail| CU
-    HC --&gt;|pass| SE[Semantic Evaluator&lt;br/&gt;AGENT]
-
-    SE --&gt;|revise ≤ 1| CU
-    SE --&gt;|pass| API[Playlist API&lt;br/&gt;idempotent side effect]
-    API --&gt; OUT([Done])
+    U[User request] --&gt; MI[Interpret mood]
+    MI --&gt; G{Clarification needed?}
+    G --&gt;|yes| CL[Ask and wait]
+    CL --&gt;|new response| MI
+    G --&gt;|no| SP[Plan searches]
+    SP --&gt; S1[Read-only scout 1]
+    SP --&gt; S2[Read-only scout 2]
+    SP --&gt; S3[Read-only scout 3]
+    S1 --&gt; A{At least two successful searches?}
+    S2 --&gt; A
+    S3 --&gt; A
+    A --&gt;|no| F[Report failure]
+    A --&gt;|yes| ART[(Save candidate tracks)]
+    ART --&gt; CU[Compose proposal]
+    CU --&gt; HC{Passes code checks?}
+    HC --&gt;|no| R{Revision remaining?}
+    HC --&gt;|yes| SE{Does playlist match mood?}
+    SE --&gt;|no| R
+    R --&gt;|yes| CU
+    R --&gt;|no| F
+    SE --&gt;|yes| API[Create playlist with operation ID]
+    API --&gt;|outcome confirmed| OUT([Return result])
+    API --&gt;|timeout or uncertain outcome| E[Check status on Spotify]
+    E --&gt;|playlist found| OUT
+    E --&gt;|outcome still uncertain| Z[Report unconfirmed outcome]
 
     classDef agent fill:#1B64F5,stroke:#1B64F5,color:#fff;
     classDef code fill:#F4E3B2,stroke:#C8902B,color:#5A4405;
     classDef artifact fill:#ECEFF2,stroke:#818282,color:#0D1F2E;
     classDef risk fill:#D7342B,stroke:#D7342B,color:#fff;
     class MI,CL,SP,S1,S2,S3,CU,SE agent;
-    class G,HC code;
+    class G,A,HC,R,E code;
     class ART artifact;
-    class API risk;</pre><p>The most important thing about this diagram is not the number of agents.</p>
-<p>It is that <strong>not all boxes are agents</strong>.</p>
-<p>The gate is code. The hard checks are code. The artifact is persistent state. The scouts are read-only. The curator is the sole writer. The side effect has a boundary and an idempotency policy.</p>
-<p>Each component earned its place because it solves a problem we had already encountered.</p>
-<h3 id="the-runtime-in-pseudocode">The runtime, in pseudocode</h3>
-<pre><code class="hljs language-python"><span class="hljs-comment"># [REFERENCE DESIGN - PSEUDOCODE]</span>
-
-<span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">build_playlist</span>(<span class="hljs-params">user_request: <span class="hljs-built_in">str</span></span>) -&gt; Playlist:
+    class API risk;</pre><p>The scouts search in parallel if the queries are independent and have read-only access. The curator is the only one that writes the proposal. Afterward, it passes two checks. The code can count tracks and identify duplicates, while the evaluator judges whether the collection matches the mood. If either check fails, we perform at most one revision. Only the final step has permission to create the playlist on Spotify. The scouts can query the catalog with read-only credentials, and if I run them in a sandbox, I can also limit the services they connect to. Access follows the work assigned to the component. This is the most direct way to reduce the damage an error can cause. <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic — Evals for agents</a>, <a href="https://www.anthropic.com/engineering/how-we-contain-claude">Anthropic — Containment</a></p>
+<h3 id="how-it-might-look-in-code">How it might look in code</h3>
+<pre><code class="hljs language-python"><span class="hljs-comment"># Pseudocode of the proposed architecture</span>
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">build_playlist</span>(<span class="hljs-params">user_request: <span class="hljs-built_in">str</span>, operation_id: <span class="hljs-built_in">str</span></span>):
     profile = <span class="hljs-keyword">await</span> mood_interpreter.run(user_request)
-
     <span class="hljs-keyword">if</span> profile.needs_clarification:
         <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> clarifier.run(profile)
 
     request = PlaylistRequest.from_profile(profile)
     plan = <span class="hljs-keyword">await</span> search_planner.run(request)
-
-    worker_results = <span class="hljs-keyword">await</span> gather_with_policy(
+    results = <span class="hljs-keyword">await</span> gather_with_policy(
         tasks=[scout.run(task) <span class="hljs-keyword">for</span> task <span class="hljs-keyword">in</span> plan.independent_tasks],
         minimum_successes=<span class="hljs-number">2</span>,
         retry_budget=<span class="hljs-number">1</span>,
     )
-
-    candidate_artifact = persist(
-        aggregate(worker_results)
-    )
+    candidates = persist(aggregate(results))
 
     feedback = <span class="hljs-literal">None</span>
-    <span class="hljs-keyword">for</span> revision <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>):
-        playlist = <span class="hljs-keyword">await</span> curator.run(
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>):
+        proposal = <span class="hljs-keyword">await</span> curator.run(
             request=request,
-            candidates=candidate_artifact,
+            candidates=candidates,
             feedback=feedback,
         )
-
-        hard = hard_checks(playlist, request)
-        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> hard.passed:
-            feedback = hard.to_feedback()
+        checks = hard_checks(proposal, request)
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> checks.passed:
+            feedback = checks.to_feedback()
             <span class="hljs-keyword">continue</span>
 
-        semantic = <span class="hljs-keyword">await</span> evaluator.run(playlist, request)
-        <span class="hljs-keyword">if</span> semantic.passed:
-            <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> create_playlist_idempotently(playlist)
+        verdict = <span class="hljs-keyword">await</span> evaluator.run(proposal, request)
+        <span class="hljs-keyword">if</span> verdict.passed:
+            <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> create_playlist_idempotently(
+                proposal, operation_id=operation_id
+            )
+        feedback = verdict.rationale
 
-        feedback = semantic.rationale
-
-    <span class="hljs-keyword">raise</span> VerificationFailed()</code></pre><p>This complete implementation is <strong>not yet in the course repository</strong>. The verified repository covers the monolith and structured routing; the rest is a reference architecture consistent with the educational path.</p>
-<h2 id="what-is-converging-in-2026">What is converging in 2026</h2>
-<p>Sources and frameworks do not agree on a single winning architecture. It would be suspicious if they did. However, they are converging on a few principles.</p>
-<h3 id="simplicity-comes-before-decomposition">Simplicity comes before decomposition</h3>
-<p>Multi-agent is not a prize for complexity. Anthropic recommends starting with the simplest solution and increasing complexity only when necessary; in the 2026 case study, the author removes a sprint structure when a more capable model makes it redundant (<a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic — Building effective agents</a>, <a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Anthropic — Harness long-running</a>).</p>
-<h3 id="context-is-a-design-object">Context is a design object</h3>
-<p>Subagents, state schemas, artifacts, and handoffs are not decorations. They are ways to control what each component sees and what is lost during transitions (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic — Context engineering</a>, <a href="https://simonwillison.net/guides/agentic-engineering-patterns/subagents/">Willison — Subagents</a>).</p>
-<h3 id="control-must-be-localized">Control must be localized</h3>
-<p>Routers, supervisors, and handoffs are not synonyms. The first reads a state, the second reasons and retains ownership, and the third transfers ownership.</p>
-<h3 id="verification-must-touch-the-environment">Verification must touch the environment</h3>
-<p>Runtime evidence, unit tests, database state, browser interactions, metrics, and logs are worth more than any model statement. OpenAI describes agents that query traces and metrics to verify their own work; Anthropic draws a sharp distinction between transcripts and outcomes (<a href="https://openai.com/index/harness-engineering/">OpenAI — Harness engineering</a>, <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic — Evals for agents</a>).</p>
-<h3 id="state-must-survive-the-prompt">State must survive the prompt</h3>
-<p>Checkpoints, append-only sessions, and persistent artifacts make it possible to resume, inspect, and correct long-running work (<a href="https://www.anthropic.com/engineering/managed-agents">Anthropic — Managed Agents</a>, <a href="https://learn.microsoft.com/en-us/agent-framework/workflows/human-in-the-loop">Microsoft — HITL in workflows</a>).</p>
-<h3 id="manage-risk-with-deterministic-boundaries">Manage risk with deterministic boundaries</h3>
-<p>Permissions, read-only workers, single writers, sandboxes, and egress controls limit damage even when the model makes a mistake or is tricked (<a href="https://www.anthropic.com/engineering/how-we-contain-claude">Anthropic — Containment</a>).</p>
-<h3 id="evaluate-the-model-and-the-harness-together">Evaluate the model and the harness together</h3>
-<p>When we say &quot;the agent achieved this result,&quot; we are measuring the model, prompt, tools, memory, orchestration, and environment. Changing the model without re-examining the harness is just as naive as changing the harness without re-running evaluations (<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic — Evals for agents</a>, <a href="https://www.anthropic.com/engineering/managed-agents">Anthropic — Managed Agents</a>).</p>
-<h2 id="a-grammar-for-design">A grammar for design</h2>
-<p>Ultimately, patterns matter less than the questions you ask.</p>
-<h3 id="who-decides">Who decides?</h3>
+    <span class="hljs-keyword">raise</span> VerificationFailed()</code></pre><p>In the lesson code, we implemented the agent with five tools and <em>structured routing</em>. The graph and the code above represent the design we built throughout this series.</p>
+<p>Let’s return to the timeout issue. To retry, the component performing the write operation must recognize the operation itself. If the API does not offer idempotency guarantees, the key in our database alone is not enough to prevent duplicates. After an uncertain response, you must verify whether the playlist has already been created before sending another request. This is where we need proof from the environment. An agent’s log entry tells us what it believes happened. The result of the call or the actual existence of the playlist gives us something to verify. In testing, I would try at least three scenarios: the API responds successfully, the request fails before creating the playlist, or Spotify creates the playlist but the response never arrives. It is the same timeout seen by the client, but with different outcomes to manage. <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic — Evals for agents, transcript and outcome</a></p>
+<h2 id="questions-i-would-ask-before-adding-an-agent">Questions I would ask before adding an agent</h2>
+<p>I would revisit the questions from the first part, applying them to the system we just designed.</p>
 <ul>
-<li>Is the decision already represented in the state? Use code or deterministic routing.</li>
-<li>Does it require context-based judgment? Evaluate a supervisor.</li>
-<li>Does the interlocutor need to change? Use a handoff.</li>
+<li><strong>Who decides the next step?</strong> Reading a boolean is a job for code. When the step requires a judgment call based on context, a <em>supervisor</em> makes sense. If the entity leading the interaction changes, we are talking about a <em>handoff</em>.</li>
+<li><strong>What needs to be passed to the next component?</strong> The scout needs the query and search constraints. The curator needs the list of candidates. I decide what to put into the typed state, which details to keep local, and what to return as a summary or a reference to an artifact. For a <em>handoff</em>, I write an entry contract containing the information necessary to proceed.</li>
+<li><strong>Can the work be divided?</strong> Three independent searches can start simultaneously. As soon as multiple components need to write to the same place, you must decide who owns that write operation.</li>
+<li><strong>How do I know it worked?</strong> I decide what to check in the code, where a semantic judgment is needed, and which environment state serves as proof. I also measure how many attempts were required.</li>
+<li><strong>What do I do when it stops?</strong> I choose where to save the state, which actions I can repeat without duplication, when to use an alternative, when to ask a human for help, and when to stop. To know if the rules are working, I must be able to reconstruct the sequence starting from logs, traces, and saved state.</li>
 </ul>
-<h3 id="who-knows-what">Who knows what?</h3>
-<ul>
-<li>What is the minimum sufficient context?</li>
-<li>Which decisions should become typed fields?</li>
-<li>Which details can remain local?</li>
-<li>Which results should be bubbled up as summaries, and which as artifacts?</li>
-</ul>
-<h3 id="who-does-what">Who does what?</h3>
-<ul>
-<li>Does this responsibility require autonomy?</li>
-<li>Can it be a function?</li>
-<li>Can it be a tool?</li>
-<li>Are the subtasks independent?</li>
-<li>Is there a single writer for side effects?</li>
-</ul>
-<h3 id="who-controls">Who controls?</h3>
-<ul>
-<li>Which properties are verifiable in code?</li>
-<li>What environmental state proves success?</li>
-<li>Where is semantic judgment needed?</li>
-<li>Does the review cycle have a budget?</li>
-</ul>
-<h3 id="who-keeps-the-system-running">Who keeps the system running?</h3>
-<ul>
-<li>How is state saved?</li>
-<li>How do you resume after a crash or human approval?</li>
-<li>Which retries are idempotent?</li>
-<li>What is the blast radius of each agent?</li>
-<li>Can I reconstruct the entire trajectory?</li>
-</ul>
-<p>A minimal checklist can fit in a few lines:</p>
-<pre><code class="hljs language-text">[ ] Each agent has a responsibility that requires autonomy.
-[ ] Deterministic decisions are kept outside the prompt.
-[ ] Handoffs have a contract.
-[ ] Global and local state are separated.
-[ ] Parallelism follows dependencies, not enthusiasm.
-[ ] Side effects have ownership and idempotency.
-[ ] Outcomes are verified in the environment.
-[ ] Retries, fallbacks, escalations, and stops are explicit.
-[ ] Traces and evals measure the system, not just the last response.
-[ ] The harness is simplified every time the model changes.</code></pre><h2 id="an-interactive-lab">An interactive lab</h2>
-<p>The interactive educational simulator will arrive in a future update. In the meantime, this static diagram visualizes the core architectural decision:</p>
+<p>To choose how much to delegate to the model, I would go back to a simple diagram. The first question is how much of the path we already know. If we have a field in the state that determines the branch, we can write a router. When the next step depends on a judgment of an intermediate result, the supervisor needs more autonomy.</p>
 <pre class="mermaid">flowchart LR
-    P[Problem] --&gt; Q1{Known path?}
+    P[Problem] --&gt; Q1{Do we know the path in advance?}
     Q1 --&gt;|yes| W[Workflow]
-    Q1 --&gt;|no| Q2{Representable decision?}
-    Q2 --&gt;|yes| R[Router + graph]
+    Q1 --&gt;|no| Q2{Does the state contain the decision?}
+    Q2 --&gt;|yes| R[Router and graph]
     Q2 --&gt;|no| S[Supervisor]
-    S --&gt; Q3{Ownership change?}
+    S --&gt; Q3{Does the lead change?}
     Q3 --&gt;|yes| H[Handoff]
-    Q3 --&gt;|no| D[Delegation]</pre><h2 id="conclusion">Conclusion</h2>
-<p>We started with an agent with five tools. It wasn&#39;t a bad architecture; it was simply an architecture where too many decisions remained implicit.</p>
-<p>We separated state from text, control from work, verification from generation, and execution from the session. Each time, we added structure only when the previous system showed a crack.</p>
-<p>This, in my opinion, is the healthiest way to think about multi-agent systems in 2026.</p>
-<p>The question isn&#39;t &quot;how many agents can I get to collaborate?&quot; It is:</p>
-<blockquote>
-<p><strong>Where should the intelligence reside, and where is structure needed instead?</strong></p>
-</blockquote>
-<p>When the decision is known, write it down. When the result is verifiable, test it. When the work is independent, parallelize it. When context must cross a boundary, give it a shape. When an agent can cause damage, restrict what it is allowed to do. And when a component no longer adds value, remove it.</p>
-<p>The rest is orchestration. And, as often happens, the real challenges emerge precisely in the handoffs between one box and the next.</p>
-<h2 id="sources-and-further-reading">Sources and further reading</h2>
-<p>Sources are ordered by function, not by prestige. Engineering posts and official documentation support the system descriptions; practitioner insights add field experience; 2025 works are included when they introduce concepts that remain central in 2026.</p>
+    Q3 --&gt;|no| D[Task delegation]</pre><p>Finally, if I change the model or change the tools and the way the harness calls them, I re-run the evals on the system I will actually use. With the same model, I can get different results by changing the prompt, context, or permissions. A review phase that corrected many errors yesterday might add almost nothing but latency today. To understand if it is still worth the cost, I look at both the outcome and the trace. The outcome tells me if the playlist exists and meets the request. The trace tells me how much work was required, where we retried, and whether all steps respected the permissions. <a href="https://openai.github.io/openai-agents-python/multi_agent/">OpenAI Agents SDK — Agent orchestration</a>, <a href="https://simonwillison.net/guides/agentic-engineering-patterns/subagents/">Simon Willison — Subagents</a>, <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic — Evals for agents</a></p>
+<p>If I had to build this playlist today, I would still start with the same agent with five tools. I would have it run a few tests, including the one where Spotify responds too late. Then, I would look at what I am missing to trust the result. Perhaps it is a second agent that knows how to better interpret the request. After that timeout, the first thing I would want to know is whether the playlist already exists.</p>
+<h2 id="sources-and-reading-notes">Sources and reading notes</h2>
 <ul>
-<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic — Building effective agents</a>: A 2024 guide to routing, chaining, parallelization, orchestrator-workers, and evaluator-optimizer patterns, with a recommendation to start with the simplest solution.</li>
-<li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic — Demystifying evals for AI agents</a>: Definitions of tasks, trials, graders, transcripts, outcomes, and evaluation harnesses.</li>
-<li><a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Anthropic — Harness design for long-running application development</a>: Planners, generators, evaluators, and the cost/duration trade-offs for long-running tasks.</li>
-<li><a href="https://www.anthropic.com/engineering/managed-agents">Anthropic — Scaling Managed Agents</a>: Separation between sessions, harnesses, sandboxes, and execution environments.</li>
-<li><a href="https://www.anthropic.com/engineering/how-we-contain-claude">Anthropic — How we contain Claude across products</a>: Containment, permissions, and blast radius reduction.</li>
-<li><a href="https://www.anthropic.com/engineering/building-c-compiler">Anthropic — Building a C compiler with a team of parallel Claudes</a>: An experiment involving sixteen agents, a shared environment, and parallel coordination.</li>
-<li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic — Effective context engineering for AI agents</a>: Context management, compaction, memory, and subagents.</li>
-<li><a href="https://openai.com/index/harness-engineering/">OpenAI — Harness engineering</a>: Harnesses, testing, observability, and isolated environments for Codex agents.</li>
-<li><a href="https://openai.com/index/the-next-evolution-of-the-agents-sdk/">OpenAI — The next evolution of the Agents SDK</a>: SDK evolution, sandboxes, and the separation between harnesses and compute.</li>
-<li><a href="https://openai.github.io/openai-agents-python/multi_agent/">OpenAI Agents SDK — Agent orchestration</a>: Differences between LLM-based and code-based orchestration, agents as tools, and handoffs.</li>
-<li><a href="https://openai.github.io/openai-agents-python/handoffs/">OpenAI Agents SDK — Handoffs</a>: Handoff configuration, inputs, and filters.</li>
-<li><a href="https://learn.microsoft.com/en-us/agent-framework/workflows/">Microsoft Agent Framework — Workflows</a>: Functional or graph-based workflows, agents as executors, sequential/concurrent orchestrations, checkpoints, and HITL.</li>
-<li><a href="https://learn.microsoft.com/en-us/agent-framework/workflows/human-in-the-loop">Microsoft Agent Framework — Human in the loop</a>: Suspendable requests, approvals, and workflow resumption.</li>
-<li><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs">LangChain — Handoffs</a>: State-driven transitions; in subgraphs, the transferred context must be explicitly selected.</li>
-<li><a href="https://docs.langchain.com/oss/python/langgraph/use-subgraphs">LangGraph — Use subgraphs</a>: Inputs, outputs, and state management for subgraphs.</li>
-<li><a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph — Persistence</a>: State persistence and checkpoints.</li>
-<li><a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph — Interrupts</a>: Controlled interruptions and graph resumption.</li>
-<li><a href="https://modelcontextprotocol.io/specification/2026-07-28">Model Context Protocol — specification</a>: A protocol for connecting agents to tools, data, and resources.</li>
-<li><a href="https://a2a-protocol.org/latest/">A2A Protocol — specification</a>: Interoperability and communication between independent agents without requiring shared memory, tools, or proprietary logic.</li>
-<li><a href="https://simonwillison.net/guides/agentic-engineering-patterns/subagents/">Simon Willison — Subagents</a>: Practical experience with context isolation and parallelism.</li>
-<li><a href="https://hamelhusain.substack.com/p/evals-skills-for-coding-agents">Hamel Husain — Evals Skills for Coding Agents</a>: Error taxonomies, traces, and evaluators calibrated with human judgment.</li>
-<li><a href="https://jxnl.co/writing/2025/09/11/why-cognition-does-not-use-multi-agent-systems/">Jason Liu — Why Cognition does not use multi-agent systems</a>: A practical critique of context loss in multi-agent systems.</li>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic — Building effective agents</a>. A 2024 guide to routing, chaining, parallelization, orchestrator-workers, and evaluator-optimizer patterns, with a recommendation to start with the simplest solution.</li>
+<li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic — Demystifying evals for AI agents</a>. Definitions of tasks, trials, graders, transcripts, outcomes, and evaluation harnesses.</li>
+<li><a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Anthropic — Harness design for long-running application development</a>. Covers planners, generators, evaluators, and the trade-offs between cost and duration for long-running tasks.</li>
+<li><a href="https://www.anthropic.com/engineering/managed-agents">Anthropic — Scaling Managed Agents</a>. Separation between sessions, harnesses, sandboxes, and execution environments.</li>
+<li><a href="https://www.anthropic.com/engineering/how-we-contain-claude">Anthropic — How we contain Claude across products</a>. Containment, permissions, and blast radius reduction.</li>
+<li><a href="https://www.anthropic.com/engineering/building-c-compiler">Anthropic — Building a C compiler with a team of parallel Claudes</a>. An experiment involving sixteen agents, a shared environment, and parallel coordination.</li>
+<li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic — Effective context engineering for AI agents</a>. Context management, compaction, memory, and subagents.</li>
+<li><a href="https://openai.com/index/harness-engineering/">OpenAI — Harness engineering</a>. Harnesses, testing, observability, and isolated environments for Codex agents.</li>
+<li><a href="https://openai.com/index/the-next-evolution-of-the-agents-sdk/">OpenAI — The next evolution of the Agents SDK</a>. Evolution of the SDK, sandboxing, and the separation between harnesses and compute.</li>
+<li><a href="https://openai.github.io/openai-agents-python/multi_agent/">OpenAI Agents SDK — Agent orchestration</a>. Differences between LLM-based and code-based orchestration, agents as tools, and handoffs.</li>
+<li><a href="https://openai.github.io/openai-agents-python/handoffs/">OpenAI Agents SDK — Handoffs</a>. Configuration, inputs, and handoff filters.</li>
+<li><a href="https://learn.microsoft.com/en-us/agent-framework/workflows/">Microsoft Agent Framework — Workflows</a>. Functional or graph-based workflows, agents as executors, sequential/concurrent orchestrations, checkpoints, and HITL.</li>
+<li><a href="https://learn.microsoft.com/en-us/agent-framework/workflows/human-in-the-loop">Microsoft Agent Framework — Human in the loop</a>. Suspendable requests, approvals, and workflow resumption.</li>
+<li><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs">LangChain — Handoffs</a>. State-driven transitions; in subgraphs, transferred context must be chosen explicitly.</li>
+<li><a href="https://docs.langchain.com/oss/python/langgraph/use-subgraphs">LangGraph — Use subgraphs</a>. Subgraph inputs, outputs, and state.</li>
+<li><a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph — Persistence</a>. State persistence and checkpoints.</li>
+<li><a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph — Interrupts</a>. Controlled interruptions and graph resumption.</li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28">Model Context Protocol — Specification</a>. A protocol for connecting agents to tools, data, and resources.</li>
+<li><a href="https://a2a-protocol.org/latest/">A2A Protocol — Specification</a>. Interoperability and communication between independent agents without requiring shared memory, tools, or proprietary logic.</li>
+<li><a href="https://simonwillison.net/guides/agentic-engineering-patterns/subagents/">Simon Willison — Subagents</a>. Practical experience with context isolation and parallelism.</li>
+<li><a href="https://hamelhusain.substack.com/p/evals-skills-for-coding-agents">Hamel Husain — Evals Skills for Coding Agents</a>. Error taxonomies, traces, and evaluators calibrated with human judgment.</li>
+<li><a href="https://jxnl.co/writing/2025/09/11/why-cognition-does-not-use-multi-agent-systems/">Jason Liu — Why Cognition does not use multi-agent systems</a>. A practical critique of context loss in multi-agent systems.</li>
 </ul>
-<h3 id="further-reading">Further reading</h3>
+<h3 id="other-useful-reading">Other useful reading</h3>
 <ul>
-<li><a href="https://openai.com/index/open-source-codex-orchestration-symphony/">OpenAI — Symphony</a>: Open-source specification for Codex orchestration.</li>
-<li><a href="https://alignment.anthropic.com/2026/ai-organizations/">Anthropic — AI Organizations</a>: Research on the effectiveness and alignment of agent organizations.</li>
-<li><a href="https://openai.github.io/openai-agents-python/tracing/">OpenAI Agents SDK — Tracing</a>: Execution tracing and observability.</li>
-<li><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/index">LangChain — Multi-agent patterns</a>: Overview of multi-agent patterns supported by the framework.</li>
+<li><a href="https://openai.com/index/open-source-codex-orchestration-symphony/">OpenAI — Symphony</a>. Open-source specification for Codex orchestration.</li>
+<li><a href="https://alignment.anthropic.com/2026/ai-organizations/">Anthropic — AI Organizations</a>. Research on the effectiveness and alignment of agent organizations.</li>
+<li><a href="https://openai.github.io/openai-agents-python/tracing/">OpenAI Agents SDK — Tracing</a>. Execution tracing and observability.</li>
+<li><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/index">LangChain — Multi-agent patterns</a>. Overview of multi-agent patterns supported by the framework.</li>
 </ul>
         </div>
       </section>

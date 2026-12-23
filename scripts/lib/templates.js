@@ -815,11 +815,18 @@ export function renderBlogIndex({ posts, relativeRoot }) {
 </html>`;
 }
 
+export function renderArticleContent(markdown, relativeRoot) {
+  const { html, headings } = markdownToHtml(markdown, { relativeRoot });
+  const contentHtml = html.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/i, '').trim();
+  return { contentHtml: contentHtml || html, headings };
+}
+
 export function renderBlogDetail({
   post,
   language,
   relativeRoot,
   preview = false,
+  articleContent,
 }) {
   const langData = post.languages[language];
   if (!langData) {
@@ -835,9 +842,7 @@ export function renderBlogDetail({
     ? joinUrl(relativeRoot, 'blog', otherLang, post.slug, 'index.html')
     : null;
 
-  const { html, headings } = markdownToHtml(langData.markdown, { relativeRoot });
-  const cleanedHtml = html.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/i, '').trim();
-  const contentHtml = cleanedHtml || html;
+  const { contentHtml, headings } = articleContent ?? renderArticleContent(langData.markdown, relativeRoot);
 
   const publishedRaw = post.meta?.publishedAt ?? langData.modifiedTime ?? post.updatedAt;
   const publishedAt = new Date(publishedRaw);

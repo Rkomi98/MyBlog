@@ -3,7 +3,7 @@ import { fileURLToPath } from 'url';
 import fs from 'fs-extra';
 import { collectPosts } from './lib/content.js';
 import { loadProjectEnv } from './lib/env.js';
-import { renderBlogDetail, renderBlogIndex } from './lib/templates.js';
+import { renderArticleContent, renderBlogDetail, renderBlogIndex } from './lib/templates.js';
 import { loadBlogMetadata } from './lib/postMetadata.js';
 import { loadTalks, renderTalksIndex } from './lib/talks.js';
 
@@ -61,7 +61,7 @@ function resolvePublishedAt(entry, fallback) {
   return fallback;
 }
 
-function mergeMetadata(posts, metadata) {
+function mergeMetadata(posts, metadata, previousPosts) {
   for (const post of posts) {
     const languageEntries = Object.values(post.languages ?? {});
     let matchedEntry = null;
@@ -85,7 +85,6 @@ function mergeMetadata(posts, metadata) {
         ([lang, value]) => ['it', 'en'].includes(lang) && Number.isFinite(value) && value > 0,
       ),
     );
-    const publishedAt = resolvePublishedAt(matchedEntry, post.updatedAt);
     const icon = matchedEntry?.icon ?? '📝';
     const category = matchedEntry?.category ?? 'General';
     const categoryLabels = matchedEntry?.categoryLabels ?? {
@@ -112,6 +111,12 @@ function mergeMetadata(posts, metadata) {
     if (matchedEntry?.slug && matchedEntry.slug !== post.slug) {
       post.slug = matchedEntry.slug;
     }
+
+    const previousPublishedAt = new Date(previousPosts.get(post.slug)?.publishedAt);
+    const publishedAt = resolvePublishedAt(
+      matchedEntry,
+      Number.isNaN(previousPublishedAt.getTime()) ? post.updatedAt : previousPublishedAt,
+    );
 
     post.meta = {
       slug: post.slug,
@@ -144,6 +149,33 @@ function mergeMetadata(posts, metadata) {
   });
 
   return posts;
+}
+
+function normalizeArticleContent(html) {
+  return html.replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '').trim();
+}
+
+async function preserveArticleDate(langData, priorLanguage, previousPage, contentHtml) {
+  if (!priorLanguage) return;
+
+  const previousDate = new Date(priorLanguage.updatedAt);
+  if (Number.isNaN(previousDate.getTime()) || !(await fs.pathExists(previousPage))) return;
+
+  const previousHtml = normalizeArticleContent(await fs.readFile(previousPage, 'utf8'));
+  const previousBody = previousHtml.match(
+    /<div class="post-body">([\s\S]*?)\n        <\/div>\n      <\/section>\n    <\/article>/,
+  )?.[1];
+  if (previousBody === undefined) return;
+
+  if (
+    priorLanguage.title === langData.title &&
+    normalizeArticleContent(previousBody) === normalizeArticleContent(contentHtml)
+  ) {
+    langData.modifiedTime = previousDate;
+  } else if (langData.modifiedTime <= previousDate) {
+    const { mtime } = await fs.stat(langData.absolutePath);
+    langData.modifiedTime = mtime > previousDate ? mtime : previousDate;
+  }
 }
 
 async function writeManifest(posts, outputDir) {
@@ -249,7 +281,15 @@ async function build() {
   }
 
   const posts = await collectPosts({ rootDir, metadataByPath: metadata.byPath, logger: console });
-  mergeMetadata(posts, metadata);
+  const previousBlogDir = path.join(rootDir, 'docs', 'blog');
+  const previousManifestPath = path.join(previousBlogDir, 'posts.json');
+  const previousManifest = (await fs.pathExists(previousManifestPath))
+    ? await fs.readJson(previousManifestPath, { throws: false })
+    : [];
+  const previousPosts = new Map(
+    (Array.isArray(previousManifest) ? previousManifest : []).map((post) => [post.slug, post]),
+  );
+  mergeMetadata(posts, metadata, previousPosts);
   const publishedPosts = posts.filter((post) => !post.meta?.draft);
 
   const blogDir = path.join(distDir, 'blog');
@@ -262,17 +302,28 @@ async function build() {
   await fs.writeFile(path.join(blogDir, 'index.html'), blogIndexHtml, 'utf8');
 
   for (const post of publishedPosts) {
-    for (const language of Object.keys(post.languages)) {
+    for (const [language, langData] of Object.entries(post.languages)) {
       const pageDir = path.join(blogDir, language, post.slug);
       await fs.ensureDir(pageDir);
       const relativeRoot = path.relative(pageDir, distDir) || '.';
+      const articleContent = renderArticleContent(langData.markdown, relativeRoot);
+      await preserveArticleDate(
+        langData,
+        previousPosts.get(post.slug)?.languages?.[language],
+        path.join(previousBlogDir, language, post.slug, 'index.html'),
+        articleContent.contentHtml,
+      );
       const html = renderBlogDetail({
         post,
         language,
         relativeRoot,
+        articleContent,
       });
       await fs.writeFile(path.join(pageDir, 'index.html'), html, 'utf8');
     }
+    post.updatedAt = new Date(
+      Math.max(...Object.values(post.languages).map((langData) => langData.modifiedTime.getTime())),
+    );
   }
 
   await writeManifest(publishedPosts, blogDir);
