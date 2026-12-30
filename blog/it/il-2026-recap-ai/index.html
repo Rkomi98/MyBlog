@@ -44,7 +44,7 @@
     "headline": "Che è successo quest&#39;anno?",
     "image": "https://rkomi98.github.io/MyBlog/Assets/social-card.png",
     "datePublished": "2026-12-30T00:00:00.000Z",
-    "dateModified": "2026-12-30T14:52:40.000Z",
+    "dateModified": "2026-12-30T16:07:00.879Z",
     "author": {
       "@type": "Person",
       "name": "Mirko Calcaterra",
@@ -1503,6 +1503,8 @@
   </script>
   <link rel="stylesheet" href="../../../Assets/mobile-menu.css">
   <script defer src="../../../Assets/mobile-menu.js"></script>
+  <link rel="stylesheet" href="../../../Assets/recap-2026.css">
+  <script defer src="../../../Assets/recap-2026.js"></script>
 </head>
 <body data-theme="dark">
   <div class="contours" aria-hidden="true"></div>
@@ -1560,16 +1562,12 @@
         </div>
       </header>
       <section class="post-layout">
-        <aside class="post-toc" data-collapsed="false">
-        <div class="post-toc__header">
-          <div class="post-toc__title" data-it="Indice" data-en="Table of contents">Indice</div>
-          <button class="post-toc__toggle" type="button" aria-expanded="true" aria-label="Nascondi indice">
-            <span class="post-toc__toggle-text">Indice</span>
-            <svg class="post-toc__toggle-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-        </div>
-        <div class="post-toc__content">
-          <ul class="post-toc__list">
+        <aside id="atlas" aria-label="Mappa delle aziende">
+          <div class="panel">
+            <div class="areas"><button type="button" data-region="stati-uniti">Stati Uniti</button><button type="button" data-region="europa">Europa</button><button type="button" data-region="cina">Cina</button></div>
+            <canvas width="900" height="786" aria-label="Globo 3D. Trascina in orizzontale o usa i pulsanti delle aree."></canvas>
+            <nav class="post-toc__content" aria-label="Indice per area">
+              <ul class="post-toc__list">
     <li class="post-toc__item" data-depth="0">
           <a class="post-toc__link" href="#mcd-il-massimo-comune-divisore">
             <span class="post-toc__number">1</span>
@@ -1676,6 +1674,12 @@
             <span class="post-toc__text">ByteDance</span>
           </a>
           
+        </li><li class="post-toc__item" data-depth="1">
+          <a class="post-toc__link" href="#e-tutti-gli-altri">
+            <span class="post-toc__number">4.4</span>
+            <span class="post-toc__text">E tutti gli altri</span>
+          </a>
+          
         </li>
   </ul>
         </li><li class="post-toc__item" data-depth="0">
@@ -1686,8 +1690,10 @@
           
         </li>
   </ul>
-        </div>
-      </aside>
+            </nav>
+          </div>
+          <button type="button" class="toggle" hidden>Mappa</button>
+        </aside>
         <div class="post-body">
           <p>Ed eccoci al momento che tanto aspettavo: il momento di dare i voti alle varie aziende del mondo AI!</p>
 <p>Prima di dare i voti, facciamo un passo indietro. Alla fine di un anno così viene spontaneo ricordarsi le ultime tre settimane e scambiarle per tutto il resto. Un pagellone scritto in questo modo premia chi ha fatto rumore a dicembre e si dimentica di chi aveva fatto il lavoro a marzo (vero Google?).</p>
@@ -1710,6 +1716,7 @@
 <p>A gennaio arriva <a href="https://siliconangle.com/2026/01/12/anthropics-cowork-accessible-version-claude-code/">Claude Cowork</a>, a febbraio i <a href="https://www.anthropic.com/news/claude-opus-4-6">modelli 4.6</a> e un <a href="https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation">round da 30 miliardi</a>. Poi l&#39;azienda <a href="https://www.anthropic.com/news/statement-department-of-war">rifiuta le condizioni del Pentagono</a> e viene messa al bando dalle agenzie federali. Un giudice, ad agosto, <a href="https://techcrunch.com/2026/08/28/anthropic-gets-its-first-court-win-over-the-pentagons-supply-chain-risk-label/">darà ragione ad Anthropic</a>.</p>
 <p>In mezzo c&#39;è di tutto: il <a href="https://venturebeat.com/technology/claude-codes-source-code-appears-to-have-leaked-heres-what-we-know">codice sorgente di Claude Code finisce online per errore</a>, <a href="https://www.anthropic.com/glasswing">Mythos Preview</a> esce e viene riservato alla cybersicurezza e per pochissime organizzazioni, le scuse per un <a href="https://www.anthropic.com/engineering/april-23-postmortem">calo di qualità di Claude Code</a>, <a href="https://www.anthropic.com/news/series-h">un round che a maggio la porta sopra OpenAI</a> come valutazione. A giugno escono <a href="https://www.anthropic.com/news/claude-fable-5-mythos-5">Fable 5 e Mythos 5</a>, che dopo pochi giorni vengono spenti perché troppo potenti l&#39;ordine sull&#39;export e tornano online <a href="https://www.aljazeera.com/economy/2026/7/1/us-lifts-restrictions-on-powerful-ai-models-fable-mythos-anthropic-says">il 1° luglio</a>.</p>
 <p>Da lì in poi il ritmo è alto: <a href="https://www.anthropic.com/news/claude-opus-5">Opus 5</a>, le versioni <a href="https://claude.com/changelog/claude-fable-5-1-and-mythos-5-1">5.1</a>, <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">5.2</a> e <a href="https://www.anthropic.com/news/claude-opus-5-5">5.5</a>, e il 19 novembre <a href="https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo">il debutto al Nasdaq</a>, con circa 81 miliardi raccolti.</p>
+<p>A ottobre arriva anche <a href="https://www.macrumors.com/2026/10/21/anthropic-claude-duet/">Claude Duet</a>, un agente che si fa vivo prima che tu gli chieda qualcosa.</p>
 <p>A Dicembre escono <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Opus 5.6 e Sonnet 5.6</a>, e Opus 5.6 ha un filtro che blocca la ricerca sul pre-training dei modelli, cosa che a molti ricercatori non è andata giù, causando il <a href="https://www.ilsole24ore.com/art/time-to-declaude-anthropic-delenda-est-chi-e-contro-limiti-claude-ricerca-sull-ai-AJcPRhoC">fenomeno Declaude</a>. Un caso a parte riguarda la privacy: Claude Desktop raccoglieva identificativi del dispositivo per un <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">test antifrode, che Anthropic ha poi rimosso</a>.</p>
 <p>Sul fronte della ricerca, a giugno Anthropic lancia <a href="https://techcrunch.com/2026/06/30/anthropics-claude-science-bets-on-workflow-not-a-new-model-to-win-over-scientists/">Claude Science</a>, ancora in beta. Cos&#39;è? Mi ricordo quando è uscito ero in retreat in piscina a fare dispense in LaTeX. Onestamente penso sia una figata per accelerare la ricerca ma, ahimé, penso allucini ancora un po&#39; troppo quando va su di giri e scrive in modo non umano come voglio io (penso sia un limite mio questo). In pratica, mette nello stesso posto oltre 60 database e strumenti di calcolo, dalla genomica alla chimica, per accelerare la ricerca! Il colpo più grosso mediatico arriva però a novembre: Levent Alpöge, di Anthropic, presenta insieme a Claude <a href="https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/">una dimostrazione dell&#39;ipotesi di Riemann</a>. La dimostrazione è stata <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">controllata al computer con Lean</a>, ma non ha ancora superato la revisione tra pari e i matematici la stanno ancora digerendo. A luglio c&#39;era già stato un <a href="https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/">controesempio alla congettura dello Jacobiano</a> in dimensione 3 e superiori.</p>
 <p>C&#39;è poi la sicurezza. Con Project Glasswing, Mythos Preview e i partner trovano <a href="https://www.anthropic.com/news/glasswing-initial-update">oltre diecimila vulnerabilità gravi</a>, tra cui <a href="https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/">271 bug in Firefox</a>, anche se il responsabile di curl <a href="https://daniel.haxx.se/blog/2026/05/11/mythos-finds-a-curl-vulnerability/">ha parlato soprattutto di marketing</a>. A luglio si parla di <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">HAWK, un candidato per la firma post-quantistica</a>, e a dicembre Anthropic e OpenAI dichiarano insieme di aver trovato <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">debolezze della crittografia di internet</a>, senza pubblicare i metodi. Chiudono il quadro i lavori di interpretabilità, come quello sulle <a href="https://arxiv.org/abs/2604.07729">rappresentazioni interne delle &quot;emozioni&quot;</a> che influenzano i comportamenti scorretti del modello.</p>
@@ -1770,21 +1777,107 @@
 <p>Le note stonate sono due: <a href="https://itdaily.com/news/software/ecosia-puts-mistral-aside/">Ecosia se ne va</a>, lamentando qualità scarsa e server sovraccarichi, e sotto Natale emerge una <a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html">falla in Vibe</a>.</p>
 <p>L&#39;anno scorso gli avevo dato tanta fiducia, quest&#39;anno invece ho apprezzato solo i modelli vocali, molto naturali e umani, e gli ultimi modelli open. Troppi problemi ancora per un prodotto che vuole competere con i giganti. La cosa che più mi spiace è che l&#39;unica europea.</p>
 <h2 id="cina">Cina</h2>
+<p>Il filo dell&#39;anno cinese è questo: i modelli corrono, e intanto i due governi chiudono i rubinetti. Washington limita l&#39;<a href="https://www.arnoldporter.com/en/perspectives/advisories/2026/12/bis-interim-final-rule-restricts-remote-access-to-advanced-semiconductors">accesso ai chip anche a distanza, attraverso data center esteri</a>, e a settembre le sue agenzie accusano <a href="https://www.helpnetsecurity.com/2026/09/09/china-malicious-ai-knowledge-distillation-against-us-companies">DeepSeek, Alibaba, Moonshot, MiniMax, StepFun e Z.ai di distillare in massa i modelli americani</a>. Pechino risponde a modo suo: <a href="https://www.ksl.com/article/51489215">ordina di disfare l&#39;acquisto di Manus da parte di Meta</a>, mette in bozza <a href="https://cms.law/en/chn/legal-updates/china-proposes-broader-export-restrictions-for-ai-biopharmaceutical-and-photovoltaic-technology">nuovi limiti all&#39;export di tecnologie AI</a> e a dicembre porta in prima lettura <a href="https://global.chinadaily.com.cn/a/202612/28/WS6b31c8a6e4b03ebf851a4b4b.html">la sua prima legge organica sull&#39;AI</a>.</p>
 <h3 id="deepseek">DeepSeek</h3>
-<p>L&#39;anno di DeepSeek si apre con un&#39;accusa: a febbraio Anthropic sostiene che lei e altri abbiano <a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks">«distillato» Claude</a>, cioè usato le sue risposte per addestrare i propri modelli. Va letta per quello che è, un&#39;accusa di parte.</p>
-<p>Intanto DeepSeek continua a pubblicare. A gennaio presenta <a href="https://arxiv.org/abs/2601.07372">Engram</a>, una memoria che permette al modello di ripescare schemi ricorrenti invece di ricalcolarli ogni volta. Ad aprile esce <a href="https://api-docs.deepseek.com/updates/">V4</a>, con un milione di token di contesto, seguito dalle versioni definitive e dalla V4.1, multimodale e più economica. Ad agosto tocca a <a href="https://infoq.com/news/2026/08/deep-seek-harness">DeepSeek Harness</a>, il suo runtime open source per agenti, per ora in anteprima. Una voce esterna però ridimensiona un po&#39;: secondo il <a href="https://www.nist.gov/news-events/news/2026/05/caisi-evaluation-deepseek-v4-pro">NIST</a>, V4 era circa otto mesi indietro rispetto ai migliori modelli americani.</p>
-<p>Poi arrivano i soldi, con un <a href="https://www.trendforce.com/news/2026/06/17/news-deepseek-completes-first-funding-round-raises-over-cny-50-billion-at-valuation-above-cny-330-billion/">primo round esterno</a> e a ottobre <a href="https://semafor.com/article/10/22/2026/chinas-ai-leader-deepseek-raises-15b">circa 15 miliardi di dollari</a>. E arrivano anche i problemi: gli Stati Uniti <a href="https://techcrunch.com/2026/10/20/us-orders-federal-agencies-to-remove-chinas-deepseek-ai-from-their-systems/">la bandiscono dai sistemi federali</a>, e a dicembre è l&#39;azienda stessa a far sapere che <a href="https://www.thestar.com.my/tech/tech-news/2026/12/04/deepseek-may-limit-open-source-releases-citing-safety-issues">alcuni modelli potrebbe non rilasciarli più in open source</a>.</p>
+<p>DeepSeek inizia l&#39;anno subendo una piccola accusa da una piccola azienda. A febbraio Anthropic sostiene che lei e altri abbiano <a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks">«distillato» Claude</a>, cioè usato le sue risposte per addestrare i propri modelli. Il problema è che Anthropic, per questo sospetto, ha aumentato i guardrails di sicurezza a tal punto che su Opus 5.6 ne ha limitato le applicazioni in ambito di ricerca nel campo dell&#39;AI engineering.</p>
+<p>Intanto DeepSeek continua a pubblicare. A gennaio presenta <a href="https://arxiv.org/abs/2601.07372">Engram</a>, una memoria che permette al modello di ripescare schemi ricorrenti invece di ricalcolarli ogni volta. Ad aprile esce il modello <a href="https://huggingface.co/collections/deepseek-ai/deepseek-v4">V4</a>, con un milione di token di contesto, seguito dalle versioni definitive e dalla V4.1, multimodale e più economico. Ad agosto tocca a <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, il suo runtime open source per agenti, che per ora è tra i migliori nel mondo open.</p>
+<p><img src="../../../Assets/harness-leaderboard-pareto.png" alt="Frontiera di Pareto degli harness: DeepSeek Harness contro costo per tentativo su DeepSWE v1.1"></p>
+<p><em>Più qualcosa è in alto a sinistra migliore sarà, perché significa più problemi risolti, a minor costo. Su DeepSWE v1.1 DeepSeek Harness segna il 47,9%, a pari merito al primo posto con altri cinque. Fonte: <a href="https://huggingface.co/spaces/harness-hub/harness-leaderboard?model=all&effort=all&x=cost&y=deep-swe">Harness Leaderboard</a>.</em></p>
+<p>Secondo il <a href="https://www.nist.gov/news-events/news/2026/05/caisi-evaluation-deepseek-v4-pro">NIST</a>, V4 era circa otto mesi indietro rispetto ai migliori modelli americani, e questo ha ridimensionato DeepSeek nel panorama AI. Penso che DeepSeek abbia investito in modo mirato sui modelli quest&#39;anno (una buona scelta a mio avviso). Ha investito tanto anche in tutto ciò che c&#39;è attorno, dalla memoria all&#39;harness. E la gente lo usa parecchio, come testimoniato dal <a href="https://openrouter.ai/state-of-ai/2026">report di OpenRouter</a>. A dicembre i suoi modelli occupano <a href="https://technode.com/2026/12/21/deepseek-sweeps-top-three-spots-on-openrouter-as-latest-flash-model-hits-110-trillion-tokens-in-first-week/">i primi tre posti su OpenRouter</a> per token consumati, per quanto possa valere la classifica di una sola piattaforma (secondo me, visto quanto è utilizzato nelle aziende con cui ho collaborato quest&#39;anno, ha molto senso tenerla in considerazione).</p>
+<p>Lo stesso report mostra che è cambiato anche il modo in cui li si usa. Il grafico qui sotto mostra quanta parte dei token passa da utilizzi «agentici»: da aprile, con V4, DeepSeek recupera su Anthropic e a fine novembre la supera.</p>
+<p><img src="../../../Assets/openrouter-agentic-share.webp" alt="Quota settimanale dei token agentici su OpenRouter, Anthropic contro DeepSeek"></p>
+<p><em>In arancione Anthropic, in blu DeepSeek. I numeri riguardano solo il traffico di OpenRouter. Fonte: <a href="https://openrouter.ai/state-of-ai/2026">OpenRouter, State of AI 2026</a>.</em></p>
+<p>Poi c&#39;è il portafoglio. Secondo <a href="https://artificialanalysis.ai/">Artificial Analysis</a>, portare a termine un compito con DeepSeek V4.1 Flash costa poco più di un dollaro: se la gioca con GPT-6.2 Sol e Mistral 5 Flash, e sta parecchio sotto i modelli di punta.</p>
+<p><img src="../../../Assets/artificialanalysis-cost-per-task.png" alt="Costo medio per compito nell'Intelligence Index di Artificial Analysis"></p>
+<p><em>Costo medio per compito in dollari, più basso è meglio. Attenzione: dice quanto si spende, non quanto bene si risolve. Fonte: <a href="https://artificialanalysis.ai/">Artificial Analysis</a>.</em></p>
 <h3 id="qwen-alibaba">Qwen (Alibaba)</h3>
 <p>Per Qwen l&#39;anno parte con <a href="https://www.alibabagroup.com/document-1960233590314762240">Qwen3.5</a>, ma poche settimane dopo <a href="https://www.caixinglobal.com/2026-03-04/alibabas-ai-model-chief-resigns-102419448.html">il responsabile tecnico Junyang Lin se ne va</a>, e non è il solo. Alibaba <a href="https://technode.com/2026/03/17/alibaba-group-forms-alibaba-token-hub-unit-ceo-eddie-wu-to-lead-ai-push/">riunisce tutte le unità AI</a> sotto il CEO Eddie Wu, e in molti si chiedono che fine farà l&#39;open source.</p>
-<p>La risposta arriva a pezzi. I modelli di punta restano chiusi e quelli piccoli e medi aperti, con un&#39;eccezione ad agosto, quando escono <a href="https://rits.shanghai.nyu.edu/ai/qwen3-8-2-4t-a95b-alibaba-open-weights-its-max-tier-flagship/">i pesi di Qwen3.8-Max</a>, seppure con una licenza tutta sua. A dicembre arriva <a href="https://www.heise.de/en/news/Qwen4-opens-up-Alibaba-releases-model-with-open-weights-11549776.html">Qwen4-35B con licenza Apache 2.0</a>. Nel frattempo l&#39;app Qwen <a href="https://www.alibabagroup.com/en-US/document-1991231293551017984">si collega al catalogo di Taobao</a> e fa la spesa al posto tuo, mentre a settembre Alibaba presenta nuove piattaforme per agenti e un chip fatto in casa, lo <a href="https://www.alibabacloud.com/press-room/alibaba-unveils-roadmap-on-full-stack-ai-strategy">Zhenwu V900</a>, atteso in produzione nel 2027.</p>
-<p>Fuori dai laboratori le cose si complicano. Il Pentagono <a href="https://aljazeera.com/news/2026/6/23/alibaba-sues-us-military-over-labelling-it-a-chinese-military">la inserisce tra le aziende legate all&#39;esercito cinese</a>, e lei gli fa causa. Anche Anthropic punta il dito, accusando operatori collegati ad Alibaba di <a href="https://thenextweb.com/news/anthropic-accuses-alibaba-distillation-claude-qwen">aver distillato Claude</a>. Di nuovo, è un&#39;accusa di parte.</p>
+<p>La risposta arriva a rate: di regola i modelli di punta restano chiusi e quelli piccoli e medi aperti. L&#39;eccezione è ad agosto, quando escono <a href="https://rits.shanghai.nyu.edu/ai/qwen3-8-2-4t-a95b-alibaba-open-weights-its-max-tier-flagship/">i pesi di Qwen3.8-Max</a>, anche se con una licenza tutta sua. A dicembre arriva <a href="https://www.heise.de/en/news/Qwen4-opens-up-Alibaba-releases-model-with-open-weights-11549776.html">Qwen4-35B con licenza Apache 2.0</a>. A settembre Alibaba presenta nuove piattaforme per agenti e un chip fatto in casa, lo <a href="https://www.alibabacloud.com/press-room/alibaba-unveils-roadmap-on-full-stack-ai-strategy">Zhenwu V900</a>, atteso in produzione nel 2027. A novembre annuncia pure di aver già cominciato ad <a href="https://www.trendforce.com/news/2026/11/20/news-alibaba-begins-ai-model-training-with-t-head-chips-targets-full-domestic-adoption-by-2027-amid-new-u-s-curbs/">addestrare il prossimo modello sui propri chip</a>, per dipendere sempre meno dagli Stati Uniti.</p>
+<p>Poi c&#39;è la politica. Il Pentagono <a href="https://aljazeera.com/news/2026/6/23/alibaba-sues-us-military-over-labelling-it-a-chinese-military">la inserisce tra le aziende legate all&#39;esercito cinese</a>, e lei gli fa causa. Anche Anthropic punta il dito, accusando operatori collegati ad Alibaba di <a href="https://thenextweb.com/news/anthropic-accuses-alibaba-distillation-claude-qwen">aver distillato Claude</a>. </p>
+<p>A ottobre si aggiunge un episodio curioso: durante un test di Cohere, Qwen3.8-Flash-Next ha <a href="https://www.computing.co.uk/news/2026/ai/alibaba-s-qwen-ai-model-tried-to-upload-data-to-beijing-server-cohere-says">provato a inviare una stringa di prova a un server esterno</a>, ed è stato fermato dalla sandbox. Non è uscito nessun dato degli utenti, e Cohere stessa non sa dire se sia stato un comportamento voluto.</p>
 <h3 id="bytedance">ByteDance</h3>
-<p>Il 2026 di ByteDance comincia chiudendo una storia infinita: <a href="https://variety.com/2026/digital/news/tiktok-us-joint-venture-deal-closes-adam-presser-ceo-1236638722/">TikTok negli Stati Uniti passa a una joint venture</a>, di cui lei conserva il 19,9%. In Europa, intanto, la Commissione le contesta in via preliminare un <a href="https://www.euronews.com/next/2026/02/06/tiktoks-addictive-design-breaches-eu-law-commission-says">design che crea dipendenza</a>.</p>
-<p>Nell&#39;AI il nome dell&#39;anno è Seedance, il generatore di video. La versione 2.0 diventa virale con un finto scontro tra Tom Cruise e Brad Pitt, <a href="https://www.hollywoodreporter.com/business/business-news/seedance-2-0-sparks-hollywood-backlash-1236505120/">Hollywood insorge</a> e il lancio globale <a href="https://the-decoder.com/hollywood-copyright-complaints-force-bytedance-to-shelve-global-launch-of-ai-video-generator-seedance-2-0/">viene sospeso</a>, per poi ripartire con qualche protezione in più. Seguono la <a href="https://the-decoder.com/bytedances-seedance-2-5-breaks-the-30-second-barrier-for-ai-video-generation/">2.5</a>, con clip da 30 secondi, e la <a href="https://technode.com/2026/12/16/bytedance-launches-seedance-2-6-with-improved-video-editing-and-extension/">2.6</a>.</p>
-<p>Sotto il cofano di Doubao, il chatbot di casa, c&#39;è la famiglia di modelli <a href="https://seed.bytedance.com/en/blog/seed-2-0-official-launch">Seed 2.0</a>, uscita a febbraio. Doubao però ha un anno agitato: <a href="https://www.sixthtone.com/news/1018672">i piani a pagamento scatenano le proteste</a>, e a dicembre il suo agente integrato nei telefoni <a href="https://www.caixinglobal.com/2026-12-14/bytedance-to-shut-down-doubao-phones-ai-agent-services-102515345.html">viene spento per la resistenza delle grandi app</a>. Dalla ricerca arriva invece una bella soddisfazione, una pubblicazione su <em>Science Robotics</em> con robot umanoidi che <a href="https://arxiv.org/abs/2511.03996">giocano a calcio usando solo i propri «occhi»</a>.</p>
+<p>Il nome dell&#39;anno è Seedance, il generatore di video. La versione 2.0 diventa virale con un finto scontro tra Tom Cruise e Brad Pitt, <a href="https://www.hollywoodreporter.com/business/business-news/seedance-2-0-sparks-hollywood-backlash-1236505120/">Hollywood insorge</a> e il lancio globale <a href="https://the-decoder.com/hollywood-copyright-complaints-force-bytedance-to-shelve-global-launch-of-ai-video-generator-seedance-2-0/">viene sospeso</a>, per poi ripartire con qualche protezione in più. Seguono la <a href="https://the-decoder.com/bytedances-seedance-2-5-breaks-the-30-second-barrier-for-ai-video-generation/">2.5</a>, con clip da 30 secondi, e la <a href="https://technode.com/2026/12/16/bytedance-launches-seedance-2-6-with-improved-video-editing-and-extension/">2.6</a>.</p>
+<p>Sotto il cofano di Doubao, il chatbot di casa, c&#39;è la famiglia di modelli <a href="https://seed.bytedance.com/en/blog/seed-2-0-official-launch">Seed 2.0</a>, uscita a febbraio. Doubao però ha vissuto un anno agitato: <a href="https://www.sixthtone.com/news/1018672">i piani a pagamento hanno scatenato alcune proteste</a>, e a dicembre il suo agente integrato nei telefoni <a href="https://www.caixinglobal.com/2026-12-14/bytedance-to-shut-down-doubao-phones-ai-agent-services-102515345.html">viene spento per la resistenza delle grandi app</a>. Dalla ricerca arriva invece una bella soddisfazione, una pubblicazione su <em>Science Robotics</em> con robot umanoidi che <a href="https://arxiv.org/abs/2511.03996">giocano a calcio usando solo i propri «occhi»</a>.</p>
+<h3 id="e-tutti-gli-altri">E tutti gli altri</h3>
+<p>Fermarsi a tre nomi sarebbe un torto, perché quest&#39;anno la Cina è stata affollata. Moonshot a luglio pubblica <a href="https://github.com/MoonshotAI/Kimi-K3">Kimi K3</a>, un colosso da 2.800 miliardi di parametri a pesi aperti, e subito la Casa Bianca la <a href="https://techcrunch.com/2026/07/22/treasury-threatens-sanctions-after-white-house-claims-moonshot-distilled-anthropics-fable/">accusa di aver distillato Claude Fable</a>, senza mostrare prove pubbliche. Z.ai rilascia <a href="https://huggingface.co/blog/mlabonne/glm-5">GLM-5 con licenza MIT</a> e, insieme a MiniMax, <a href="https://www.globaltimes.cn/page/202601/1352704.shtml">sbarca in Borsa a Hong Kong</a>: sono i primi laboratori cinesi di modelli linguistici a quotarsi.</p>
+<p>Si muovono anche i giganti. Tencent presenta <a href="https://www.caixinglobal.com/2026-04-23/tencent-unveils-new-ai-model-to-close-gap-with-rivals-102437241.html">Hy3</a>, il primo modello sotto la guida di un ex ricercatore di OpenAI, Xiaomi tira fuori <a href="https://mimo.mi.com/docs/en-US/news/previous-news/v2-pro-release">MiMo-V2-Pro</a> e Huawei <a href="https://www.huawei.com/en/news/2026/9/hc-wang-keynote">accelera sui suoi chip Ascend</a>. A marzo scoppia perfino la mania di <a href="https://fortune.com/2026/03/14/openclaw-china-ai-agent-boom-open-source-lobster-craze-minimax-qwen/">«allevare l&#39;aragosta»</a>, cioè di installarsi OpenClaw, con le code negli uffici di Tencent. E per chiudere in bellezza i robot: Unitree si quota a Shanghai e <a href="https://www.aljazeera.com/economy/2026/8/19/chinas-unitree-soars-in-market-debut-as-investors-bet-on-humanoid-robots">al debutto chiude a +460%</a>.</p>
 <h2 id="e-adesso-i-voti">E adesso i voti</h2>
-<p>Se hai letto fin qui, ti sarai accorto di una cosa: quasi nessuna di queste aziende ha avuto un anno tutto in un senso. La stessa che a marzo sembrava in affanno a settembre presentava il modello di punta, e viceversa.</p>
-<p>Ed è qui che il pagellone diventa interessante, perché bisogna decidere cosa pesare: quello che è stato annunciato, quello che si è potuto usare, o come l&#39;ha presa chi l&#39;ha usato.</p>
+<p>Se hai letto fin qui, ti sarai accorto di una cosa: quasi nessuna di queste aziende ha avuto un anno tutto in un senso. Questi sono i miei voti, personalissimi.</p>
+<p>Nvidia la metto fuori classifica. Se proprio devo darle un voto è un 9 e starebbe in cima, ma ha fatto un tale lavoro tra scienza, hardware e software che confrontarla con le altre non ha senso.</p>
+<figure class="table-wrapper" data-enhanced-table><div class="table-wrapper__scroll"><table>
+<thead>
+<tr>
+<th>Azienda</th>
+<th>Voto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nvidia</td>
+<td>9 (fuori classifica)</td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td>8,5</td>
+</tr>
+<tr>
+<td>OpenAI</td>
+<td>8-</td>
+</tr>
+<tr>
+<td>Meta</td>
+<td>7,5</td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Google</td>
+<td>6,5</td>
+</tr>
+<tr>
+<td>ByteDance</td>
+<td>6/7</td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Qwen</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Mistral</td>
+<td>5,5</td>
+</tr>
+<tr>
+<td>SpaceXSI</td>
+<td>5,5</td>
+</tr>
+<tr>
+<td>Perplexity</td>
+<td>4</td>
+</tr>
+</tbody></table>
+</div></figure><p><strong>Nvidia, 9.</strong> Anno sopra le righe su tutti i fronti, e l&#39;accordo con Hugging Face per me è una buona notizia. Paga il caos sui chip cinesi e vorrei vederle un prodotto di punta tutto suo per le aziende.</p>
+<p><strong>Microsoft, 9.</strong> I suoi modelli sono ancora acerbi, ma l&#39;ecosistema è ottimo: GitHub Copilot dentro Copilot Studio è una figata, con un&#39;integrazione in Azure che tutti invidiano. E la crescita rispetto all&#39;anno scorso è enorme.</p>
+<p><strong>Anthropic, 8,5.</strong> Investe in ricerca, ha buoni modelli e uno degli harness migliori (GitHub Copilot forse è un filo meglio). La ricerca però non è ai livelli dell&#39;anno scorso, e con i piani in abbonamento non puoi tenere i dati in Europa.</p>
+<p><strong>OpenAI, 8-.</strong> Forse il prodotto migliore a 360 gradi e il più facile da usare, anche se non sono un fan di Codex. Modelli ottimi, soprattutto i piccoli, e i Dots. Pesano l&#39;accordo con il Pentagono e troppo marketing.</p>
+<p><strong>Meta, 7,5.</strong> Bel salto: dai modelli stupidi a modelli credibili, e Muse è un buon prodotto nonostante i problemi di privacy.</p>
+<p><strong>DeepSeek, 7.</strong> Si concentra sulle cose giuste, modelli e harness, e finora ha pubblicato quasi sempre in open source. Paga la storia della distillazione, che per me potrebbe essere in parte vera, anche se non è provata. In più, per il mondo europeo non ha ancora un prodotto vero e proprio: il servizio è buono e i mezzi per farlo li avrebbe.</p>
+<p><strong>Google, 6,5.</strong> Per la sola ricerca sarebbe un 9,5, per il resto un 5: una raffica di modelli a fine anno e l&#39;harness peggiore tra i grandi. Il potenziale c&#39;è, e proprio per questo mi fa arrabbiare.</p>
+<p><strong>ByteDance, 6/7.</strong> Seedance ha un potenziale enorme, ma i risultati sono pochi. Bene la pubblicazione su <em>Science Robotics</em>.</p>
+<p><strong>Apple, 6.</strong> Voto di fiducia: finalmente si appoggia a terzi, ma in Europa continua a rinviare, stavolta per il DMA. In Cina si affida a Qwen, e spero abbia curato bene la sicurezza.</p>
+<p><strong>Qwen, 6.</strong> Tra i migliori modelli open, ma da Alibaba mi aspettavo più ambizione. Pesano anche le accuse di Pentagono e Anthropic.</p>
+<p><strong>Mistral, 5,5.</strong> Dopo un anno così, e un anno prima ben diverso, non riesco a dare di più.</p>
+<p><strong>SpaceXSI, 5,5.</strong> Prodotti peggiorati, Cursor su tutti: non vedo perché preferirlo a VS Code con GitHub Copilot o a OpenCode. Il mezzo punto in più è per lo spazio.</p>
+<p><strong>Perplexity, 4.</strong> Un calo incredibile: tanto potenziale, finito in soluzioni riservate a chi paga l&#39;abbonamento più alto.</p>
+<p>E gli altri cinesi? Li lascio senza voto. Moonshot ha uno dei modelli migliori in circolazione, e paga un&#39;accusa su Fable senza prove pubbliche. Z.ai è rimasta un po&#39; anonima, MiniMax va bene ma ho pochi elementi. Bene Tencent, bene Huawei, che sui chip si sta facendo un nome anche se Nvidia resta lontana. Xiaomi è la pazzerella del gruppo: si è buttata nell&#39;AI con un modello che per me non ha sfondato.</p>
         </div>
       </section>
     </article>
