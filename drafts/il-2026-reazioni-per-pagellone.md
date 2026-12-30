@@ -27,6 +27,32 @@ Link HN: `https://news.ycombinator.com/item?id=<numero>`
 - Le polemiche su Anthropic di fine dicembre sono ancora in corso e rischiano di pesare più del resto dell'anno.
 - Conflitto di interessi: la ricerca e la bozza sono state preparate con Claude, che è di Anthropic. Conviene dichiararlo nell'articolo.
 
-## Giudizi di Mirko (per il pagellone)
+## Giudizi di Mirko (per il pagellone, classifica parziale)
 
-- Microsoft: insufficiente. Meno peggio degli anni scorsi e bene a fine anno (Copilot harness in Copilot Studio), ma ha capito di non poter raggiungere gli altri e si è appoggiata agli accordi.
+| Posto | Azienda | Voto | In breve |
+|---|---|---|---|
+| Fuori classifica | Nvidia | 9 (se dovesse darlo, sarebbe la prima) | Bene su scienza, hardware e software. Paga il caos sui chip cinesi e la mancanza di un prodotto proprio per le aziende. Accordo Hugging Face (nel testo dettato: "Gameface") positivo. |
+| 1 | Microsoft | 9 | Modelli ancora acerbi, ma ecosistema forte: GitHub Copilot dentro Copilot Studio e integrazione Azure. |
+| 2 | Anthropic | 8,5 | Ricerca, buoni modelli, harness tra i migliori (GitHub Copilot forse un filo meglio). Ricerca non al livello dell'anno scorso; dati non garantiti al 100% in Europa con i piani a pagamento. |
+| 3 | OpenAI | 8- | Prodotto migliore a 360 gradi e user friendly, ottimi modelli piccoli (Luna), dots tra le cose dell'anno. Pesano Pentagono e troppo marketing. |
+| 4 | Meta | 7,5 | Bel salto: modelli credibili e Muse, nonostante i problemi di privacy. |
+| 5 | Google | 6,5 | Ricerca da 9,5, AI da 5: tanti modelli a raffica e harness il peggiore tra i grandi. Antigravity e il loro paper sugli harness restano potenziale non applicato. |
+| 6 | Apple | 6 | Voto di fiducia: finalmente si appoggia a terzi, ma continua a rinviare in UE; speranze e dubbi su Qwen in Cina. |
+
+Mancano: SpaceXSI, Perplexity, Mistral, DeepSeek, Qwen, ByteDance. Il precedente "Microsoft: insufficiente" è superato da questo 9.
+
+### Cina (secondo giro)
+
+| Azienda | Voto | In breve |
+|---|---|---|
+| DeepSeek | 8 | Si concentra sulle cose giuste (modelli e harness) e pubblica in open source. Paga l'accusa di distillazione di Claude, forse in parte vera secondo Mirko. Può fare meglio. |
+| Qwen | 6 | Delusione: tra i migliori modelli open, ma poca ambizione. Pesano le accuse di Pentagono e Anthropic. |
+| ByteDance | "6 al 7" (da chiarire) | Seedance e Science Robotics: tanto potenziale, pochi risultati. |
+| Moonshot | senza voto | Tra i modelli migliori sul mercato; pesa l'accusa su Fable, senza prove pubbliche. |
+| Z.ai | senza voto | Un po' anonima. |
+| MiniMax | senza voto | Bene, ma pochi dati. |
+| Tencent | senza voto | Buon lavoro, primo modello sotto un ex ricercatore di OpenAI. |
+| Xiaomi | senza voto | Buttarsi nell'AI con un modello che non è stato un gran successo. |
+| Huawei | senza voto | Buon primo passo sui chip, si fa un nome in Cina. |
+
+Ancora senza voto: SpaceXSI, Perplexity, Mistral.
