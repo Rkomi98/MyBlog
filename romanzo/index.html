@@ -3,30 +3,96 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="../Assets/geoai-favicon.svg" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9EVQ8G9W48"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-9EVQ8G9W48');
+    </script>
+    <script>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('blogTheme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <title>La misura dell’inganno · Mirko Calcaterra</title>
     <meta
       name="description"
-      content="Leggi l’inizio di La misura dell’inganno, il romanzo giallo di Mirko Calcaterra tra le strade di Lecce e i dati della Puglia."
+      content="Leggi il primo capitolo di La misura dell’inganno, il romanzo giallo di Mirko Calcaterra tra le strade di Lecce e i dati della Puglia."
     />
     <link rel="canonical" href="https://rkomi98.github.io/MyBlog/romanzo/index.html" />
     <meta property="og:image" content="https://rkomi98.github.io/MyBlog/romanzo/copertina.webp" />
     <link rel="preload" as="image" href="copertina.webp" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../Assets/geoai.css" />
+    <link rel="stylesheet" href="../Assets/mobile-menu.css" />
     <link rel="stylesheet" href="lettore.css" />
+    <script defer src="testo.js"></script>
+    <script defer src="quiz.js"></script>
+    <script defer src="../Assets/mobile-menu.js"></script>
     <script defer src="lettore.js"></script>
   </head>
   <body>
-    <header>
-      <a class="brand" href="../index.html" aria-label="Blog di Mirko Calcaterra">Mirko Calcaterra</a>
-      <nav aria-label="Lettura">
-        <a href="../blog/index.html">Blog</a>
-        <button id="index"><i class="lines"></i> Indice</button>
-        <button id="read" aria-label="Lettura continua e dimensione testo" title="Lettura continua">
-          Aa
-        </button>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="geoai" href="../index.html">
+<svg class="geoai__mark" viewBox="215 124 372 372" aria-hidden="true">
+  <clipPath id="geoai-globe"><circle cx="400" cy="310" r="155"/></clipPath>
+  <path d="M233.0 450.1A218 58 -40 0 1 567.0 169.9" fill="none" stroke="var(--geoai-accent, #10B981)" stroke-width="9" stroke-linecap="round" opacity=".45"/>
+  <g clip-path="url(#geoai-globe)">
+    <path d="M400 310V155A155 155 0 0 1 509.6 200.4Z" fill="var(--geoai-accent, #10B981)" opacity=".28"/>
+    <g fill="none" stroke="currentColor" stroke-width="7" opacity=".55">
+      <path d="M255 245C245 205 290 162 345 162 392 162 412 186 396 218 382 246 360 264 336 286 304 316 265 288 255 245Z"/>
+      <path d="M287 238C282 217 309 191 342 191 367 191 377 204 367 223 358 239 343 249 329 260 310 274 293 261 287 238Z"/>
+      <path d="M426 464C414 428 434 388 474 366 514 344 558 352 570 388 582 426 548 474 496 484 460 491 434 484 426 464Z"/>
+      <path d="M458 446C452 426 464 405 487 393 510 381 533 388 539 408 544 427 524 450 496 455 476 458 463 455 458 446Z"/>
+    </g>
+    <path d="M400 310 509.6 200.4" stroke="var(--geoai-accent, #10B981)" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <circle cx="400" cy="310" r="155" fill="none" stroke="currentColor" stroke-width="11"/>
+  <path d="M233.0 450.1A218 58 -40 0 0 567.0 169.9" fill="none" stroke="var(--geoai-accent, #10B981)" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="520.1" cy="273.4" r="17" fill="var(--geoai-accent, #10B981)"/>
+</svg>
+<span class="geoai__name"><small data-it="Il blog di" data-en="The blog of">Il blog di</small>Mirko Calcaterra<small class="geoai__role" data-it="AI Engineer e AI Adoption Specialist" data-en="AI Engineer &amp; AI Adoption Specialist">AI Engineer e AI Adoption Specialist</small></span>
+      </a>
+        <nav id="section-links" class="site-nav" aria-label="Sezioni">
+        <a href="../blog/index.html" data-it="Blog" data-en="Blog">Blog</a>
+        <a href="../talks/index.html" data-it="Interventi" data-en="Talks">Interventi</a>
+        <a href="../romanzo/index.html" aria-current="page" data-it="Il romanzo" data-en="The novel">Il romanzo</a>
+        <a href="../index.html#chi-sono" data-it="Chi sono?" data-en="Who am I?">Chi sono?</a>
+        <a href="../index.html#contatti" data-it="Scrivimi!" data-en="Get in touch!">Scrivimi!</a>
       </nav>
+        <div class="reader-tools" role="group" aria-label="Lettura">
+          <button id="lang" hidden></button>
+          <button id="index"><i class="lines" aria-hidden="true"></i><span>Indice</span></button>
+          <button id="read" aria-label="Lettura continua e dimensione testo" title="Lettura continua">
+            Aa
+          </button>
+          <button id="theme" aria-label="Cambia tema" title="Cambia tema">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
     </header>
     <main>
-      <div id="book" role="region" aria-label="La misura dell’inganno, libro sfogliabile">
+      <h1 class="visually-hidden">La misura dell’inganno</h1>
+      <div id="book" tabindex="-1" role="region" aria-label="La misura dell’inganno, libro sfogliabile">
         <div class="binding" aria-hidden="true"><span class="ribbon"></span></div>
 
         <div id="spread"></div>
@@ -47,11 +113,9 @@
       <div id="entries">
         <button data-id="cover">Copertina</button>
         <button data-id="chapter">I. L’assenza</button>
-        <button data-id="exercise">Prova d’indagine</button>
+        <button data-id="quiz">Quiz di fine capitolo</button>
       </div>
-      <p class="credit">
-        Estratto dal primo capitolo. Immagini di fantasia e dati di esempio per la prova d’indagine.
-      </p>
+      <p class="credit">Il primo capitolo del romanzo.</p>
     </dialog>
     <dialog id="reading" aria-label="Lettura continua">
       <div class="tools">
@@ -59,48 +123,14 @@
         ><button id="bigger" aria-label="Ingrandisci testo">A+</button
         ><button class="close" aria-label="Chiudi lettura">×</button>
       </div>
-      <div id="flow">
-        <h2>I. L’assenza</h2>
-        <section>
-          <p>«Mirko, secondo te si può mentire dicendo soltanto la verità?»</p>
-          <p>«Certo, lo faccio da quando ho imparato a parlare.»</p>
-          <p>
-            Matteo rise. Aveva ancora il cappotto addosso e teneva fra le mani due bicchieri di carta,
-            dai quali si levavano esili volute di vapore.
-          </p>
-          <p>«Sono serio.»</p>
-          <p>«Anch'io. Quello è per me?»</p>
-          <p>«Era per Greta.»</p>
-        </section>
-        <section>
-          <p>«Era?»</p>
-          <p>Matteo gli porse il bicchiere.</p>
-          <p>«Diciamo che stamattina preferisco la tua compagnia.»</p>
-          <p>
-            Fuori, Lecce si destava sotto un cielo lattiginoso. Aveva piovuto durante la notte e la
-            pietra delle facciate, impregnata d'acqua, aveva assunto una tonalità più intensa, quasi
-            ambrata. Le luminarie natalizie attraversavano le strade deserte come ricami sospesi. Un
-            uomo, davanti a una bottega ancora chiusa, tentava di persuadere un cane a proseguire il
-            cammino.
-          </p>
-        </section>
-        <section>
-          <p>
-            Mirko si avvicinò alla finestra. Dal secondo piano di Atlante riusciva a scorgere un lembo di
-            strada, un balcone ornato da una ringhiera in ferro battuto e, dirimpetto, una persiana verde
-            che qualcuno dimenticava sistematicamente di chiudere.
-          </p>
-          <p>«Allora?» insistette Matteo.</p>
-          <p>«Allora cosa?»</p>
-          <p>«La mia domanda.»</p>
-        </section>
-        <section>
-          <p>Mirko bevve un sorso. Il caffè era già tiepido.</p>
-          <p>«Dipende da quali verità scegli di raccontare.»</p>
-          <p>Matteo annuì lentamente.</p>
-          <p>«Esatto.»</p>
-        </section>
+      <div id="flow"><h2>I. L'assenza</h2><p>«Mirko, secondo te si può mentire dicendo soltanto la verità?»</p><p>«Certo, lo faccio da quando ho imparato a parlare.»</p><p>Matteo rise. Aveva ancora il cappotto addosso e teneva fra le mani due bicchieri di carta, dai quali si levavano esili volute di vapore.</p><p>«Sono serio.»</p><p>«Anch&#39;io. Quello è per me?»</p><p>«Era per Greta.»</p><p>«Era?»</p><p>Matteo gli porse il bicchiere.</p><p>«Diciamo che stamattina preferisco la tua compagnia.»</p><p>Fuori, Lecce si destava sotto un cielo lattiginoso. Aveva piovuto durante la notte e la pietra delle facciate, impregnata d&#39;acqua, aveva assunto una tonalità più intensa, quasi ambrata. Le luminarie natalizie attraversavano le strade deserte come ricami sospesi. Un uomo, davanti a una bottega ancora chiusa, tentava di persuadere un cane a proseguire il cammino.</p><p>Mirko si avvicinò alla finestra. Dal secondo piano di Atlante riusciva a scorgere un lembo di strada, un balcone ornato da una ringhiera in ferro battuto e, dirimpetto, una persiana verde che qualcuno dimenticava sistematicamente di chiudere.</p><p>«Allora?» insistette Matteo.</p><p>«Allora cosa?»</p><p>«La mia domanda.»</p><p>Mirko bevve un sorso. Il caffè era già tiepido.</p><p>«Dipende da quali verità scegli di raccontare.»</p><p>Matteo annuì lentamente.</p><p>«Esatto.»</p><p>Attese che aggiungesse qualcosa. Matteo, invece, si limitò a osservare la strada.</p><p>«Tutto bene?»</p><p>«Ho dormito poco.»</p><p>«Questa sarebbe una novità?»</p><p>«Stanotte particolarmente poco.»</p><p>Dal corridoio giunse il rumore di una porta spalancata, seguito da una voce femminile.</p><p>«Se qualcuno ha intenzione di usare la stampante, sappia che ho ufficialmente rinunciato a comprenderla.»</p><p>Era Chiara.</p><p>Comparve sulla soglia con una risma di fogli sotto il braccio e l&#39;espressione di chi aveva già esaurito la propria disponibilità verso il genere umano.</p><p>«Hai provato a spegnerla e riaccenderla?» domandò Mirko.</p><p>«No, ho provato a instaurare un rapporto di reciproca fiducia. Secondo te?»</p><p>Matteo scoppiò a ridere.</p><p>«Arrivo.»</p><p>«Grazie. Tu almeno sei una persona utile.»</p><p>«Scusa?» intervenne Mirko.</p><p>«Tu hai altre qualità.»</p><p>«Quali?»</p><p>Chiara parve rifletterci.</p><p>«Ti faccio sapere.»</p><p class="break">* * *</p><p>Atlante occupava due piani di un vecchio edificio del centro storico, ristrutturato con una certa ambizione e una disponibilità economica assai meno ambiziosa. Alle volte in pietra e ai pavimenti consumati si alternavano pareti di vetro, monitor, scrivanie moderne e grovigli di cavi che nessuno aveva mai avuto il coraggio di districare.</p><p>Matteo e Greta avevano fondato il centro alcuni anni prima. Si occupavano di ricerca applicata, analisi dei dati e consulenza scientifica. Lavoravano con amministrazioni pubbliche, università e imprese, studiando fenomeni che spaziavano dalla mobilità urbana alla distribuzione delle risorse sul territorio.</p><p>Mirko trovava particolarmente stimolante quella varietà. Poteva trascorrere il lunedì a studiare gli spostamenti di migliaia di persone e il martedì a interrogarsi sulla distribuzione geografica degli ulivi. Il mercoledì, con ogni probabilità, avrebbe litigato con un foglio di calcolo.</p><p>Gli piaceva il suo lavoro. Gli piaceva soprattutto quella breve vertigine che provava quando, davanti a una massa apparentemente indecifrabile di informazioni, cominciava a intravedere una struttura.</p><p>Il problema era che, talvolta, continuava a cercarla anche quando non ce n&#39;era alcuna.</p><p>«Riunione tra cinque minuti!»</p><p>La voce di Greta attraversò il corridoio.</p><p>Mirko guardò l&#39;orologio.</p><p>«Avevamo detto alle dieci.»</p><p>«Sono le dieci.»</p><p>«Sono le nove e cinquantadue.»</p><p>Greta si affacciò alla porta.</p><p>«Hai otto minuti per elaborare il lutto.»</p><p>Indossava un maglione color avorio e portava i capelli raccolti. Aveva l&#39;abitudine di osservare le persone direttamente negli occhi, anche durante le conversazioni più banali. Mirko non aveva ancora stabilito se fosse una forma di attenzione o una tecnica intimidatoria.</p><p>«Matteo è con te?»</p><p>«Sta cercando di esorcizzare la stampante.»</p><p>Greta sospirò.</p><p>«Digli che mi serve.»</p><p class="break">* * *</p><p>Nella sala riunioni, Alice aveva già aperto il computer. Manuel stava mangiando qualcosa da un sacchetto di carta, cercando invano di contenere le briciole.</p><p>«Cos&#39;è?» gli chiese Mirko, sedendosi.</p><p>«Un pasticciotto.»</p><p>«Ne hai preso uno anche per me?»</p><p>«No.»</p><p>«Apprezzo la sincerità.»</p><p>«Prego.»</p><p>Sofia entrò poco dopo, seguita da Arturo, che si lamentava del riscaldamento. Matteo fu l&#39;ultimo ad arrivare.</p><p>Greta proiettò una presentazione sulla parete.</p><p>«Abbiamo ricevuto le osservazioni sulla relazione. Nel complesso sono soddisfatti, ma ci chiedono di rendere più incisive alcune conclusioni.»</p><p>Matteo si tolse gli occhiali.</p><p>«Più incisive in che senso?»</p><p>«Meno caute.»</p><p>«La cautela è motivata...»</p><p>«Lo so, Matteo.»</p><p>«Allora perché dovremmo toglierla?»</p><p>Greta appoggiò entrambe le mani sul tavolo.</p><p>«Perché dobbiamo anche essere capaci di comunicare quello che abbiamo trovato. Se ogni frase contiene quattro subordinate e tre avvertenze, chi legge arriva in fondo senza aver capito niente!»</p><p>«Possiamo riscriverle. Le avvertenze restano.»</p><p>Per qualche istante nessuno parlò.</p><p>Manuel ripiegò il sacchetto del pasticciotto con una discrezione insolita.</p><p>«Quali conclusioni, precisamente?» domandò Alice.</p><p>Greta cambiò diapositiva.</p><p>Sul muro apparve un grafico. Mirko lo riconobbe: aveva contribuito a prepararlo qualche settimana prima.</p><p>«Questa, per esempio.»</p><p>Matteo guardò la proiezione.</p><p>«Questa va tolta.»</p><p>Greta si voltò verso di lui.</p><p>«Come, tolta?»</p><p>«Ho ricontrollato alcune cose.»</p><p>«Quali cose?»</p><p>«Devo ancora finire.»</p><p>«E non potevi dirlo prima?»</p><p>«Te lo sto dicendo adesso.»</p><p>Mirko abbassò lo sguardo sul proprio computer. Cercò la cartella contenente le elaborazioni originali e aprì il foglio da cui avevano ricavato il grafico.</p><p>Le formule gli sembravano corrette.</p><p>Scorse le colonne, verificò qualche valore e tornò all&#39;inizio.</p><p>Niente di evidente.</p><p>«Matteo, se vuoi dopo ci guardiamo insieme.»</p><p>Matteo si voltò verso di lui.</p><p>«Volentieri.»</p><p>La tensione si attenuò. Greta passò alla diapositiva successiva, Arturo tornò a lamentarsi del freddo e Manuel, convinto che nessuno lo osservasse, raccolse con un dito le ultime briciole dal tavolo.</p><p>La riunione terminò alle undici e ventitré.</p><p>Mirko non avrebbe ricordato quasi nulla di ciò che si dissero nell&#39;ultima mezz&#39;ora. Avrebbe ricordato, invece, con una precisione esasperante, il modo in cui Matteo aveva pronunciato quella parola.</p><p><em>Volentieri.</em></p><p>Per molto tempo si sarebbe domandato perché non fosse rimasto con lui quel pomeriggio.</p></div>
+    </dialog>
+    <dialog id="quiz" aria-labelledby="quiz-title">
+      <div class="tools">
+        <h2 id="quiz-title"></h2>
+        <button class="close" aria-label="Chiudi quiz">×</button>
       </div>
+      <div id="questions"></div>
     </dialog>
     <noscript
       ><style>
@@ -119,8 +149,8 @@
           max-height: none;
           margin: auto;
         }
-        header {
-          padding-block: 24px;
+        body {
+          height: auto;
         }
       </style></noscript
     >
