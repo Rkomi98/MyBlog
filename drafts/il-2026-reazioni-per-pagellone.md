@@ -26,3 +26,7 @@ Link HN: `https://news.ycombinator.com/item?id=<numero>`
 - L'accusa secondo cui Anthropic avrebbe sottratto il lavoro di alcuni ricercatori (HN 51086611) non è confermata: non usarla come fatto.
 - Le polemiche su Anthropic di fine dicembre sono ancora in corso e rischiano di pesare più del resto dell'anno.
 - Conflitto di interessi: la ricerca e la bozza sono state preparate con Claude, che è di Anthropic. Conviene dichiararlo nell'articolo.
+
+## Giudizi di Mirko (per il pagellone)
+
+- Microsoft: insufficiente. Meno peggio degli anni scorsi e bene a fine anno (Copilot harness in Copilot Studio), ma ha capito di non poter raggiungere gli altri e si è appoggiata agli accordi.
