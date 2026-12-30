@@ -117,6 +117,26 @@ export function renderSiteFooter({ currentYear, language = null }) {
   </footer>`;
 }
 
+export function renderSectionLinks(relativeRoot, current, language = null) {
+  const home = joinUrl(relativeRoot, 'index.html');
+  const links = [
+    { key: 'blog', href: joinUrl(relativeRoot, 'blog', 'index.html'), it: 'Blog', en: 'Blog' },
+    { key: 'talks', href: joinUrl(relativeRoot, 'talks', 'index.html'), it: 'Interventi', en: 'Talks' },
+    { key: 'romanzo', href: joinUrl(relativeRoot, 'romanzo', 'index.html'), it: 'Il romanzo', en: 'The novel' },
+    { key: 'about', href: `${home}#chi-sono`, it: 'Chi sono?', en: 'Who am I?' },
+    { key: 'contact', href: `${home}#contatti`, it: 'Scrivimi!', en: 'Get in touch!' },
+  ];
+  // With a fixed page language the label is final; otherwise the page script swaps it.
+  const items = links.map((link) => {
+    const active = link.key === current ? ' aria-current="page"' : '';
+    const i18n = language ? '' : ` data-it="${link.it}" data-en="${link.en}"`;
+    return `<a href="${link.href}"${active}${i18n}>${link[language ?? 'it']}</a>`;
+  });
+  return `<nav id="section-links" class="site-nav" aria-label="${language === 'en' ? 'Sections' : 'Sezioni'}">
+        ${items.join('\n        ')}
+      </nav>`;
+}
+
 export const INDEX_PAGE_CSS = `
     * {
       box-sizing: border-box;
@@ -710,16 +730,15 @@ export function renderBlogIndex({ posts, relativeRoot }) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <style>${INDEX_PAGE_CSS}${RADAR_THEME_CSS}</style>
+  <link rel="stylesheet" href="${joinUrl(relativeRoot, 'Assets', 'mobile-menu.css')}">
+  <script defer src="${joinUrl(relativeRoot, 'Assets', 'mobile-menu.js')}"></script>
 </head>
 <body data-theme="dark">
   <div class="contours" aria-hidden="true"></div>
   <header class="site-header">
     <div class="site-header__inner">
       ${renderBrand(relativeRoot, homeLink)}
-      <nav class="site-nav" aria-label="Sezioni">
-        <a href="./index.html" aria-current="page" data-it="Blog" data-en="Blog">Blog</a>
-        <a href="${joinUrl(relativeRoot, 'talks', 'index.html')}" data-it="Interventi" data-en="Talks">Interventi</a>
-      </nav>
+      ${renderSectionLinks(relativeRoot, 'blog')}
       <div class="header-controls">
         <button class="lang-btn" type="button">EN</button>
         <button class="theme-toggle" type="button" aria-label="${themeLabel}" title="${themeLabel}">
@@ -2411,6 +2430,8 @@ ${RADAR_THEME_CSS}
       });
     }
   </script>
+  <link rel="stylesheet" href="${joinUrl(relativeRoot, 'Assets', 'mobile-menu.css')}">
+  <script defer src="${joinUrl(relativeRoot, 'Assets', 'mobile-menu.js')}"></script>
 </head>
 <body data-theme="dark">
   <div class="contours" aria-hidden="true"></div>
@@ -2419,12 +2440,8 @@ ${RADAR_THEME_CSS}
   </div>
   <header class="site-header">
     <div class="site-header__inner">
-      <div class="site-header__left">
-        ${renderBrand(relativeRoot, homeLink, language)}
-        <nav class="site-nav" aria-label="${language === 'it' ? 'Navigazione' : 'Navigation'}">
-          <a href="${blogHome}">Blog</a>
-        </nav>
-      </div>
+      ${renderBrand(relativeRoot, homeLink, language)}
+      ${renderSectionLinks(relativeRoot, 'blog', language)}
       <div class="header-controls">
         <button class="lang-btn" type="button">EN</button>
         <button class="theme-toggle" type="button" aria-label="${themeLabel}" title="${themeLabel}">

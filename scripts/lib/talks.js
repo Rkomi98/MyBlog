@@ -6,6 +6,7 @@ import {
   CONTOURS_SCRIPT,
   logoMarkPath,
   renderBrand,
+  renderSectionLinks,
   escapeHtml,
   joinUrl,
   renderSiteFooter,
@@ -78,7 +79,6 @@ function renderTalkItem(talk, deckHref) {
 export function renderTalksIndex({ talks, relativeRoot }) {
   const logoPath = logoMarkPath(relativeRoot);
   const homeLink = joinUrl(relativeRoot, 'index.html');
-  const blogLink = joinUrl(relativeRoot, 'blog', 'index.html');
   const canonicalUrl = `${BASE_URL}/talks/index.html`;
   const currentYear = new Date().getFullYear();
 
@@ -114,16 +114,15 @@ export function renderTalksIndex({ talks, relativeRoot }) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <style>${INDEX_PAGE_CSS}${RADAR_THEME_CSS}</style>
+  <link rel="stylesheet" href="${joinUrl(relativeRoot, 'Assets', 'mobile-menu.css')}">
+  <script defer src="${joinUrl(relativeRoot, 'Assets', 'mobile-menu.js')}"></script>
 </head>
 <body data-theme="dark">
   <div class="contours" aria-hidden="true"></div>
   <header class="site-header">
     <div class="site-header__inner">
       ${renderBrand(relativeRoot, homeLink)}
-      <nav class="site-nav" aria-label="Sezioni">
-        <a href="${blogLink}" data-it="Blog" data-en="Blog">Blog</a>
-        <a href="./index.html" aria-current="page" data-it="Interventi" data-en="Talks">Interventi</a>
-      </nav>
+      ${renderSectionLinks(relativeRoot, 'talks')}
       <div class="header-controls">
         <button class="lang-btn" type="button">EN</button>
         <button class="theme-toggle" type="button" aria-label="Cambia tema" title="Cambia tema">

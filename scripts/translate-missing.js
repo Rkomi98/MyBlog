@@ -5,6 +5,7 @@ import fs from 'fs-extra';
 import { loadProjectEnv } from './lib/env.js';
 import { loadBlogMetadata } from './lib/postMetadata.js';
 import { ensureEnglishTranslation } from './lib/translation.js';
+import { ensureNovelTranslation } from './lib/novel.js';
 
 async function translateMissing() {
   const __filename = fileURLToPath(import.meta.url);
@@ -13,9 +14,10 @@ async function translateMissing() {
 
   await loadProjectEnv({ rootDir, logger: console });
   const { byPath } = await loadBlogMetadata({ rootDir, logger: console });
+  await ensureNovelTranslation({ rootDir });
 
   const filesDir = path.join(rootDir, 'files');
-  const italianFiles = await fg(['**/*.md', '!**/*_en.md', '!Old docs/**', '!old docs/**'], {
+  const italianFiles = await fg(['**/*.md', '!**/*_en.md', '!Old docs/**', '!old docs/**', '!Romanzo/**'], {
     cwd: filesDir,
     onlyFiles: true,
   });

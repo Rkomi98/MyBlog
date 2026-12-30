@@ -83,7 +83,7 @@ export async function collectPosts({
   const entries = await fg(['**/*.md'], {
     cwd: filesDir,
     onlyFiles: true,
-    ignore: ['Old docs/**', 'old docs/**'],
+    ignore: ['Old docs/**', 'old docs/**', 'Romanzo/**'],
   });
 
   const postMap = new Map();

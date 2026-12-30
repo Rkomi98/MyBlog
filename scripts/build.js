@@ -6,6 +6,7 @@ import { loadProjectEnv } from './lib/env.js';
 import { renderArticleContent, renderBlogDetail, renderBlogIndex } from './lib/templates.js';
 import { loadBlogMetadata } from './lib/postMetadata.js';
 import { loadTalks, renderTalksIndex } from './lib/talks.js';
+import { buildNovel, ensureNovelTranslation } from './lib/novel.js';
 
 function toPosix(input) {
   return input.split(path.sep).join('/');
@@ -213,6 +214,7 @@ async function generateSitemap(posts, distDir, talks = []) {
   const urls = [
     { loc: `${baseUrl}/`, priority: '1.0', changefreq: 'weekly' },
     { loc: `${baseUrl}/blog/index.html`, priority: '0.8', changefreq: 'weekly' },
+    { loc: `${baseUrl}/romanzo/index.html`, priority: '0.8', changefreq: 'monthly' },
   ];
 
   if (talks.length) {
@@ -236,8 +238,7 @@ async function generateSitemap(posts, distDir, talks = []) {
   const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(url => `  <url>
-    <loc>${url.loc}</loc>
-    ${url.lastmod ? `<lastmod>${url.lastmod}</lastmod>` : ''}
+    <loc>${url.loc}</loc>${url.lastmod ? `\n    <lastmod>${url.lastmod}</lastmod>` : ''}
     <changefreq>${url.changefreq}</changefreq>
     <priority>${url.priority}</priority>
   </url>`).join('\n')}
@@ -266,6 +267,8 @@ async function build() {
   await fs.writeFile(path.join(distDir, '.nojekyll'), '');
 
   await copyIfExists(path.join(rootDir, 'index.html'), path.join(distDir, 'index.html'));
+  await ensureNovelTranslation({ rootDir });
+  await buildNovel({ rootDir, distDir });
   await copyIfExists(path.join(rootDir, 'Assets'), path.join(distDir, 'Assets'));
   await copyIfExists(path.join(rootDir, 'pdf'), path.join(distDir, 'pdf'));
   await copyIfExists(path.join(rootDir, 'data'), path.join(distDir, 'data'));
@@ -344,7 +347,9 @@ async function build() {
 
   await generateSitemap(publishedPosts, distDir, talks);
 
-  await syncDocsDirectory(distDir, rootDir);
+  if (process.env.SKIP_DOCS_SYNC !== 'true') {
+    await syncDocsDirectory(distDir, rootDir);
+  }
 
   console.log(`✔️  Generated ${talks.length} talk(s)`);
   console.log(`✔️  Generated ${publishedPosts.length} post(s) into ${toPosix(path.relative(rootDir, distDir))}`);

@@ -1,0 +1,119 @@
+.menu-toggle {
+  display: none;
+}
+
+.tags a.tag {
+  text-transform: none;
+}
+
+@media (min-width: 821px) and (max-width: 1000px) {
+  .site-header__inner:has(#section-links) {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+
+  .site-nav#section-links a {
+    padding-inline: 7px;
+    white-space: nowrap;
+  }
+}
+
+.site-header__inner.compact-nav {
+  position: relative;
+}
+
+.compact-nav .menu-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--border, transparent);
+  border-radius: 12px;
+  background: var(--bg-card, white);
+  color: var(--text-primary, #121820);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.site-header__inner .menu-toggle {
+  margin-left: auto;
+}
+
+.tags.compact-nav .tag {
+  min-width: 42px;
+  min-height: 42px;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.menu-toggle::before,
+.menu-toggle::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.menu-toggle[aria-expanded="false"]::before {
+  box-shadow: 0 -6px, 0 6px;
+}
+
+.menu-toggle[aria-expanded="true"]::before {
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"]::after {
+  transform: rotate(-45deg);
+}
+
+.compact-nav #section-links {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 8px);
+  right: 12px;
+  margin: 0;
+  padding: 8px;
+  width: min(280px, 100%);
+  max-height: calc(100dvh - 96px);
+  overflow: auto;
+  background: var(--bg-card, var(--surface));
+  border: 1px solid var(--border, var(--line));
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 18%);
+}
+
+.tags.compact-nav #section-links {
+  left: 0;
+  right: auto;
+}
+
+.compact-nav .menu-toggle[aria-expanded="true"] + #section-links {
+  display: block;
+}
+
+.compact-nav #section-links .geoai {
+  display: none;
+}
+
+.compact-nav #section-links a:not(.geoai) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 9px;
+  color: var(--text-primary, var(--text));
+  background: transparent;
+  font: 500 1rem/1.35 'Bricolage Grotesque', system-ui, sans-serif;
+  text-transform: none;
+  transform: none;
+}
+
+.compact-nav #section-links a:is(:hover, :focus-visible, [aria-current]) {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}

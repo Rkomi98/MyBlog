@@ -6,7 +6,7 @@ function toPosix(input) {
   return input.split(path.sep).join('/');
 }
 
-export async function ensureEnglishTranslation(inputPath, { logger = console } = {}) {
+export async function ensureEnglishTranslation(inputPath, { logger = console, force = false, systemPrompt } = {}) {
   await loadProjectEnv({ rootDir: process.cwd(), logger });
 
   const itPath = path.resolve(inputPath);
@@ -15,7 +15,7 @@ export async function ensureEnglishTranslation(inputPath, { logger = console } =
   const englishPath = path.join(dir, `${basename}_en.md`);
 
   const exists = await fs.pathExists(englishPath);
-  if (exists) {
+  if (exists && !force) {
     return englishPath;
   }
 
@@ -44,7 +44,14 @@ export async function ensureEnglishTranslation(inputPath, { logger = console } =
   );
 
   const markdown = await fs.readFile(itPath, 'utf8');
-  const translated = await translateMarkdown(markdown, { apiKey, endpoint, model, apiVersion, logger });
+  const translated = await translateMarkdown(markdown, {
+    apiKey,
+    endpoint,
+    model,
+    apiVersion,
+    logger,
+    systemPrompt,
+  });
 
   await fs.writeFile(englishPath, translated, 'utf8');
   logger.info(`[translate] Saved ${toPosix(path.relative(process.cwd(), englishPath))}`);
@@ -88,7 +95,7 @@ function buildSafetySettings(
 
 export async function translateMarkdown(
   markdown,
-  { apiKey, endpoint, model, apiVersion, retries = 2, maxChunkChars = 5000, logger = console } = {},
+  { apiKey, endpoint, model, apiVersion, retries = 2, maxChunkChars = 5000, logger = console, systemPrompt } = {},
 ) {
   const chunks = splitMarkdownIntoChunks(markdown, maxChunkChars);
   const translatedChunks = [];
@@ -110,6 +117,7 @@ export async function translateMarkdown(
       apiVersion,
       retries,
       meta,
+      systemPrompt,
     });
     translatedChunks.push(translated.trim());
   }
@@ -119,7 +127,7 @@ export async function translateMarkdown(
 
 async function translateChunk(
   markdown,
-  { apiKey, endpoint, model, apiVersion, retries = 2, meta } = {},
+  { apiKey, endpoint, model, apiVersion, retries = 2, meta, systemPrompt: customPrompt } = {},
 ) {
   const config = endpoint
     ? { endpoint, model: model ?? 'unknown', apiVersion: apiVersion ?? 'v1beta' }
@@ -131,7 +139,7 @@ async function translateChunk(
       'Keep headings, numbering, references, and tables consistent so the parts can be concatenated.'
     : null;
 
-  const systemPrompt = [
+  const systemPrompt = customPrompt ?? [
     'You are an expert Italian-to-English technical editor and translator.',
     'Your output must read like natural, idiomatic English written by a human technical writer.',
     'Translate meaning and intent, not Italian word order.',

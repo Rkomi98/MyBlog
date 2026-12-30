@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="../Assets/geoai-favicon.svg" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9EVQ8G9W48"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-9EVQ8G9W48');
+    </script>
+    <script>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('blogTheme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <title>La misura dell’inganno · Mirko Calcaterra</title>
+    <meta
+      name="description"
+      content="Leggi il primo capitolo di La misura dell’inganno, il romanzo giallo di Mirko Calcaterra tra le strade di Lecce e i dati della Puglia."
+    />
+    <link rel="canonical" href="https://rkomi98.github.io/MyBlog/romanzo/index.html" />
+    <meta property="og:image" content="https://rkomi98.github.io/MyBlog/romanzo/copertina.webp" />
+    <link rel="preload" as="image" href="copertina.webp" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../Assets/geoai.css" />
+    <link rel="stylesheet" href="../Assets/mobile-menu.css" />
+    <link rel="stylesheet" href="lettore.css" />
+    <script defer src="testo.js"></script>
+    <script defer src="quiz.js"></script>
+    <script defer src="../Assets/mobile-menu.js"></script>
+    <script defer src="lettore.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <!-- marca -->
+        <!-- sezioni -->
+        <div class="reader-tools" role="group" aria-label="Lettura">
+          <button id="lang" hidden></button>
+          <button id="index"><i class="lines" aria-hidden="true"></i><span>Indice</span></button>
+          <button id="read" aria-label="Lettura continua e dimensione testo" title="Lettura continua">
+            Aa
+          </button>
+          <button id="theme" aria-label="Cambia tema" title="Cambia tema">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <h1 class="visually-hidden">La misura dell’inganno</h1>
+      <div id="book" tabindex="-1" role="region" aria-label="La misura dell’inganno, libro sfogliabile">
+        <div class="binding" aria-hidden="true"><span class="ribbon"></span></div>
+
+        <div id="spread"></div>
+
+        <div class="turn" aria-hidden="true"></div>
+      </div>
+    </main>
+    <footer>
+      <button id="back" aria-label="Indietro"><i class="arrow"></i></button>
+      <button id="open">Apri il libro</button><span id="state" aria-live="polite" hidden></span>
+      <button id="forward" aria-label="Avanti"><i class="arrow"></i></button>
+    </footer>
+    <dialog id="contents" aria-label="Indice">
+      <div class="tools">
+        <h2>Indice</h2>
+        <button class="close" aria-label="Chiudi indice">×</button>
+      </div>
+      <div id="entries">
+        <button data-id="cover">Copertina</button>
+        <button data-id="chapter">I. L’assenza</button>
+        <button data-id="quiz">Quiz di fine capitolo</button>
+      </div>
+      <p class="credit">Il primo capitolo del romanzo.</p>
+    </dialog>
+    <dialog id="reading" aria-label="Lettura continua">
+      <div class="tools">
+        <button id="smaller" aria-label="Riduci testo">A−</button
+        ><button id="bigger" aria-label="Ingrandisci testo">A+</button
+        ><button class="close" aria-label="Chiudi lettura">×</button>
+      </div>
+      <div id="flow"><!-- testo --></div>
+    </dialog>
+    <dialog id="quiz" aria-labelledby="quiz-title">
+      <div class="tools">
+        <h2 id="quiz-title"></h2>
+        <button class="close" aria-label="Chiudi quiz">×</button>
+      </div>
+      <div id="questions"></div>
+    </dialog>
+    <noscript
+      ><style>
+        body {
+          display: block;
+        }
+        main,
+        nav,
+        footer,
+        .tools {
+          display: none;
+        }
+        #reading {
+          display: block;
+          position: relative;
+          max-height: none;
+          margin: auto;
+        }
+        body {
+          height: auto;
+        }
+      </style></noscript
+    >
+  </body>
+</html>
