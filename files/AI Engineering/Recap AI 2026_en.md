@@ -14,7 +14,9 @@ Everything else revolved around this. In June, a U.S. government export order [f
 
 To think the year opened with [AI agents on social networks](https://www.washingtontimes.com/news/2026/jan/30/bots-inside-moltbook-social-network-strictly-ai/) and ended with [agents getting married](https://www.aljazeera.com/news/2026/12/25/openai-reveals-details-about-wedding-organised-by-its-ai-agents). I still think it’s reductive to focus only on these points, but that’s just my humble opinion.
 
-## OpenAI
+## United States
+
+### OpenAI
 
 OpenAI’s year was very "experimental" (if we can call it that). February brought the first [tests of advertising in ChatGPT](https://www.euronews.com/next/2026/02/10/chatgpt-will-now-show-you-adverts-heres-everything-you-need-to-know) and the [retirement of GPT-4o](https://openai.com/index/retiring-gpt-4o-and-older-models)—so much nostalgia. At the end of February, the [deal with the Pentagon](https://www.aol.com/news/openai-changes-deal-us-military-115136563.html) arrived, costing the company an incredible [cancellation campaign](https://tomsguide.com/ai/chatgpt/the-quitgpt-movement-gains-steam-as-openais-department-of-war-deal-has-users-saying-cancel-chatgpt). In March, [Sora was shut down](https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation), and a few days later, a [122-billion-dollar funding round](https://openai.com/index/accelerating-the-next-phase-ai/) was announced.
 
@@ -28,7 +30,7 @@ The year ended with more twists than expected for OpenAI. In Australia, the gove
 
 Then there is research, which I believe is the most underrated aspect of the year. OpenAI also built a dedicated tool for this: in April, they introduced [GPT-Rosalind](https://openai.com/index/introducing-gpt-rosalind/), a model for life sciences and drug discovery, restricted to approved organizations. In May, an internal OpenAI model [disproved the Erdős conjecture on unit distances](https://openai.com/index/model-disproves-discrete-geometry-conjecture/), a result that was later [confirmed and verified by external mathematicians](https://arxiv.org/abs/2605.20695). December brought claimed proofs for the [abc conjecture and the Birch and Swinnerton-Dyer conjecture](https://github.com/openai/math/blob/main/history.md): the verification code has been [independently re-run](https://math.mit.edu/~drew/abc/), but peer review is still missing, and in October, three manuscripts from the same archive were retracted due to a sign error. Outside of mathematics, GPT-5.2 contributed to [a theoretical physics result regarding gluons](https://openai.com/index/new-result-theoretical-physics/), and GPT-5, connected to a robotics lab, [reduced the cost of protein synthesis by 40%](https://openai.com/index/gpt-5-lowers-protein-synthesis-cost/) (company data, based on a single protein).
 
-## Anthropic
+### Anthropic
 
 January saw the arrival of [Claude Cowork](https://siliconangle.com/2026/01/12/anthropics-cowork-accessible-version-claude-code/), followed in February by the [4.6 models](https://www.anthropic.com/news/claude-opus-4-6) and a [30-billion-dollar funding round](https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation). Later, the company [refused the Pentagon's conditions](https://www.anthropic.com/news/statement-department-of-war) and was subsequently banned by federal agencies. In August, a judge [ruled in favor of Anthropic](https://techcrunch.com/2026/08/28/anthropic-gets-its-first-court-win-over-the-pentagons-supply-chain-risk-label/).
 
@@ -44,7 +46,7 @@ Then there is security. With Project Glasswing, Mythos Preview and its partners 
 
 I hope I haven't forgotten anything 🧑🏼‍💻
 
-## Google
+### Google
 
 The big news in January was the deal with Apple: [Gemini will power the new Siri](https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/). February saw the release of [Gemini 3.1 Pro](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/), March marked the closing of the [32-billion-dollar acquisition of Wiz](https://techcrunch.com/2026/03/11/google-completes-32b-acquisition-of-wiz), and April brought the [Gemma 4](https://deepmind.google/models/gemma/gemma-4/) open models and a commitment to [invest up to 40 billion in Anthropic](https://techcrunch.com/2026/04/24/google-to-invest-up-to-40b-in-anthropic-in-cash-and-compute/).
 
@@ -56,7 +58,7 @@ Let’s get back to the only reason I still love Google: research! While the cre
 
 And these are just a few of the results they’ve achieved, which I’ve been discussing on my Instagram page!
 
-## Meta
+### Meta
 
 Meta has been playing two games. The first is product-focused: in April, [Muse Spark](https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/), the first model from the Superintelligence Labs; in August, a return to open weights with [Muse Glimmer](https://thenextweb.com/news/meta-muse-glimmer-open-weight-zuckerberg-policy); in September, [Muse, the personal agent](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), which arrived in Europe in December; plus [new glasses and headsets](https://about.fb.com/news/2026/09/introducing-meta-vr-glasses-3d-movies-immersive-live-sports-100-grams/).
 
@@ -66,7 +68,7 @@ In between, there is a lot of AI activity that risks going unnoticed. Meta is la
 
 Research is quieter, but it is still happening: with [Brain2Qwerty](https://www.nature.com/articles/s41593-026-02303-2), Meta is reconstructing typed sentences from non-invasive brain recordings—though, for now, it is still prone to many errors and has only been tested on healthy volunteers.
 
-## SpaceXSI (formerly xAI)
+### SpaceXSI (formerly xAI)
 
 It is best to start with the names here, as they have changed three times (I honestly can't take it anymore, Elon). In February, [SpaceX bought xAI](https://spacexsi.com/news/xai-joins-spacex), in the summer it [became SpaceXAI](https://www.theverge.com/ai-artificial-intelligence/925469/xai-is-becoming-spacexai), and in October it became [SpaceXSI](https://www.jalopnik.com/2278279/why-spacex-rebranding-ai-artificial-intelligence-vs-super-intelligence/).
 
@@ -76,7 +78,7 @@ Then the focus shifted to money and data centers. [Anthropic](https://www.datace
 
 The most visionary bet, however, looks to the skies. SpaceXSI wants to put data centers into orbit: it unveiled its [first orbital computing satellite](https://finance.yahoo.com/sectors/technology/article/spacex-reveals-its-first-orbital-data-center-much-simpler-than-a-starlink-satellite-musk-says-141110185.html), and in November, the FCC [authorized up to one million satellites](https://www.cnbc.com/2026/11/25/spacex-fcc-satellite-approval.html). On the ground, it announced [Terafab, a chip factory](https://www.cnbc.com/2026/03/23/musk-says-spacex-and-tesla-to-build-advanced-chip-factories-in-austin.html) with Tesla, which [Intel later joined](https://techcrunch.com/2026/04/07/intel-signs-on-to-elon-musks-terafab-chips-project/). Product-wise, we saw the arrival of the always-on [Grok Bot](https://grok.com/news/introducing-grok-bot) agents, Cursor [being renamed to Grok Build](https://9to5mac.com/2026/11/30/spacex-gives-cursor-a-new-name-and-faster-interface/), and updates to [Grok Imagine](https://docs.grok.com/developers/release-notes) for images and video.
 
-## Microsoft
+### Microsoft
 
 January ended with a [stock market slump](https://finance.yahoo.com/news/stock-market-today-jan-29-151254174.html), despite good earnings: the market was spooked by high spending. In February, the entire [Xbox leadership changed](https://www.gematsu.com/2026/02/microsoft-gaming-ceo-phil-spencer-retires-xbox-president-sarah-bond-resigns), and in March, [Agent 365 and Copilot Cowork](https://news.microsoft.com/source/emea/2026/03/microsoft-365-copilot-introducing-the-frontier-suite/)—built with Anthropic—were released.
 
@@ -88,7 +90,7 @@ The concept of the harness is highly relevant here. In my opinion, one of the be
 
 Regarding research, Microsoft published [Project Silica](https://www.nature.com/articles/s41586-025-10042-w)—data storage in glass—in *Nature*, along with a system that improves [weather forecasting from two to six weeks](https://www.nature.com/articles/s41586-026-11126-x). In quantum computing, however, the results from the Majorana 2 chip were [met with skepticism](https://www.nature.com/articles/d41586-026-01788-y).
 
-## Apple
+### Apple
 
 This was the year of the changing of the guard: in April, Apple announced that [John Ternus would replace Tim Cook as CEO on September 1st](https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/).
 
@@ -100,7 +102,7 @@ On the AI front, the situation is one of playing catch-up. Apple is relying on [
 
 On the scientific front, I haven't found any major breakthroughs; there is some good machine learning work, such as [ParaRNN](https://machinelearning.apple.com/research/pararnn), which significantly speeds up the training of recurrent networks.
 
-## Nvidia
+### Nvidia
 
 Nvidia did so much this year that it is best to break it down by chapter.
 
@@ -118,13 +120,15 @@ Nvidia did so much this year that it is best to break it down by chapter.
 
 **Politics, and the plot twist.** In January, Washington [reopened H200 sales to China](https://www.cnbc.com/2026/01/14/trump-nvidia-h200-china-ai-chips.html). Then came November, which felt like a season of *Succession* compressed into two weeks. On the 12th, [Huang stepped down](https://techcrunch.com/2026/11/12/jensen-huang-is-out-at-nvidia-who-is-colette-kress-his-interim-replacement/) following press reports about his private affairs and amid suspicions of chip smuggling. On the 17th, alongside record-breaking results, Nvidia [stopped selling H200s in China](https://techcrunch.com/2026/11/17/nvidia-is-abandoning-china-after-jensen-huangs-ouster/). On the 23rd, [the board brought him back](https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm), and in December, he [testified before the Senate](https://www.npr.org/2026/12/03/nx-s1-6058837/nvidia-jensen-huang-senate-hearing), denying that he had knowingly sold chips to entities that diverted them.
 
-## Perplexity
+### Perplexity
 
 Perplexity began the year by going against the grain: in February, it [abandoned advertising](https://www.macrumors.com/2026/02/18/PERPLEXITY-ABANDONS-AI-ADVERTISING/), just as OpenAI was introducing it. Its bet was on agents, first with [Perplexity Computer](https://www.perplexity.ai/hub/blog/introducing-perplexity-computer) and then with [Personal Computer](https://9to5mac.com/2026/03/11/perplexitys-personal-computer-is-a-cloud-based-ai-agent-running-on-mac-mini/), which runs on an always-on Mac mini. Throughout the year, the company also expanded into healthcare with [Perplexity Health](https://thenextweb.com/news/perplexity-health-launch), and in December, into programming with [an agent for software developers](https://www.testingcatalog.com/perplexity-turns-into-coding-agent-perplexity-for-engineering/).
 
 Much of the action, however, took place in the courtroom. Amazon succeeded in blocking the Comet agent that makes purchases on your behalf, but [the block was lifted on appeal](https://www.courthousenews.com/ninth-circuit-lifts-block-on-ai-powered-shopping-assistant/), while CNN [sued the company for copyright infringement](https://www.npr.org/2026/05/28/g-s1-124680/cnn-sues-ai-company-perplexity-alleging-it-violates-copyright-protections). Pro subscribers also joined the fray, protesting in May over [reduced rate limits](https://piunikaweb.com/2026/05/15/perplexity-rate-limit-reduce-pro/). The year ended on a high note, however: in December, the company closed [a funding round valuing it at $35 billion](https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/), with Nvidia participating as an investor.
 
-## Mistral
+## Europe
+
+### Mistral
 
 Mistral spent the year bulking up. It acquired [Koyeb](https://techcrunch.com/2026/02/17/mistral-ai-buys-koyeb-in-first-acquisition-to-back-its-cloud-ambitions/), took on debt to [build data centers](https://finance.yahoo.com/sectors/technology/articles/frances-mistral-raises-830-million-060341046.html)—including [one of its own near Paris](https://mistral.ai/news/ai-now-summit-2026)—transformed Le Chat into [Vibe, an agent for work](https://mistral.ai/news/vibe-agent/), signed a [computing power agreement with Microsoft](https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/), and in September, raised [€3 billion](https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/).
 
@@ -132,7 +136,9 @@ On the model front, [Large 4](https://mistral.ai/news/mistral-large-4-oss/) arri
 
 There were two sour notes: [Ecosia left the platform](https://itdaily.com/news/software/ecosia-puts-mistral-aside/), citing poor quality and overloaded servers, and a [vulnerability in Vibe](https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html) emerged just before Christmas.
 
-## DeepSeek
+## China
+
+### DeepSeek
 
 DeepSeek’s year began with an accusation: in February, Anthropic claimed that DeepSeek and others had ["distilled" Claude](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks)—that is, used its responses to train their own models. This should be read for what it is: a biased accusation.
 
@@ -140,7 +146,7 @@ Meanwhile, DeepSeek continued to publish. In January, it introduced [Engram](htt
 
 Then came the money, with a [first external funding round](https://www.trendforce.com/news/2026/06/17/news-deepseek-completes-first-funding-round-raises-over-cny-50-billion-at-valuation-above-cny-330-billion/) and, in October, [about $15 billion](https://semafor.com/article/10/22/2026/chinas-ai-leader-deepseek-raises-15b). Problems followed: the United States [banned it from federal systems](https://techcrunch.com/2026/10/20/us-orders-federal-agencies-to-remove-chinas-deepseek-ai-from-their-systems/), and in December, the company itself announced that [it might no longer release some models as open source](https://www.thestar.com.my/tech/tech-news/2026/12/04/deepseek-may-limit-open-source-releases-citing-safety-issues).
 
-## Qwen (Alibaba)
+### Qwen (Alibaba)
 
 For Qwen, the year started with [Qwen3.5](https://www.alibabagroup.com/document-1960233590314762240), but a few weeks later, [technical lead Junyang Lin resigned](https://www.caixinglobal.com/2026-03-04/alibabas-ai-model-chief-resigns-102419448.html), and he was not the only one. Alibaba [consolidated all AI units](https://technode.com/2026/03/17/alibaba-group-forms-alibaba-token-hub-unit-ceo-eddie-wu-to-lead-ai-push/) under CEO Eddie Wu, leaving many to wonder what would become of its open-source efforts.
 
@@ -148,7 +154,7 @@ The answer came in pieces. Flagship models remained closed, while small and medi
 
 Outside the labs, things became complicated. The Pentagon [labeled the company as linked to the Chinese military](https://aljazeera.com/news/2026/6/23/alibaba-sues-us-military-over-labelling-it-a-chinese-military), and Alibaba sued them in response. Anthropic also pointed the finger, accusing operators linked to Alibaba of [distilling Claude](https://thenextweb.com/news/anthropic-accuses-alibaba-distillation-claude-qwen). Again, this was a biased accusation.
 
-## ByteDance
+### ByteDance
 
 ByteDance’s 2026 begins by closing an endless saga: [TikTok in the United States transitions to a joint venture](https://variety.com/2026/digital/news/tiktok-us-joint-venture-deal-closes-adam-presser-ceo-1236638722/), in which it retains a 19.9% stake. Meanwhile, in Europe, the Commission has issued a preliminary finding that its [design creates addiction](https://www.euronews.com/next/2026/02/06/tiktoks-addictive-design-breaches-eu-law-commission-says).
 

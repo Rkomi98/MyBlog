@@ -983,6 +983,25 @@ export function renderArticleContent(markdown, relativeRoot) {
   return { contentHtml: contentHtml || html, headings };
 }
 
+function renderRecapMap(groups, list, language) {
+  const it = language === 'it';
+  const label = it ? 'Mappa delle aziende' : 'Company map';
+  const help = it ? 'Globo 3D. Trascina in orizzontale o usa i pulsanti delle aree.' :
+    '3D globe. Drag horizontally or use the region buttons.';
+  return `<aside id="atlas" aria-label="${label}">
+          <div class="panel">
+            <div class="areas">${groups.map(group =>
+              `<button type="button" data-region="${group.id}">${escapeHtml(group.text)}</button>`
+            ).join('')}</div>
+            <canvas width="900" height="786" aria-label="${help}"></canvas>
+            <nav class="post-toc__content" aria-label="${it ? 'Indice per area' : 'Contents by region'}">
+              ${list}
+            </nav>
+          </div>
+          <button type="button" class="toggle" hidden>${it ? 'Mappa' : 'Map'}</button>
+        </aside>`;
+}
+
 export function renderBlogDetail({
   post,
   language,
@@ -1032,7 +1051,9 @@ export function renderBlogDetail({
     language === 'it'
       ? { title: 'Indice', open: 'Mostra indice', close: 'Nascondi indice' }
       : { title: 'Table of contents', open: 'Show table of contents', close: 'Hide table of contents' };
-  const tocHtml = tocListHtml
+  const regions = tocTree.filter(node => node.children.length);
+  const useMap = post.slug === 'il-2026-recap-ai' && regions.length === 3;
+  const tocHtml = useMap ? renderRecapMap(regions, tocListHtml, language) : tocListHtml
     ? `<aside class="post-toc" data-collapsed="false">
         <div class="post-toc__header">
           <div class="post-toc__title" data-it="Indice" data-en="Table of contents">${tocLabels.title}</div>
@@ -2431,7 +2452,9 @@ ${RADAR_THEME_CSS}
     }
   </script>
   <link rel="stylesheet" href="${joinUrl(relativeRoot, 'Assets', 'mobile-menu.css')}">
-  <script defer src="${joinUrl(relativeRoot, 'Assets', 'mobile-menu.js')}"></script>
+  <script defer src="${joinUrl(relativeRoot, 'Assets', 'mobile-menu.js')}"></script>${useMap ? `
+  <link rel="stylesheet" href="${joinUrl(relativeRoot, 'Assets', 'recap-2026.css')}">
+  <script defer src="${joinUrl(relativeRoot, 'Assets', 'recap-2026.js')}"></script>` : ''}
 </head>
 <body data-theme="dark">
   <div class="contours" aria-hidden="true"></div>
