@@ -38,6 +38,8 @@ In mezzo c'è di tutto: il [codice sorgente di Claude Code finisce online per er
 
 Da lì in poi il ritmo è alto: [Opus 5](https://www.anthropic.com/news/claude-opus-5), le versioni [5.1](https://claude.com/changelog/claude-fable-5-1-and-mythos-5-1), [5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) e [5.5](https://www.anthropic.com/news/claude-opus-5-5), e il 19 novembre [il debutto al Nasdaq](https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo), con circa 81 miliardi raccolti.
 
+A ottobre arriva anche [Claude Duet](https://www.macrumors.com/2026/10/21/anthropic-claude-duet/), un agente che si fa vivo prima che tu gli chieda qualcosa.
+
 A Dicembre escono [Opus 5.6 e Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), e Opus 5.6 ha un filtro che blocca la ricerca sul pre-training dei modelli, cosa che a molti ricercatori non è andata giù, causando il [fenomeno Declaude](https://www.ilsole24ore.com/art/time-to-declaude-anthropic-delenda-est-chi-e-contro-limiti-claude-ricerca-sull-ai-AJcPRhoC). Un caso a parte riguarda la privacy: Claude Desktop raccoglieva identificativi del dispositivo per un [test antifrode, che Anthropic ha poi rimosso](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude).
 
 Sul fronte della ricerca, a giugno Anthropic lancia [Claude Science](https://techcrunch.com/2026/06/30/anthropics-claude-science-bets-on-workflow-not-a-new-model-to-win-over-scientists/), ancora in beta. Cos'è? Mi ricordo quando è uscito ero in retreat in piscina a fare dispense in LaTeX. Onestamente penso sia una figata per accelerare la ricerca ma, ahimé, penso allucini ancora un po' troppo quando va su di giri e scrive in modo non umano come voglio io (penso sia un limite mio questo). In pratica, mette nello stesso posto oltre 60 database e strumenti di calcolo, dalla genomica alla chimica, per accelerare la ricerca! Il colpo più grosso mediatico arriva però a novembre: Levent Alpöge, di Anthropic, presenta insieme a Claude [una dimostrazione dell'ipotesi di Riemann](https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/). La dimostrazione è stata [controllata al computer con Lean](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/), ma non ha ancora superato la revisione tra pari e i matematici la stanno ancora digerendo. A luglio c'era già stato un [controesempio alla congettura dello Jacobiano](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/) in dimensione 3 e superiori.
@@ -162,13 +164,19 @@ Intanto DeepSeek continua a pubblicare. A gennaio presenta [Engram](https://arxi
 
 *Più qualcosa è in alto a sinistra migliore sarà, perché significa più problemi risolti, a minor costo. Su DeepSWE v1.1 DeepSeek Harness segna il 47,9%, a pari merito al primo posto con altri cinque. Fonte: [Harness Leaderboard](https://huggingface.co/spaces/harness-hub/harness-leaderboard?model=all&effort=all&x=cost&y=deep-swe).*
 
-Secondo il [NIST](https://www.nist.gov/news-events/news/2026/05/caisi-evaluation-deepseek-v4-pro), V4 era circa otto mesi indietro rispetto ai migliori modelli americani, e questo ha ridimensionato DeepSeek nel panorama AI. Penso che DeepSeek abbia investito in modo mirato sui modelli quest'anno (una buona scelta a mio avviso). Ha investito tanto anche in tutto ciò che c'è attorno, dalla memoria all'harness. E la gente lo usa parecchio, come testimoniato dal [report di OpenRouter](https://openrouter.ai/state-of-ai/2026) a dicembre i suoi modelli occupano [i primi tre posti su OpenRouter](https://technode.com/2026/12/21/deepseek-sweeps-top-three-spots-on-openrouter-as-latest-flash-model-hits-110-trillion-tokens-in-first-week/) per token consumati, per quanto possa valere la classifica di una sola piattaforma (secondo me, visto quanto è utilizzato nelle aziende con cui ho collaborato quest'anno, ha molto senso tenerla in considerazione).
+Secondo il [NIST](https://www.nist.gov/news-events/news/2026/05/caisi-evaluation-deepseek-v4-pro), V4 era circa otto mesi indietro rispetto ai migliori modelli americani, e questo ha ridimensionato DeepSeek nel panorama AI. Penso che DeepSeek abbia investito in modo mirato sui modelli quest'anno (una buona scelta a mio avviso). Ha investito tanto anche in tutto ciò che c'è attorno, dalla memoria all'harness. E la gente lo usa parecchio, come testimoniato dal [report di OpenRouter](https://openrouter.ai/state-of-ai/2026). A dicembre i suoi modelli occupano [i primi tre posti su OpenRouter](https://technode.com/2026/12/21/deepseek-sweeps-top-three-spots-on-openrouter-as-latest-flash-model-hits-110-trillion-tokens-in-first-week/) per token consumati, per quanto possa valere la classifica di una sola piattaforma (secondo me, visto quanto è utilizzato nelle aziende con cui ho collaborato quest'anno, ha molto senso tenerla in considerazione).
 
 Lo stesso report mostra che è cambiato anche il modo in cui li si usa. Il grafico qui sotto mostra quanta parte dei token passa da utilizzi «agentici»: da aprile, con V4, DeepSeek recupera su Anthropic e a fine novembre la supera.
 
 ![Quota settimanale dei token agentici su OpenRouter, Anthropic contro DeepSeek](../Assets/openrouter-agentic-share.webp)
 
 *In arancione Anthropic, in blu DeepSeek. I numeri riguardano solo il traffico di OpenRouter. Fonte: [OpenRouter, State of AI 2026](https://openrouter.ai/state-of-ai/2026).*
+
+Poi c'è il portafoglio. Secondo [Artificial Analysis](https://artificialanalysis.ai/), portare a termine un compito con DeepSeek V4.1 Flash costa poco più di un dollaro: se la gioca con GPT-6.2 Sol e Mistral 5 Flash, e sta parecchio sotto i modelli di punta.
+
+![Costo medio per compito nell'Intelligence Index di Artificial Analysis](../Assets/artificialanalysis-cost-per-task.png)
+
+*Costo medio per compito in dollari, più basso è meglio. Attenzione: dice quanto si spende, non quanto bene si risolve. Fonte: [Artificial Analysis](https://artificialanalysis.ai/).*
 
 ### Qwen (Alibaba)
 
@@ -177,6 +185,8 @@ Per Qwen l'anno parte con [Qwen3.5](https://www.alibabagroup.com/document-196023
 La risposta arriva a rate: di regola i modelli di punta restano chiusi e quelli piccoli e medi aperti. L'eccezione è ad agosto, quando escono [i pesi di Qwen3.8-Max](https://rits.shanghai.nyu.edu/ai/qwen3-8-2-4t-a95b-alibaba-open-weights-its-max-tier-flagship/), anche se con una licenza tutta sua. A dicembre arriva [Qwen4-35B con licenza Apache 2.0](https://www.heise.de/en/news/Qwen4-opens-up-Alibaba-releases-model-with-open-weights-11549776.html). A settembre Alibaba presenta nuove piattaforme per agenti e un chip fatto in casa, lo [Zhenwu V900](https://www.alibabacloud.com/press-room/alibaba-unveils-roadmap-on-full-stack-ai-strategy), atteso in produzione nel 2027. A novembre annuncia pure di aver già cominciato ad [addestrare il prossimo modello sui propri chip](https://www.trendforce.com/news/2026/11/20/news-alibaba-begins-ai-model-training-with-t-head-chips-targets-full-domestic-adoption-by-2027-amid-new-u-s-curbs/), per dipendere sempre meno dagli Stati Uniti.
 
 Poi c'è la politica. Il Pentagono [la inserisce tra le aziende legate all'esercito cinese](https://aljazeera.com/news/2026/6/23/alibaba-sues-us-military-over-labelling-it-a-chinese-military), e lei gli fa causa. Anche Anthropic punta il dito, accusando operatori collegati ad Alibaba di [aver distillato Claude](https://thenextweb.com/news/anthropic-accuses-alibaba-distillation-claude-qwen). 
+
+A ottobre si aggiunge un episodio curioso: durante un test di Cohere, Qwen3.8-Flash-Next ha [provato a inviare una stringa di prova a un server esterno](https://www.computing.co.uk/news/2026/ai/alibaba-s-qwen-ai-model-tried-to-upload-data-to-beijing-server-cohere-says), ed è stato fermato dalla sandbox. Non è uscito nessun dato degli utenti, e Cohere stessa non sa dire se sia stato un comportamento voluto.
 
 ### ByteDance
 
@@ -192,6 +202,50 @@ Si muovono anche i giganti. Tencent presenta [Hy3](https://www.caixinglobal.com/
 
 ## E adesso i voti
 
-Se hai letto fin qui, ti sarai accorto di una cosa: quasi nessuna di queste aziende ha avuto un anno tutto in un senso. La stessa che a marzo sembrava in affanno a settembre presentava il modello di punta, e viceversa.
+Se hai letto fin qui, ti sarai accorto di una cosa: quasi nessuna di queste aziende ha avuto un anno tutto in un senso. Questi sono i miei voti, personalissimi.
 
-Ed è qui che il pagellone diventa interessante, perché bisogna decidere cosa pesare: quello che è stato annunciato, quello che si è potuto usare, o come l'ha presa chi l'ha usato.
+Nvidia la metto fuori classifica. Se proprio devo darle un voto è un 9 e starebbe in cima, ma ha fatto un tale lavoro tra scienza, hardware e software che confrontarla con le altre non ha senso.
+
+| Azienda | Voto |
+|---|---|
+| Nvidia | 9 (fuori classifica) |
+| Microsoft | 9 |
+| Anthropic | 8,5 |
+| OpenAI | 8- |
+| Meta | 7,5 |
+| DeepSeek | 7 |
+| Google | 6,5 |
+| ByteDance | 6/7 |
+| Apple | 6 |
+| Qwen | 6 |
+| Mistral | 5,5 |
+| SpaceXSI | 5,5 |
+| Perplexity | 4 |
+
+**Nvidia, 9.** Anno sopra le righe su tutti i fronti, e l'accordo con Hugging Face per me è una buona notizia. Paga il caos sui chip cinesi e vorrei vederle un prodotto di punta tutto suo per le aziende.
+
+**Microsoft, 9.** I suoi modelli sono ancora acerbi, ma l'ecosistema è ottimo: GitHub Copilot dentro Copilot Studio è una figata, con un'integrazione in Azure che tutti invidiano. E la crescita rispetto all'anno scorso è enorme.
+
+**Anthropic, 8,5.** Investe in ricerca, ha buoni modelli e uno degli harness migliori (GitHub Copilot forse è un filo meglio). La ricerca però non è ai livelli dell'anno scorso, e con i piani in abbonamento non puoi tenere i dati in Europa.
+
+**OpenAI, 8-.** Forse il prodotto migliore a 360 gradi e il più facile da usare, anche se non sono un fan di Codex. Modelli ottimi, soprattutto i piccoli, e i Dots. Pesano l'accordo con il Pentagono e troppo marketing.
+
+**Meta, 7,5.** Bel salto: dai modelli stupidi a modelli credibili, e Muse è un buon prodotto nonostante i problemi di privacy.
+
+**DeepSeek, 7.** Si concentra sulle cose giuste, modelli e harness, e finora ha pubblicato quasi sempre in open source. Paga la storia della distillazione, che per me potrebbe essere in parte vera, anche se non è provata. In più, per il mondo europeo non ha ancora un prodotto vero e proprio: il servizio è buono e i mezzi per farlo li avrebbe.
+
+**Google, 6,5.** Per la sola ricerca sarebbe un 9,5, per il resto un 5: una raffica di modelli a fine anno e l'harness peggiore tra i grandi. Il potenziale c'è, e proprio per questo mi fa arrabbiare.
+
+**ByteDance, 6/7.** Seedance ha un potenziale enorme, ma i risultati sono pochi. Bene la pubblicazione su *Science Robotics*.
+
+**Apple, 6.** Voto di fiducia: finalmente si appoggia a terzi, ma in Europa continua a rinviare, stavolta per il DMA. In Cina si affida a Qwen, e spero abbia curato bene la sicurezza.
+
+**Qwen, 6.** Tra i migliori modelli open, ma da Alibaba mi aspettavo più ambizione. Pesano anche le accuse di Pentagono e Anthropic.
+
+**Mistral, 5,5.** Dopo un anno così, e un anno prima ben diverso, non riesco a dare di più.
+
+**SpaceXSI, 5,5.** Prodotti peggiorati, Cursor su tutti: non vedo perché preferirlo a VS Code con GitHub Copilot o a OpenCode. Il mezzo punto in più è per lo spazio.
+
+**Perplexity, 4.** Un calo incredibile: tanto potenziale, finito in soluzioni riservate a chi paga l'abbonamento più alto.
+
+E gli altri cinesi? Li lascio senza voto. Moonshot ha uno dei modelli migliori in circolazione, e paga un'accusa su Fable senza prove pubbliche. Z.ai è rimasta un po' anonima, MiniMax va bene ma ho pochi elementi. Bene Tencent, bene Huawei, che sui chip si sta facendo un nome anche se Nvidia resta lontana. Xiaomi è la pazzerella del gruppo: si è buttata nell'AI con un modello che per me non ha sfondato.

@@ -45,7 +45,7 @@ Mancano: SpaceXSI, Perplexity, Mistral, DeepSeek, Qwen, ByteDance. Il precedente
 
 | Azienda | Voto | In breve |
 |---|---|---|
-| DeepSeek | 8 | Si concentra sulle cose giuste (modelli e harness) e pubblica in open source. Paga l'accusa di distillazione di Claude, forse in parte vera secondo Mirko. Può fare meglio. |
+| DeepSeek | 7 | Si concentra sulle cose giuste (modelli e harness) e pubblica in open source. Paga l'accusa di distillazione di Claude, forse in parte vera secondo Mirko. Può fare meglio. |
 | Qwen | 6 | Delusione: tra i migliori modelli open, ma poca ambizione. Pesano le accuse di Pentagono e Anthropic. |
 | ByteDance | "6 al 7" (da chiarire) | Seedance e Science Robotics: tanto potenziale, pochi risultati. |
 | Moonshot | senza voto | Tra i modelli migliori sul mercato; pesa l'accusa su Fable, senza prove pubbliche. |

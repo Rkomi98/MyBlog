@@ -1,4 +1,35 @@
+.post-hero {
+  container-type: inline-size;
+  margin-bottom: clamp(1.4rem, 3vw, 2.5rem);
+}
+.post-hero__title {
+  font-size: min(3rem, 6.55cqi);
+  margin-bottom: 1rem;
+}
+.post-hero__avatar {
+  width: 32px;
+  height: 32px;
+}
+.post-hero__author {
+  gap: 0.65rem;
+}
+.geoai__name {
+  font-size: 0.95rem;
+}
+.post-hero__author-name {
+  font-size: 0.84rem;
+}
+.post-hero__author-meta {
+  font-size: 0.77rem;
+}
+main.page {
+  padding-top: clamp(1.4rem, 3vw, 2.5rem);
+}
 @media (min-width: 1025px) {
+  .post-hero {
+    margin-left: calc(18.5rem + clamp(36px, 4vw, 60px));
+    max-width: 42rem;
+  }
   .post-layout {
     grid-template-columns: minmax(265px, 18.5rem) minmax(0, 1fr);
     gap: clamp(36px, 4vw, 60px);
@@ -91,7 +122,7 @@
 }
 #atlas .post-toc__sublist {
   margin: 1px 0 5px 5px;
-  padding-left: 14px;
+  padding-left: 0;
 }
 #atlas .post-toc__number {
   font:
@@ -105,9 +136,115 @@
 #atlas .post-toc__link[aria-current] {
   font-weight: 600;
 }
-#atlas .toggle {
+#atlas .post-toc__sublist .post-toc__link {
+  position: relative;
+  margin-left: 8px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  align-items: center;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+#atlas .post-toc__sublist .post-toc__number {
   display: none;
 }
+#atlas .post-toc__sublist .post-toc__link::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform 160ms ease;
+}
+#atlas .post-toc__sublist .post-toc__link:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+#atlas .post-toc__sublist .post-toc__link[aria-current] {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+#atlas .post-toc__sublist .post-toc__link[aria-current]::before {
+  transform: scale(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #atlas.popup nav {
+    animation: recap-reveal 200ms ease-out;
+  }
+  @keyframes recap-reveal {
+    from { opacity: 0; transform: translateY(5px); }
+  }
+}
+#atlas .toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0 auto;
+  padding: 8px;
+  color: var(--accent);
+  font-weight: 600;
+}
+#atlas .toggle::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+@media (min-width: 1025px) {
+  #atlas.popup .areas {
+    padding-right: 42px;
+  }
+  #atlas.popup .toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+    color: var(--text-muted);
+  }
+  #atlas.popup .toggle:hover {
+    color: var(--accent);
+  }
+  #atlas.popup .toggle::after {
+    content: '×';
+    width: auto;
+    height: auto;
+    border: 0;
+    font: 22px/1 system-ui;
+    transform: translateY(-2px);
+  }
+}
+#atlas:not(.popup) :is(.areas, nav) {
+  display: none;
+}
+#atlas:not(.popup) canvas {
+  cursor: pointer;
+}
+#atlas.popup .panel {
+  max-height: calc(100dvh - 150px);
+}
+#atlas .post-toc__item {
+  margin: 0;
+}
+#atlas nav > ul {
+  margin: 0;
+}
+#atlas .post-toc__link {
+  border-bottom: 0;
+}
+#atlas [data-depth='0'] > .post-toc__link[aria-current] {
+  color: var(--accent);
+}
+#atlas [data-depth='0'] > .post-toc__link:not([aria-current]):not(:hover) {
+  color: var(--text-primary);
+}
+
 .post-body :is(h2, h3) {
   scroll-margin-top: 106px;
 }
@@ -121,10 +258,13 @@
   }
 }
 @media (max-width: 1024px) {
+  .post-layout > #atlas {
+    display: none;
+  }
   #atlas {
     top: 0;
     position: relative;
-    margin: auto;
+    margin: 1.5rem auto;
     width: min(100%, 320px);
   }
   #atlas .panel {
@@ -136,10 +276,17 @@
   #atlas .post-toc__link {
     padding: 7px 0;
   }
-  #atlas.popup {
-    height: 74dvh;
+  #atlas .post-toc__sublist .post-toc__link {
+    min-height: 42px;
   }
-  #atlas .toggle {
+  #atlas.popup,
+  #atlas.docked {
+    height: var(--map-height);
+  }
+  #atlas.docked:not(.popup) .panel {
+    visibility: hidden;
+  }
+  #atlas:is(.popup, .docked) .toggle {
     display: block;
     position: fixed;
     bottom: 18px;
@@ -152,7 +299,7 @@
     color: var(--accent);
     font-weight: 600;
   }
-  #atlas .toggle[hidden] {
+  #atlas:is(.popup, .docked) .toggle::after {
     display: none;
   }
   #atlas.popup .panel {
