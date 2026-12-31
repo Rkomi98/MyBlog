@@ -4,6 +4,7 @@ const sheets = find('#sheets');
 const NOTES = 'dispensaEvidenziazioni';
 const PLACE = 'dispensaPosizione';
 const ZOOM = 'dispensaZoom';
+const COLOR = 'dispensaColore';
 const steps = [1, 1.25, 1.5, 1.8, 2.2, 2.8];
 
 function load(key, fallback) {
@@ -25,9 +26,9 @@ function save(key, value) {
 let data;
 let notes = load(NOTES, []);
 let zoom = steps.includes(load(ZOOM, 1)) ? load(ZOOM, 1) : 1;
+let color = load(COLOR, 'giallo');
 let selected = null;
 let stroke = null;
-let justDrawn = false;
 const byNumber = new Map();
 
 const percent = (value) => value / 100 + '%';
@@ -56,7 +57,7 @@ function paint(number) {
   page.paper.querySelectorAll('.hl').forEach((node) => node.remove());
   const own = notes.filter((note) => note.p === number && !note.lost);
   if (stroke?.page === page) {
-    own.push({ a: Math.min(stroke.from, stroke.to), b: Math.max(stroke.from, stroke.to) });
+    own.push({ a: Math.min(stroke.from, stroke.to), b: Math.max(stroke.from, stroke.to), c: color });
   }
   for (const note of own) {
     for (const line of linesOf(page, note.a, note.b)) {
@@ -66,7 +67,7 @@ function paint(number) {
       const t = line.t + trim;
       const b = line.b - trim;
       const node = document.createElement('div');
-      node.className = 'hl';
+      node.className = 'hl ' + note.c;
       node.style.cssText =
         `left:${percent(l)};top:${percent(t)};width:${percent(r - l)};height:${percent(b - t)}`;
       page.paper.append(node);
@@ -196,7 +197,7 @@ function say(message) {
 
 function select(note) {
   selected = note;
-  find('#delete').hidden = !note;
+  find('#colors').hidden = !note;
   if (note) find('#hint').hidden = true;
 }
 
@@ -233,7 +234,7 @@ window.addEventListener('pointerup', (event) => {
   if (!moved) return;
   const a = Math.min(from, to);
   const b = Math.max(from, to);
-  const note = { p: page.n, a, b, t: textOf(page, a, b), v: data.version };
+  const note = { p: page.n, a, b, t: textOf(page, a, b), c: color, v: data.version };
   notes.push(note);
   keep();
   paint(page.n);
@@ -248,6 +249,7 @@ window.addEventListener('pointercancel', () => {
   stroke = null;
   paint(page.n);
 });
+let justDrawn = false;
 sheets.addEventListener('click', (event) => {
   if (justDrawn) return;
   const page = pageOf(event);
@@ -257,10 +259,20 @@ sheets.addEventListener('click', (event) => {
   );
 });
 
-find('#delete').onclick = () => {
-  remove(selected);
+find('#colors').addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (!button || !selected) return;
+  if (button.dataset.c) {
+    color = selected.c = button.dataset.c;
+    save(COLOR, color);
+    keep();
+    paint(selected.p);
+  } else {
+    remove(selected);
+  }
   select(null);
-};
+});
+
 find('#mark').onclick = () => {
   const on = root.classList.toggle('marking');
   find('#mark').setAttribute('aria-pressed', on);
@@ -277,20 +289,25 @@ find('#theme').onclick = () => {
   } catch {}
 };
 
+// Few phone fonts can draw the vector arrow, so lists show the bare letter.
+const readable = (text) => text.replace(/\u20d7\s*/g, '');
+
 function listNotes() {
   const list = find('#list');
   list.replaceChildren();
+  find('#export').hidden = !notes.length;
   if (!notes.length) list.textContent = 'Non hai ancora evidenziato nulla.';
   const sorted = [...notes].sort((x, y) => x.p - y.p || x.a - y.a);
   for (const note of sorted) {
     const row = document.createElement('div');
     row.className = 'note';
+    row.style.setProperty('--c', { giallo: '#ffe45c', verde: '#a5ecb0', rosa: '#ffb9d2' }[note.c]);
     const open = document.createElement('button');
     const label = document.createElement('small');
     label.textContent = note.lost
       ? `Era al foglio ${note.p}: il testo è cambiato`
       : `Foglio ${note.p}`;
-    open.append(label, note.t);
+    open.append(label, readable(note.t));
     open.disabled = Boolean(note.lost);
     open.onclick = () => {
       find('#saved').close();
@@ -311,6 +328,17 @@ function listNotes() {
 find('#notes').onclick = () => {
   listNotes();
   find('#saved').showModal();
+};
+find('#export').onclick = () => {
+  const text = [...notes]
+    .sort((x, y) => x.p - y.p || x.a - y.a)
+    .map((note) => `Foglio ${note.p}\n${readable(note.t)}\n`)
+    .join('\n');
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+  link.download = 'evidenziazioni-geoai.txt';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
 find('#index').onclick = () => find('#contents').showModal();
 document.querySelectorAll('dialog').forEach((dialog) => {

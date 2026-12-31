@@ -143,10 +143,18 @@ html[data-theme='dark'] .paper img {
   position: absolute;
 }
 .hl {
-  background: #ffe45c;
   mix-blend-mode: multiply;
   border-radius: 2px;
   pointer-events: none;
+}
+.giallo {
+  background: #ffe45c;
+}
+.verde {
+  background: #a5ecb0;
+}
+.rosa {
+  background: #ffb9d2;
 }
 /* Sideways strokes highlight; vertical scrolling and pinching stay with the browser. */
 .marking .sheet {
@@ -202,7 +210,7 @@ html[data-theme='dark'] .paper img {
   opacity: 0.75;
 }
 #hint,
-#delete {
+#colors {
   position: fixed;
   z-index: 11;
   left: 50%;
@@ -219,11 +227,32 @@ html[data-theme='dark'] .paper img {
   padding: 10px 14px;
   text-align: center;
 }
-#delete {
-  width: max-content;
-  min-height: 44px;
-  padding: 0 16px;
-  font-weight: 600;
+#colors {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+}
+#colors button {
+  min-width: 44px;
+  height: 44px;
+}
+#colors [aria-label]::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: auto;
+  border-radius: 50%;
+}
+[data-c='giallo']::before {
+  background: #ffe45c;
+}
+[data-c='verde']::before {
+  background: #a5ecb0;
+}
+[data-c='rosa']::before {
+  background: #ffb9d2;
 }
 dialog {
   width: min(560px, calc(100vw - 24px));
@@ -282,7 +311,7 @@ dialog::backdrop {
   flex: 1;
   padding: 8px 10px;
   text-align: left;
-  border-left: 5px solid #ffe45c;
+  border-left: 5px solid var(--c);
 }
 .note small {
   display: block;
@@ -291,6 +320,13 @@ dialog::backdrop {
 .note .remove {
   min-height: 44px;
   opacity: 0.8;
+}
+#export {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-weight: 600;
 }
 @media (max-width: 740px) {
   /* On a phone the printed margins would only make the text smaller. */
