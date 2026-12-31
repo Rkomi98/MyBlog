@@ -7,6 +7,7 @@ import { renderArticleContent, renderBlogDetail, renderBlogIndex } from './lib/t
 import { loadBlogMetadata } from './lib/postMetadata.js';
 import { loadTalks, renderTalksIndex } from './lib/talks.js';
 import { buildNovel, ensureNovelTranslation } from './lib/novel.js';
+import { buildHandout } from './lib/dispensa.js';
 
 function toPosix(input) {
   return input.split(path.sep).join('/');
@@ -269,6 +270,7 @@ async function build() {
   await copyIfExists(path.join(rootDir, 'index.html'), path.join(distDir, 'index.html'));
   await ensureNovelTranslation({ rootDir });
   await buildNovel({ rootDir, distDir });
+  await buildHandout({ rootDir, distDir });
   await copyIfExists(path.join(rootDir, 'Assets'), path.join(distDir, 'Assets'));
   await copyIfExists(path.join(rootDir, 'pdf'), path.join(distDir, 'pdf'));
   await copyIfExists(path.join(rootDir, 'data'), path.join(distDir, 'data'));

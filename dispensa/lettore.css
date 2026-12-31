@@ -1,0 +1,322 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--ui);
+  background: var(--room);
+  font:
+    15px/1.4 'Bricolage Grotesque',
+    system-ui,
+    sans-serif;
+  --ui: #182126;
+  --room: #e4e6e3;
+  --bg-card: #fff;
+  --text-primary: #182126;
+  --accent: #047857;
+  --border: #18212626;
+}
+html[data-theme='dark'] body {
+  color-scheme: dark;
+  --ui: #e6eae7;
+  --room: #14191b;
+  --bg-card: #20282b;
+  --text-primary: #e6eae7;
+  --accent: #34d399;
+  --border: #e6eae726;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+a {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.site-header__inner,
+.site-nav {
+  display: flex;
+  align-items: center;
+}
+.site-header__inner {
+  gap: 20px;
+  min-height: 64px;
+  padding: 0 max(12px, 3vw);
+}
+.site-header {
+  position: relative;
+  z-index: 5;
+}
+.site-nav {
+  gap: 22px;
+  margin-left: auto;
+}
+.site-nav a {
+  font-weight: 600;
+  white-space: nowrap;
+}
+#theme {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+#theme svg {
+  width: 19px;
+}
+html[data-theme='dark'] .icon-moon,
+html:not([data-theme='dark']) .icon-sun {
+  display: none;
+}
+.intro {
+  padding: 12px 16px 20px;
+  text-align: center;
+}
+.intro h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  line-height: 1.15;
+}
+.intro p {
+  margin: 6px 0 0;
+  opacity: 0.75;
+}
+/* Zoomed sheets slide sideways in here, so the page and its fixed bar never widen. */
+#desk {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+#sheets {
+  /* --x and --y are the share of paper margin trimmed on each side */
+  --x: 0;
+  --y: 0;
+  width: calc(var(--base) * var(--zoom, 1));
+  --base: min(94%, 860px);
+  margin: 0 auto;
+  padding-bottom: 110px;
+}
+#loading {
+  text-align: center;
+}
+.sheet {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 14px;
+  background: #fff;
+  box-shadow: 0 1px 5px #0003;
+  aspect-ratio: calc(var(--w) * (1 - 2 * var(--x))) / calc(var(--h) * (1 - 2 * var(--y)));
+}
+.paper {
+  position: absolute;
+  width: calc(100% / (1 - 2 * var(--x)));
+  height: calc(100% / (1 - 2 * var(--y)));
+  left: calc(-100% * var(--x) / (1 - 2 * var(--x)));
+  top: calc(-100% * var(--y) / (1 - 2 * var(--y)));
+}
+.paper img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+html[data-theme='dark'] .paper img {
+  filter: brightness(0.9);
+}
+.paper a,
+.hl {
+  position: absolute;
+}
+.hl {
+  background: #ffe45c;
+  mix-blend-mode: multiply;
+  border-radius: 2px;
+  pointer-events: none;
+}
+/* Sideways strokes highlight; vertical scrolling and pinching stay with the browser. */
+.marking .sheet {
+  touch-action: pan-y pinch-zoom;
+  cursor: text;
+}
+.marking .paper a {
+  pointer-events: none;
+}
+#bar {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  max-width: calc(100vw - 16px);
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-card);
+  box-shadow: 0 6px 24px #0003;
+  white-space: nowrap;
+}
+#bar button {
+  min-width: 42px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+#smaller,
+#bigger {
+  font-size: 1.3rem;
+}
+#mark i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: 3px;
+  background: #ffe45c;
+  box-shadow: 0 0 0 1px #0003;
+}
+#mark[aria-pressed='true'] {
+  color: #182126;
+  background: #ffe45c;
+}
+#where {
+  padding: 0 10px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+#hint,
+#delete {
+  position: fixed;
+  z-index: 11;
+  left: 50%;
+  bottom: calc(74px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  border-radius: 12px;
+  background: #182126;
+  color: #fff;
+  box-shadow: 0 6px 24px #0004;
+}
+#hint {
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 10px 14px;
+  text-align: center;
+}
+#delete {
+  width: max-content;
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 600;
+}
+dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: min(80dvh, 760px);
+  padding: 0 18px 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--ui);
+  background: var(--bg-card);
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #0008;
+}
+.tools {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card);
+}
+.tools h2 {
+  font-size: 1.2rem;
+}
+.close {
+  width: 44px;
+  height: 44px;
+  font-size: 1.6rem;
+}
+.small {
+  margin-top: 0;
+  opacity: 0.8;
+}
+#entries button {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 42px;
+  padding: 6px 0 6px calc(var(--d) * 14px);
+  text-align: left;
+}
+#entries button.top {
+  font-weight: 700;
+}
+#entries span:last-child {
+  opacity: 0.6;
+}
+.note {
+  display: flex;
+  align-items: start;
+  margin: 0 0 10px;
+}
+.note button:first-child {
+  flex: 1;
+  padding: 8px 10px;
+  text-align: left;
+  border-left: 5px solid #ffe45c;
+}
+.note small {
+  display: block;
+  opacity: 0.7;
+}
+.note .remove {
+  min-height: 44px;
+  opacity: 0.8;
+}
+@media (max-width: 740px) {
+  /* On a phone the printed margins would only make the text smaller. */
+  #sheets {
+    --x: 0.1;
+    --y: 0.045;
+    --base: 100%;
+  }
+  .sheet {
+    margin-bottom: 8px;
+  }
+  #bar button {
+    padding: 0 8px;
+    min-width: 38px;
+  }
+}
+@media (max-width: 420px) {
+  #where {
+    position: absolute;
+    right: 4px;
+    bottom: calc(100% + 6px);
+    padding: 2px 8px;
+    border-radius: 8px;
+    color: #fff;
+    background: #182126b0;
+    font-size: 0.8rem;
+    opacity: 1;
+  }
+}

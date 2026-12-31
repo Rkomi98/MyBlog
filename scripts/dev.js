@@ -73,12 +73,13 @@ const rebuild = () => {
     queue = queue.then(build);
   }, 400);
 };
-for (const folder of ['files', 'romanzo', 'data', 'Assets', 'blog', 'talks', 'scripts']) {
+for (const folder of ['files', 'romanzo', 'dispensa', 'data', 'Assets', 'blog', 'talks', 'scripts']) {
   watch(path.join(rootDir, folder), { recursive: true }, rebuild).on('error', () => {});
 }
 watch(path.join(rootDir, 'index.html'), rebuild);
 
 http.createServer(serve).listen(port, '127.0.0.1', () => {
   console.log(`\nSito: http://localhost:${port}/`);
-  console.log(`Romanzo: http://localhost:${port}/romanzo/\n`);
+  console.log(`Romanzo: http://localhost:${port}/romanzo/`);
+  console.log(`Dispensa: http://localhost:${port}/dispensa/\n`);
 });

@@ -71,6 +71,20 @@ Per aggiungere un nuovo intervento:
 Nota: le note del relatore e la vista presentatore (`#/presenter/1`) sono incluse nella build di Slidev e quindi
 raggiungibili da chiunque. I quiz AULA live funzionano solo mentre la stanza è attiva.
 
+## Sezione Dispensa (GeoAI)
+
+`/dispensa/` mostra i fogli della dispensa compilata in LaTeX, da scorrere ed evidenziare. Non è nel menu né nella
+sitemap: ci arriva solo chi ha il link. Il PDF non viene pubblicato, ma le immagini dei fogli e il loro testo sì.
+
+Per caricare una nuova versione (servono `poppler` e `cwebp`):
+
+```bash
+npm run dispensa:import -- /percorso/di/main.pdf
+npm run build
+```
+
+Le evidenziazioni stanno nel `localStorage` del lettore. Dopo un aggiornamento vengono ricercate nel nuovo testo.
+
 ## GitHub Pages
 
 After running `npm run build` locally, the generated site lives in `dist/`.  
